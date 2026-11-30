@@ -23,6 +23,8 @@ type Props = ComponentPropsWithoutRef<"section"> & {
   shapesId?: string;
   /** Soft letterhead wave on a paper surface. */
   wave?: boolean;
+  /** Coloured surfaces open from an inset panel on scroll. Disable to keep them full width. */
+  opens?: boolean;
 };
 
 const tones: Record<SectionTone, string> = {
@@ -47,6 +49,7 @@ export function Section({
   shapes = false,
   shapesId = "section",
   wave = false,
+  opens = true,
   className,
   children,
   ...props
@@ -58,7 +61,7 @@ export function Section({
       // Dark surfaces switch the focus ring to paper (see globals.css).
       data-surface={dark ? "dark" : undefined}
       // Coloured surfaces open up as they scroll in (see PageMotion › surfaces).
-      data-m={tone === "paper" ? undefined : "surface"}
+      data-m={tone === "paper" || !opens ? undefined : "surface"}
       className={cn(
         "relative isolate overflow-x-clip",
         tones[tone],

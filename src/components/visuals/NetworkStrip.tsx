@@ -107,12 +107,15 @@ export function NetworkStrip({className}: {className?: string}) {
     };
 
     const resize = () => {
-      const rect = canvas.getBoundingClientRect();
+      // Layout size, not getBoundingClientRect: the home box scroll tilts the
+      // section in 3D, and the projected size would stretch the bitmap.
+      const nextWidth = canvas.clientWidth;
+      const nextHeight = canvas.clientHeight;
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      const changed = Math.abs(rect.width - width) > 1 || Math.abs(rect.height - height) > 1;
+      const changed = Math.abs(nextWidth - width) > 1 || Math.abs(nextHeight - height) > 1;
 
-      width = rect.width;
-      height = rect.height;
+      width = nextWidth;
+      height = nextHeight;
       canvas.width = Math.round(width * dpr);
       canvas.height = Math.round(height * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);

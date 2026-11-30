@@ -12,7 +12,7 @@ type Props = {
 
 export function Relationships({content}: Props) {
   return (
-    <Section tone="stone">
+    <Section opens={false} tone="stone">
       <NetworkStrip />
 
       <Container>
