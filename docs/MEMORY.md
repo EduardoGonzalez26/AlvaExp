@@ -29,6 +29,12 @@
 - Error literal: `TurbopackInternalError: [project]/src/app/globals.css [app-client] (css) … creating new process - node process exited before we could connect to it with exit code: 0xc0000142`.
 - 2 fallos seguidos (`npm run build`), los anteriores pasaron. Hipótesis: Windows no puede crear el proceso worker de PostCSS (recursos del sistema / antivirus / heap del escritorio), no el código. Pendiente: reintentar tras cerrar terminales/reiniciar y repetir Playwright (pulse.mjs, group.mjs en %TEMP%\opencode).
 
+## Red animada de fondo (2026-11-30)
+- Home 05 (Relationships) y How We Work "A team that stays connected" usan src/components/visuals/NetworkStrip.tsx: canvas de fondo (absolute inset-0 -z-10), puntos que derivan y se enlazan por cercanía, sin texto ni botón de pausa (decisión del cliente; WCAG 2.2.2 queda mitigado solo con prefers-reduced-motion → frame estático).
+- Salen: NetworkField (clústeres con etiquetas), networkPulse, content.relationships.clusters/motion.
+- Densidad/legibilidad: DENSITY, LINK_ALPHA, NODE_ALPHA en NetworkStrip.
+- Pendiente: NetworkDiagram en Diagrams.tsx quedó sin uso.
+
 ## Decisiones clave
 - Contenido bilingüe en src/content/{es,en}.ts; mantener ambos sincronizados.
 - Grafo de conocimiento en graphify-out/ (usar `graphify query` antes de grep amplio).

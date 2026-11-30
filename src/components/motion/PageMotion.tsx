@@ -13,7 +13,6 @@ import {
   hero,
   heroSignature,
   indexRules,
-  networkPulse,
   phases,
   releaseAll,
   reveals,
@@ -101,7 +100,6 @@ export function PageMotion() {
           stats();
           expansionMap();
           diagrams();
-          const cleanPulse = networkPulse();
           surfaces(desktop);
           phases();
           // Last: its trigger must refresh after every other one.
@@ -123,7 +121,6 @@ export function PageMotion() {
             window.clearTimeout(timer);
             document.removeEventListener("toggle", onToggle, true);
             cleanBox?.();
-            cleanPulse?.();
           };
         });
       } finally {
