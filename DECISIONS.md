@@ -116,7 +116,10 @@ Capa de animación sobre el rediseño. El concepto no cambia: el azul pasa al ve
 ## SEO
 
 - `NEXT_PUBLIC_SITE_URL` alimenta metadata, canonical, hreflang, OG y sitemap. Fallback: `https://alvaexpansion.com`.
-- Títulos y descripciones de Home y How We Work se toman literalmente de la sección 8 del brief en ambos idiomas.
+- Títulos y descripciones se optimizaron por intención de búsqueda en ES/EN (lista de 50 keywords del cliente). Ya no son literales de la sección 8 del brief en Home y How We Work; el copy visible conserva la voz de marca. Mapa completo en `docs/SEO.md`.
+- JSON-LD en `src/lib/schema.ts`, renderizado con `JsonLd`: `Organization` + `WebSite` (layout), `WebPage` por página, `BreadcrumbList` en interiores, `Service` + `OfferCatalog` en Home y `FAQPage` en How We Work. Sin dirección, reseñas, clientes ni métricas inventadas.
+- Las URLs de schema se pasan desde cada página con `pageUrl()`, la misma fuente que el canonical, para que no puedan divergir.
+- Se añadieron tres FAQ publicadas por idioma (EE. UU.→México/LatAm, alcance de la validación y sectores) que alimentan el `FAQPage`.
 - Canonical por página y alternates `en`, `es`, `x-default` (`x-default` = EN).
 - Sitemap con Home y How We Work en ambos idiomas, con `xhtml:link` alternates. Los placeholders noindex se excluyen del sitemap.
 - En Fase 1 robots permitía el sitio y declaraba el sitemap; desde Fase 2 el gate `SITE_INDEXABLE` condiciona ambos comportamientos (ver sección de seguridad).

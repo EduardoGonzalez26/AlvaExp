@@ -16,3 +16,6 @@ npm-cache/
 /graphify-out/
 /ALVA lookandfeel/
 --full-page
+
+# Playwright MCP artifacts
+.playwright-mcp/

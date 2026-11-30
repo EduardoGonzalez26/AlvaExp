@@ -1,7 +1,10 @@
 import type {Metadata} from "next";
+import {getTranslations} from "next-intl/server";
 import {getSiteContent} from "@/content";
 import {resolveLocale} from "@/lib/locale";
-import {buildPageMetadata} from "@/lib/seo";
+import {buildPageSchema} from "@/lib/schema";
+import {buildPageMetadata, pageUrl} from "@/lib/seo";
+import {JsonLd} from "@/components/seo/JsonLd";
 import {Connectivity} from "@/components/why-latin-america/Connectivity";
 import {Examples} from "@/components/why-latin-america/Examples";
 import {HeroStats} from "@/components/why-latin-america/HeroStats";
@@ -33,9 +36,20 @@ export async function generateMetadata({params}: Props): Promise<Metadata> {
 export default async function WhyLatinAmericaPage({params}: Props) {
   const locale = resolveLocale((await params).locale);
   const content = getSiteContent(locale).whyLatinAmerica;
+  const nav = await getTranslations({locale, namespace: "Nav"});
 
   return (
     <>
+      <JsonLd
+        data={buildPageSchema({
+          locale,
+          url: pageUrl(locale, "/why-latin-america"),
+          homeUrl: pageUrl(locale, "/"),
+          name: content.meta.title,
+          description: content.meta.description,
+          breadcrumbName: nav("whyLatinAmerica")
+        })}
+      />
       <PageHero
         locale={locale}
         paragraphs={content.hero.paragraphs}

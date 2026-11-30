@@ -35,12 +35,19 @@
 - Densidad/legibilidad: DENSITY, LINK_ALPHA, NODE_ALPHA en NetworkStrip.
 - Pendiente: NetworkDiagram en Diagrams.tsx quedó sin uso.
 
+## SEO (2026-11-30)
+- Metadatos ES/EN reescritos por intención con las 50 keywords del cliente; mapa completo en `docs/SEO.md` (incluye recomendaciones: hub de contenidos, GSC, autoridad, medición).
+- JSON-LD en `src/lib/schema.ts` + `src/components/seo/JsonLd.tsx`: Organization + WebSite en layout; WebPage en las 4 páginas; BreadcrumbList en interiores; Service + OfferCatalog en Home; FAQPage en How We Work (10 preguntas). URLs desde `pageUrl()`, sin datos inventados.
+- 3 FAQ nuevas por idioma: EE. UU.→México/LatAm, alcance de la validación y sectores.
+- Evidencia: typecheck, lint y 136 tests OK; build OK (`SITE_INDEXABLE=true`). Playwright local 390 y 1440 en EN/ES: títulos, description, canonical, hreflang y JSON-LD válidos; 10 FAQ; 1 h1; sin overflow. Se mantiene el 404 de prefetch RSC de `/start-a-conversation/` (deuda previa).
+- Pendiente: validar en Rich Results Test y GSC al abrir indexación; hub de contenidos en `/insights` requiere copy aprobado.
+
 ## Decisiones clave
 - Contenido bilingüe en src/content/{es,en}.ts; mantener ambos sincronizados.
 - Grafo de conocimiento en graphify-out/ (usar `graphify query` antes de grep amplio).
 
 ## Próximo paso
-- Revisar `git diff` de los 4 archivos, validar build/lint y decidir commit.
+- Publicar según `docs/launch-checklist.md` (aviso de privacidad, correo real, `SITE_INDEXABLE=true` en Vercel) y entonces dar de alta GSC/Bing, enviar sitemap y arrancar el hub de contenidos de `docs/SEO.md`.
 
 ## Bloqueos
 - Ninguno conocido. Docs del kit (PRD, ARCHITECTURE, etc.) no verificados.

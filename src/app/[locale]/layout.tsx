@@ -10,7 +10,10 @@ import {getSiteContent} from "@/content";
 import {getCountryOptions} from "@/lib/countries";
 import {getTurnstileSiteKey} from "@/lib/contact/site-key";
 import {isSiteIndexable} from "@/lib/indexing";
+import {buildSiteSchema} from "@/lib/schema";
+import {pageUrl} from "@/lib/seo";
 import {siteUrl} from "@/lib/site";
+import {JsonLd} from "@/components/seo/JsonLd";
 import {SiteFooter} from "@/components/layout/SiteFooter";
 import {SiteHeader} from "@/components/layout/SiteHeader";
 import {RouteLoader} from "@/components/motion/RouteLoader";
@@ -118,6 +121,13 @@ export default async function LocaleLayout({children, params}: Props) {
       suppressHydrationWarning
     >
       <body className="bg-alva-paper font-sans text-alva-blue antialiased">
+        {/* Organization + WebSite graph; pages add their own WebPage nodes. */}
+        <JsonLd
+          data={buildSiteSchema(
+            locale,
+            pageUrl(locale, "/start-a-conversation")
+          )}
+        />
         {/* Only the strings used by Client Components travel to the browser. */}
         <NextIntlClientProvider messages={{Ui, ContactForm}}>
           <SmoothScroll />

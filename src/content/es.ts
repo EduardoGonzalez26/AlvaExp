@@ -3,14 +3,14 @@ import type {SiteContent} from "./types";
 export const es: SiteContent = {
   home: {
     meta: {
-      title: "Alva · Business Expansion Partner en América Latina",
+      title: "Expansión de negocios en América Latina · Alva",
       description:
-        "Alva es tu Business Expansion Partner en América Latina. Juntos identificamos la oportunidad y definimos la estrategia; después construimos y lideramos tu expansión en el mercado."
+        "Alva es tu socio de expansión comercial en América Latina: validamos la oportunidad, definimos la estrategia de entrada y lideramos la ejecución local."
     },
     hero: {
       eyebrow: "Alva · Business Expansion Partner",
       title: "Tu siguiente paso: América Latina.",
-      lead: "Construimos y lideramos tu expansión en el mercado.",
+      lead: "Construimos y lideramos tu expansión de negocios en América Latina.",
       paragraphs: [
         "Alva es tu Business Expansion Partner en América Latina. Unimos tu visión y conocimiento de tu negocio con nuestro criterio comercial y financiero, perspectiva regional y liderazgo en el mercado.",
         "Juntos identificamos dónde está la oportunidad, definimos la estrategia y tomamos las decisiones que importan. Después, Alva lidera el trabajo en el mercado: valida la demanda, desarrolla relaciones con clientes y aliados, y construye las capacidades comerciales y operativas que tu negocio necesita para crecer."
@@ -112,9 +112,9 @@ export const es: SiteContent = {
   },
   howWeWork: {
     meta: {
-      title: "Cómo trabajamos · Validate, Build, Scale · Alva",
+      title: "Validación de mercado y ejecución local · Alva",
       description:
-        "Validar, construir y escalar: cómo se desarrolla la alianza en cinco pasos, qué lidera Alva y qué decidimos juntos."
+        "Así trabajamos: validación de mercado, soft landing, desarrollo de canales y ejecución local para escalar tu negocio en América Latina."
     },
     hero: {
       title: "Una *alianza*\nconstruida\npara avanzar.",
@@ -224,6 +224,22 @@ export const es: SiteContent = {
             "Nos hacemos responsables del trabajo: probar la oportunidad con rigor, desarrollar las relaciones correctas y liderar la ejecución. Las decisiones de compra, las autorizaciones y los resultados comerciales dependen del mercado y de tu empresa."
         },
         {
+          question:
+            "¿Alva ayuda a empresas de Estados Unidos a entrar en México y América Latina?",
+          answer:
+            "Sí. Trabajamos con empresas con base en Estados Unidos que buscan entrar al mercado mexicano y construir desde ahí una presencia regional, y con empresas de otros mercados que quieren validar América Latina. La ruta de entrada se define mercado por mercado."
+        },
+        {
+          question: "¿Qué incluye la validación de mercado?",
+          answer:
+            "Evaluamos la demanda, el encaje del producto, las alternativas competitivas, los precios, los canales y la viabilidad comercial de atender el mercado. El resultado es una recomendación respaldada por evidencia: avanzar, ajustar el enfoque o no continuar."
+        },
+        {
+          question: "¿Trabajan con empresas industriales, software y retail?",
+          answer:
+            "Sí. Acompañamos empresas industriales, compañías de software y SaaS, negocios de retail y comercio electrónico, y firmas de servicios especializados que quieren expandirse en América Latina."
+        },
+        {
           question: "¿Cuánto tiempo toma?",
           answer:
             "Depende de la pregunta y del mercado. Definimos juntos el alcance y los tiempos antes de cada paso, y te avisamos pronto si la evidencia apunta a una respuesta clara."
@@ -234,15 +250,15 @@ export const es: SiteContent = {
   },
   whyLatinAmerica: {
     meta: {
-      title: "Por qué América Latina · Alva",
+      title: "Cómo entrar al mercado de América Latina · Alva",
       description:
-        "Una visión regional y una estrategia para cada mercado: qué puede significar América Latina para tu negocio y cómo convertimos la escala regional en una oportunidad comercial."
+        "Estrategia de entrada, estudio de mercado y validación de demanda para expandir tu negocio en América Latina, mercado por mercado."
     },
     hero: {
       title: "Una *visión* regional.\nUna estrategia\npara cada mercado.",
       paragraphs: [
         "América Latina ofrece a las empresas la oportunidad de llegar a nuevos clientes, desarrollar relaciones estratégicas y construir nuevas fuentes de crecimiento.",
-        "Cada mercado tiene sus propios clientes, canales, prácticas de negocio y condiciones operativas. Esa diversidad pide una estrategia que conecte tu ambición regional con las oportunidades específicas que tu negocio puede atender, ya sea que empieces por un país o mires varios."
+        "Cada mercado tiene sus propios clientes, canales, prácticas de negocio y condiciones operativas. Esa diversidad pide una estrategia de entrada al mercado que conecte tu ambición regional con las oportunidades específicas que tu negocio puede atender, ya sea que empieces por un país o mires varios."
       ],
       stats: [
         {value: "667", label: "millones de habitantes"},
@@ -322,9 +338,9 @@ export const es: SiteContent = {
   },
   about: {
     meta: {
-      title: "Nosotros · Construidos para desarrollar negocios juntos · Alva",
+      title: "Socio de expansión comercial en Latinoamérica · Alva",
       description:
-        "Conoce a las personas detrás de Alva y qué significa aliarse con nosotros: decisiones compartidas, liderazgo local y una relación construida para durar."
+        "Conoce a Alva: criterio comercial y financiero, perspectiva internacional y ejecución local para expandir tu negocio en América Latina."
     },
     hero: {
       title: "Construidos para\ndesarrollar\nnegocios *juntos*.",
@@ -390,7 +406,7 @@ export const es: SiteContent = {
   },
   startAConversation: {
     meta: {
-      title: "Conversemos · Alva",
+      title: "Hablemos de tu expansión en América Latina · Alva",
       description:
         "Cuéntale a Alva de tu negocio y del crecimiento que quieres explorar en América Latina. Una descripción breve y no confidencial es suficiente para empezar."
     },

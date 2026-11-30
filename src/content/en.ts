@@ -3,14 +3,14 @@ import type {SiteContent} from "./types";
 export const en: SiteContent = {
   home: {
     meta: {
-      title: "Alva · Business Expansion Partner in Latin America",
+      title: "Business Expansion in Latin America · Alva",
       description:
-        "Alva is your business expansion partner in Latin America. Together we identify the opportunity and shape the strategy; then we build and lead your expansion on the ground."
+        "Alva is your Latin America expansion partner: we validate the opportunity, shape your market entry strategy and lead execution on the ground."
     },
     hero: {
       eyebrow: "Alva · Business Expansion Partner",
       title: "Your next move: Latin America.",
-      lead: "We build and lead your expansion on the ground.",
+      lead: "We build and lead your business expansion in Latin America.",
       paragraphs: [
         "Alva is your business expansion partner in Latin America. We combine your vision and knowledge of your business with our commercial and financial judgment, regional perspective and leadership on the ground.",
         "Together, we identify where the opportunity lies, shape the strategy and make the decisions that matter. Alva then leads the work in the market: validating demand, developing relationships with customers and partners, and building the commercial and operating capabilities your business needs to grow."
@@ -112,9 +112,9 @@ export const en: SiteContent = {
   },
   howWeWork: {
     meta: {
-      title: "How We Work · Validate, Build, Scale · Alva",
+      title: "Market Validation & Go-to-Market Execution · Alva",
       description:
-        "Validate, build and scale: how the partnership develops in five steps, what Alva leads and what we decide together."
+        "How we work: market validation, soft landing, channel development and on-the-ground execution to scale your business in Latin America."
     },
     hero: {
       title: "A *partnership* built\nto move forward.",
@@ -224,6 +224,22 @@ export const en: SiteContent = {
             "We take responsibility for the work: testing the opportunity rigorously, developing the right relationships and leading the execution. Purchase decisions, authorizations and commercial outcomes depend on the market and on your company."
         },
         {
+          question:
+            "Does Alva help US companies enter Mexico and Latin America?",
+          answer:
+            "Yes. We work with companies based in the United States that want to enter the Mexican market and build a regional presence from there, as well as companies from other markets validating Latin America. The route to market is defined market by market."
+        },
+        {
+          question: "What does market validation include?",
+          answer:
+            "We assess demand, product fit, competitive alternatives, pricing, channels and the commercial feasibility of serving the market. The outcome is an evidence-backed recommendation: move forward, refine the approach or decide not to proceed."
+        },
+        {
+          question: "Do you work with industrial, software and retail companies?",
+          answer:
+            "Yes. We support industrial companies, software and SaaS businesses, retail and ecommerce companies, and specialist services firms expanding into Latin America."
+        },
+        {
           question: "How long does it take?",
           answer:
             "It depends on the question and the market. We define the scope and timing together before each step, and we tell you early if the evidence points to a clear answer."
@@ -234,15 +250,15 @@ export const en: SiteContent = {
   },
   whyLatinAmerica: {
     meta: {
-      title: "Why Latin America · Alva",
+      title: "Market Entry Strategy in Latin America · Alva",
       description:
-        "One regional vision and a strategy built for each market: what Latin America can mean for your business and how we turn regional scale into a commercial opportunity."
+        "Market entry strategy, market research and demand validation to expand your business across Latin America, one market at a time."
     },
     hero: {
       title: "One regional *vision*.\nA strategy built\nfor each market.",
       paragraphs: [
         "Latin America offers companies the opportunity to reach new customers, develop strategic relationships and build new sources of growth.",
-        "Each market has its own customers, channels, business practices and operating conditions. That diversity calls for a strategy that connects your regional ambition to the specific opportunities your business can serve, whether you begin with one country or look at several."
+        "Each market has its own customers, channels, business practices and operating conditions. That diversity calls for a market entry strategy that connects your regional ambition to the specific opportunities your business can serve, whether you begin with one country or look at several."
       ],
       stats: [
         {value: "667M", label: "people"},
@@ -323,9 +339,9 @@ export const en: SiteContent = {
   },
   about: {
     meta: {
-      title: "About Alva · Built to Develop Business Together",
+      title: "Latin America Expansion Partner · About Alva",
       description:
-        "Meet the people behind Alva and what partnering with us means: shared decisions, local leadership and a relationship built to last."
+        "Meet Alva: commercial and financial judgment, international perspective and on-the-ground execution to expand your business in Latin America."
     },
     hero: {
       title: "Built to develop\nbusiness *together*.",
@@ -391,7 +407,7 @@ export const en: SiteContent = {
   },
   startAConversation: {
     meta: {
-      title: "Start a Conversation · Alva",
+      title: "Talk to Alva About Expanding in Latin America",
       description:
         "Tell Alva about your business and the growth you want to explore in Latin America. A short, nonconfidential overview is enough to begin."
     },

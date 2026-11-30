@@ -1,7 +1,9 @@
 import type {Metadata} from "next";
 import {getSiteContent} from "@/content";
 import {resolveLocale} from "@/lib/locale";
-import {buildPageMetadata} from "@/lib/seo";
+import {buildPageSchema} from "@/lib/schema";
+import {buildPageMetadata, pageUrl} from "@/lib/seo";
+import {JsonLd} from "@/components/seo/JsonLd";
 import {Approach} from "@/components/home/Approach";
 import {Hero} from "@/components/home/Hero";
 import {Region} from "@/components/home/Region";
@@ -67,18 +69,30 @@ export default async function HomePage({params}: Props) {
   });
 
   return (
-    <div className="bg-alva-navy" data-m="box-scroll">
-      {faces.map((group, index) => (
-        <div
-          data-box-in={index > 0 ? "" : undefined}
-          data-box-out={index < faces.length - 1 ? "" : undefined}
-          data-m="box-face"
-          key={String(group[0]!.key)}
-        >
-          {/* Hinge of the outgoing tilt (see boxScroll). */}
-          <div>{group}</div>
-        </div>
-      ))}
-    </div>
+    <>
+      <JsonLd
+        data={buildPageSchema({
+          locale,
+          url: pageUrl(locale, "/"),
+          homeUrl: pageUrl(locale, "/"),
+          name: content.meta.title,
+          description: content.meta.description,
+          includeService: true
+        })}
+      />
+      <div className="bg-alva-navy" data-m="box-scroll">
+        {faces.map((group, index) => (
+          <div
+            data-box-in={index > 0 ? "" : undefined}
+            data-box-out={index < faces.length - 1 ? "" : undefined}
+            data-m="box-face"
+            key={String(group[0]!.key)}
+          >
+            {/* Hinge of the outgoing tilt (see boxScroll). */}
+            <div>{group}</div>
+          </div>
+        ))}
+      </div>
+    </>
   );
 }
