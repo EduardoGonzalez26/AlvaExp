@@ -12,6 +12,7 @@ import {SharedVision} from "@/components/home/SharedVision";
 import {Team} from "@/components/home/Team";
 import {WhyPartner} from "@/components/home/WhyPartner";
 import {CtaPanel} from "@/components/ui/CtaPanel";
+import {Bloom, type BloomFrom} from "@/components/motion/Bloom";
 
 type Props = {
   params: Promise<{locale: string}>;
@@ -28,10 +29,9 @@ export async function generateMetadata({params}: Props): Promise<Metadata> {
 }
 
 /**
- * Home. Sections follow the brief's order exactly. They are grouped into the
- * faces of the desktop box scroll (see boxScroll in @/lib/motion/animations): the navy
- * backdrop shows in the wedges the tilted faces open. Without motion the
- * wrappers are plain blocks and the backdrop stays covered.
+ * Home. Sections follow the brief's order exactly. At the main boundaries the
+ * incoming section expands from a point over the previous one (see Bloom):
+ * the expansion from the United States into Latin America.
  */
 export default async function HomePage({params}: Props) {
   const locale = resolveLocale((await params).locale);
@@ -54,19 +54,14 @@ export default async function HomePage({params}: Props) {
     />
   ];
 
-  // Sections that tilt away into the next one. Sections between two hinges
-  // share one face, so they turn together as a single side of the box while
-  // staying separate sections.
-  const hinges = new Set(["hero", "why-partner", "region", "team"]);
-  const faces: (typeof sections)[] = [[]];
-
-  sections.forEach((section, index) => {
-    faces[faces.length - 1]!.push(section);
-
-    if (index < sections.length - 1 && hinges.has(String(section.key))) {
-      faces.push([]);
-    }
-  });
+  // Sections that bloom, with the surface they grow over (the bottom of the
+  // previous section).
+  const blooms: Record<string, BloomFrom> = {
+    "shared-vision": "blue",
+    region: "paper",
+    approach: "green",
+    cta: "paper"
+  };
 
   return (
     <>
@@ -80,19 +75,17 @@ export default async function HomePage({params}: Props) {
           includeService: true
         })}
       />
-      <div className="bg-alva-navy" data-m="box-scroll">
-        {faces.map((group, index) => (
-          <div
-            data-box-in={index > 0 ? "" : undefined}
-            data-box-out={index < faces.length - 1 ? "" : undefined}
-            data-m="box-face"
-            key={String(group[0]!.key)}
-          >
-            {/* Hinge of the outgoing tilt (see boxScroll). */}
-            <div>{group}</div>
-          </div>
-        ))}
-      </div>
+      {sections.map((section) => {
+        const from = blooms[String(section.key)];
+
+        return from ? (
+          <Bloom from={from} key={String(section.key)}>
+            {section}
+          </Bloom>
+        ) : (
+          section
+        );
+      })}
     </>
   );
 }

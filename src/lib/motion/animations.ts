@@ -811,7 +811,10 @@ export function surfaces(desktop: boolean) {
   const inset = desktop ? "3%" : "2.5%";
   const radius = desktop ? "2rem" : "1.25rem";
 
-  all('main [data-m="surface"]').forEach((surface) => {
+  // Surfaces inside a bloom already arrive by expanding (see bloom).
+  all('main [data-m="surface"]')
+    .filter((surface) => !surface.closest('[data-m="bloom"]'))
+    .forEach((surface) => {
     gsap.fromTo(
       surface,
       {clipPath: `inset(0% ${inset} 0% ${inset} round ${radius})`},
@@ -830,134 +833,84 @@ export function surfaces(desktop: boolean) {
 }
 
 /**
- * Home box scroll (desktop only): the sections behave as the faces of a box
- * rolling upwards. Only faces marked data-box-out / data-box-in hinge (the
- * page decides which boundaries); the rest scroll flat. At each hinged
- * boundary the outgoing section tilts back on its
- * bottom edge while the incoming one straightens from its top edge; both
- * hinge on the shared edge, so the corner between them stays rigid (the two
- * angles always differ by ANGLE). The viewer sits at the centre of the
- * viewport: the container's perspective-origin follows the scroll.
- *
- * Each face is a wrapper (incoming tilt, hinged at its top) around the
- * section (outgoing tilt, hinged at its bottom), so a section shorter than
- * the viewport can do both at once. Rotations are computed from layout
- * offsets, not from ScrollTrigger tweens, and are zeroed on every refresh so
- * the other triggers on the page always measure the flat layout.
- *
- * Returns a cleanup for the refresh listeners; the inline styles are
- * recorded by the matchMedia context and reverted with it.
+ * Home bloom (see Bloom), scrubbed with the scroll: a thread runs down from
+ * the outgoing section and lands on a point at the top of the incoming one;
+ * from that point the incoming section expands as a circle over the previous
+ * surface until it covers the screen. Scrolling back up retracts it. The
+ * clip is dropped once it covers, so nothing stays clipped at rest.
  */
-export function boxScroll() {
-  const box = all('main [data-m="box-scroll"]')[0];
+export function bloom() {
+  all('main [data-m="bloom"]').forEach((wrapper) => {
+    const surface = all('[data-bloom="surface"]', wrapper)[0];
+    const thread = all('[data-bloom="thread"]', wrapper)[0];
+    const point = all('[data-bloom="point"]', wrapper)[0];
 
-  if (!box) {
-    return undefined;
-  }
-
-  const ANGLE = 40;
-  const faces = all(':scope > [data-m="box-face"]', box).map((face) => ({
-    face,
-    inner: face.firstElementChild as HTMLElement | null,
-    tiltIn: face.hasAttribute("data-box-in"),
-    tiltOut: face.hasAttribute("data-box-out"),
-    top: 0,
-    height: 0
-  }));
-  let boxTop = 0;
-
-  const docTop = (element: HTMLElement) => {
-    let top = 0;
-    let node: HTMLElement | null = element;
-
-    while (node) {
-      top += node.offsetTop;
-      node = node.offsetParent as HTMLElement | null;
+    if (!surface || !thread || !point) {
+      return;
     }
 
-    return top;
-  };
+    // Circle centre, relative to the surface (the landing point).
+    let cx = 0;
+    let cy = 0;
+    let reach = 0;
+    const state = {p: 0};
 
-  gsap.set(box, {perspective: 1600});
-  faces.forEach(({face, inner}) => {
-    gsap.set(face, {transformStyle: "preserve-3d", transformOrigin: "50% 0%"});
+    const measure = () => {
+      const box = surface.getBoundingClientRect();
+      const dot = point.getBoundingClientRect();
 
-    if (inner) {
-      gsap.set(inner, {transformOrigin: "50% 100%"});
-    }
-  });
+      cx = dot.left + dot.width / 2 - box.left;
+      cy = dot.top + dot.height / 2 - box.top;
+      // Far enough to cover the viewport below the point, wherever it is.
+      reach = Math.hypot(Math.max(cx, window.innerWidth - cx), window.innerHeight) * 1.05;
+    };
 
-  const setters = faces.map(({face, inner}) => ({
-    face: gsap.quickSetter(face, "rotationX", "deg"),
-    inner: inner ? gsap.quickSetter(inner, "rotationX", "deg") : null
-  }));
-
-  const measure = () => {
-    boxTop = docTop(box);
-    faces.forEach((item) => {
-      item.top = docTop(item.face);
-      item.height = item.face.offsetHeight;
-    });
-  };
-
-  const clamp = (value: number) => Math.min(1, Math.max(0, value));
-
-  const update = () => {
-    const y = window.scrollY;
-    const viewport = window.innerHeight;
-
-    box.style.perspectiveOrigin = `50% ${y - boxTop + viewport / 2}px`;
-
-    faces.forEach(({top, height, tiltIn, tiltOut}, index) => {
-      const setter = setters[index];
-
-      if (!setter) {
+    const paint = () => {
+      if (state.p >= 1) {
+        surface.style.clipPath = "";
         return;
       }
 
-      // Incoming: flat once its top edge reaches the top of the viewport.
-      if (tiltIn) {
-        const entered = clamp((y - (top - viewport)) / viewport);
-        setter.face(-ANGLE * (1 - entered));
-      }
+      surface.style.clipPath = `circle(${state.p * reach}px at ${cx}px ${cy}px)`;
+    };
 
-      // Outgoing: fully tilted once its bottom edge reaches the top.
-      if (tiltOut && setter.inner) {
-        const left = clamp((y - (top + height - viewport)) / viewport);
-        setter.inner(ANGLE * left);
-      }
-    });
-  };
-
-  const flatten = () => {
-    setters.forEach((setter) => {
-      setter.face(0);
-      setter.inner?.(0);
-    });
-  };
-
-  const onRefresh = () => {
     measure();
-    update();
-  };
+    gsap.set(thread, {opacity: 1, scaleY: 0});
+    gsap.set(point, {opacity: 0, scale: 0});
+    paint();
 
-  ScrollTrigger.addEventListener("refreshInit", flatten);
-  ScrollTrigger.addEventListener("refresh", onRefresh);
-  ScrollTrigger.create({
-    trigger: box,
-    start: "top bottom",
-    end: "bottom top",
-    // Refreshed last, so it never re-tilts a face while others measure.
-    refreshPriority: -100,
-    onUpdate: update
+    gsap
+      .timeline({
+        defaults: {ease: "none"},
+        scrollTrigger: {
+          trigger: wrapper,
+          start: "top bottom",
+          end: "top 30%",
+          scrub: 0.6,
+          onRefreshInit: () => {
+            surface.style.clipPath = "";
+          },
+          onRefresh: () => {
+            measure();
+            paint();
+          }
+        }
+      })
+      .to(thread, {scaleY: 1, duration: 0.25, ease: "power1.in"}, 0)
+      .to(point, {opacity: 1, scale: 1, duration: 0.08, ease: "back.out(3)"}, 0.22)
+      .to(
+        state,
+        {
+          p: 1,
+          duration: 0.7,
+          ease: "power1.in",
+          onUpdate: paint
+        },
+        0.28
+      )
+      .to(thread, {opacity: 0, duration: 0.2}, 0.8)
+      .to(point, {opacity: 0, scale: 0.4, duration: 0.15}, 0.85);
   });
-
-  onRefresh();
-
-  return () => {
-    ScrollTrigger.removeEventListener("refreshInit", flatten);
-    ScrollTrigger.removeEventListener("refresh", onRefresh);
-  };
 }
 
 /** Footer: logo and columns settle in as the footer comes into view. */

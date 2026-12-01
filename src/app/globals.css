@@ -952,3 +952,18 @@
     content: counter(alva-section, decimal-leading-zero) / "";
   }
 }
+
+/*
+ * Bloom (home): the incoming section expands from a point. See Bloom and
+ * bloom in @/lib/motion/animations. The landing point sits in the top
+ * padding of the incoming section, above its index.
+ */
+@layer components {
+  .bloom {
+    --bloom-y: calc(var(--spacing-section) * 0.22);
+  }
+
+  .bloom-point {
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-alva-green) 22%, transparent);
+  }
+}

@@ -106,6 +106,7 @@ Capa de animación sobre el rediseño. El concepto no cambia: el azul pasa al ve
 - **SplitText y BlurText** (descartados): solo aceptan un `string`, así que no conservan el `<em>` final de `Emphasis` ni los `lang="en"`, y ocultan el texto con `visibility: hidden` hasta hidratar. Los titulares usan `SplitText` de GSAP directamente, que respeta los nodos anidados y se revierte al terminar.
 - **SpotlightCard** (descartado): trae superficie, borde y sombra propios fuera de la paleta (`#111`, blanco, sombras) y compite con el `fill-down`, que ya es el gesto de las tarjetas.
 - Descartados por WebGL/three/ogl (pesan y rompen la paleta): Aurora, Waves, LightRays y similares.
+- Transiciones del home (`Bloom`, reemplaza el scroll en caja 3D): «expansión desde un punto». En cuatro fronteras (Hero→Visión compartida, Por qué→Región, Región→Enfoque, Equipo→CTA) un hilo baja desde la sección saliente, cruza el borde y aterriza en un punto en el padding superior de la entrante; desde ese punto la nueva sección crece en círculo sobre la superficie anterior hasta cubrir la pantalla, como un mercado que crece desde su primer punto de presencia. Scrub con el scroll (reversible) en escritorio y móvil; el `clip-path` se quita al terminar. Las superficies dentro de un bloom no usan la apertura con inset (`surfaces`). Con movimiento reducido o sin JS, las secciones se ven normales y el hilo y el punto no aparecen.
 
 ## Feature flags y perfiles
 
