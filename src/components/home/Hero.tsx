@@ -48,8 +48,10 @@ export function Hero({content, locale}: Props) {
                 </span>
               </p>
             </div>
+            {/* The emphasized close ("América Latina.") always starts its
+                own line and never wraps inside. */}
             <h1
-              className="text-display-1 text-balance"
+              className="text-hero-title [&_em]:block [&_em]:whitespace-nowrap"
               data-m-i="title"
               data-m-pre=""
             >
