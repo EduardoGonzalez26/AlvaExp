@@ -3,7 +3,7 @@
 import {usePathname} from "next/navigation";
 import {
   approach,
-  boxScroll,
+  bloom,
   surfaces,
   diagrams,
   expansionMap,
@@ -102,8 +102,7 @@ export function PageMotion() {
           diagrams();
           surfaces(desktop);
           phases();
-          // Last: its trigger must refresh after every other one.
-          const cleanBox = desktop ? boxScroll() : undefined;
+          bloom();
 
           // Opening or closing a FAQ item changes the page height.
           let timer = 0;
@@ -120,7 +119,6 @@ export function PageMotion() {
           return () => {
             window.clearTimeout(timer);
             document.removeEventListener("toggle", onToggle, true);
-            cleanBox?.();
           };
         });
       } finally {
