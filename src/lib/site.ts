@@ -39,6 +39,6 @@ export function absoluteUrl(pathname: string): string {
  * nothing renders until real, approved details are added here.
  */
 export const contact: {email: string; phone: string} = {
-  email: "",
+  email: "alvaexpansion@gmail.com",
   phone: ""
 };

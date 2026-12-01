@@ -51,3 +51,33 @@
 
 ## Bloqueos
 - Ninguno conocido. Docs del kit (PRD, ARCHITECTURE, etc.) no verificados.
+
+## Checkpoint (2026-11-30)
+- Plataforma real: Railway (no Vercel). Variables en Project → Service → Variables; **Redeploy** reconstruye, **Restart** no reinicia el build.
+- Correo destino: alvaexpansion@gmail.com (publicado en `src/lib/site.ts`, footer `mailto`; sin test dependiente). Remitente definitivo: `Alva <no-reply@alvaexpansion.com>`.
+- Dominio `alvaexpansion.com` verificado en Resend (2026-11-30); remitente definitivo no-reply@alvaexpansion.com; pendiente Turnstile real y prueba de recepción.
+- Resend: cuenta creada; `RESEND_API_KEY` aún no cargada. Turnstile real aún no configurado.
+- Suite: `npm test` 10 archivos / 132 tests OK; lint y typecheck OK (verificado por el agente frontend).
+- Rate limit: producción exige Turnstile real o `/api/contact` responde 503. Railway documenta `X-Real-IP`; el código prioriza `X-Forwarded-For` (posible evasión falsificando el header). Parche propuesto **pendiente de aprobación**, no aplicado.
+
+## GA4 opt-in (2026-11-30, sin commit)
+- Implementado GA4 con consentimiento opt-in. Gate: solo con `SITE_INDEXABLE=true` Y `NEXT_PUBLIC_GA_MEASUREMENT_ID` válido (`G-...`); sin ID no hay banner ni script. Staging no mide.
+- Nuevos: `src/lib/analytics.ts` (validación ID, Consent Mode default denied → update granted, inyección idempotente de gtag.js, revocación y expiración de `_ga`/`_ga_*`), `src/lib/consent.ts` (clave `alva.analytics-consent.v1`, evento `alva:consent-open`, helpers puros), `src/components/consent/AnalyticsConsent.tsx`, `src/components/consent/ConsentSettingsButton.tsx`, `src/lib/__tests__/analytics.test.ts` (14 tests).
+- Modificados: layout (provider con namespace `Consent`, montaje del banner), `SiteFooter` (botón de ajustes en Legal, oculto si GA está off), Cookie Policy real mínima EN/ES (sigue `noindex`, fuera del sitemap; botón de ajustes gateado a GA on), `messages/{en,es}.json`, `src/content/{types,en,es}.ts`, `src/global.d.ts`.
+- SecDevOps: CSP Report-Only ampliada (`googletagmanager.com` en script/connect; `*.google-analytics.com` y `*.analytics.google.com` en connect; `*.google-analytics.com` en img), `.env.example` con `NEXT_PUBLIC_GA_MEASUREMENT_ID=`, `docs/launch-checklist.md` con cookies GA4 y pendientes.
+- Decisiones: GA4 enhanced measurement cubre cambios de ruta del App Router (sin `page_view` manual); se guarda preferencia en localStorage (no cookie); al rechazar/revocar se expiran `_ga*`; el copy legal es mínimo y queda pendiente de aprobación legal; Privacy Notice sigue placeholder.
+- Evidencia: `npm run lint` OK, `npm run typecheck` OK, `npm test` 11 archivos / 146 tests OK. Verificación final del build: `npm run build -- --webpack` compiló OK en 46 s, 18/18 páginas estáticas (+ `/_not-found`, API dinámica, robots y sitemap), sin warnings de tamaño. `--webpack` está soportado en Next.js 16.4.6.
+
+## Bloqueo activo: build Turbopack 0xc0000142 (GA4)
+- 2 intentos consecutivos de `npm run build` fallaron con el error literal:
+  `Error [TurbopackInternalError]: [project]/src/app/globals.css [app-client] (css) ... creating new process ... node process exited before we could connect to it with exit code: 0xc0000142`
+- Panic logs: `C:\Users\aryed\AppData\Local\Temp\next-panic-d5db785f10245e2f58c0f8d6205269eb.log` y `...-a470dd95e06efaf98a6c6df56284796a.log`.
+- Hipótesis: mismo fallo ambiental previo de Windows (no puede crear el worker de PostCSS/Turbopack: recursos, antivirus o heap), no el código nuevo. No hubo tercer intento (regla de 2 fallos).
+- Resuelto: el build funcionó usando el bundler webpack, lo que confirma que el fallo es ambiental de Windows, no del código. No fue necesario desplegar en Railway para verificar.
+- `npm run build` sigue usando Turbopack por defecto y puede fallar en esta máquina; el build alternativo es `npm run build -- --webpack`.
+
+## Pendientes GA4
+- Cargar el ID real `G-...` en Railway → Variables y hacer Redeploy; sin ID la analítica queda apagada.
+- QA manual con ID real: confirmar 0 peticiones a googletagmanager/google-analytics antes de aceptar; aceptar → page_view; rechazar/revocar → sin cookies `_ga*`.
+- Aprobación legal de Cookie Policy (y Privacy Notice, aún placeholder).
+- Verificación del build en Railway (Linux); el build local alternativo con `--webpack` ya pasó.

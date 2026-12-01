@@ -28,6 +28,14 @@
     "notFoundDescription": "La página que buscas no existe o cambió de dirección.",
     "backToHome": "Volver al inicio"
   },
+  "Consent": {
+    "title": "Cookies en este sitio",
+    "description": "Este sitio usa una cookie para recordar tu idioma y, solo con tu consentimiento, cookies de Google Analytics para entender cómo se usa el sitio. Puedes aceptar o rechazar la analítica ahora y cambiar tu elección después.",
+    "accept": "Aceptar analítica",
+    "reject": "Rechazar",
+    "settings": "Configurar cookies",
+    "policyLink": "Política de Cookies"
+  },
   "ContactForm": {
     "required": "obligatorio",
     "sending": "Enviando...",

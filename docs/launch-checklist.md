@@ -14,7 +14,8 @@ estén cerrados. No contiene secretos: los valores reales viven en Vercel
 - Start a Conversation sigue fuera del sitemap y con `noindex` incluso cuando
   el gate se abra, hasta completar los bloqueantes del formulario.
 - `CONTACT_EMAIL_MODE=console` en desarrollo; producción exige `resend`.
-- Sin analítica de terceros, sin píxeles y sin cookies de marketing.
+- La única analítica es GA4 opt-in (solo se carga tras consentimiento
+  explícito); sin píxeles ni cookies de marketing.
 
 ## 1. Bloqueantes de publicación del formulario
 
@@ -23,9 +24,11 @@ No publicar ni difundir el formulario hasta completar **todos** estos puntos:
 - [ ] Privacy Notice publicada, revisada y aprobada (EN/ES), con base legal,
       finalidad, conservación, destinatarios (Resend), derechos y contacto.
 - [ ] Cookie Policy publicada (EN/ES) y enlazada desde el footer y el
-      formulario, describiendo `NEXT_LOCALE` (ver sección 6).
-- [ ] Buzón real operativo (`CONTACT_TO_EMAIL`) y remitente verificado en
-      Resend (`CONTACT_FROM_EMAIL`); probar recepción real y respuesta.
+      formulario, describiendo `NEXT_LOCALE` y las cookies de GA4 (ver
+      sección 6).
+- [ ] Buzón real operativo (`CONTACT_TO_EMAIL` = `alvaexpansion@gmail.com`) y
+      remitente verificado en Resend (`CONTACT_FROM_EMAIL` definitivo:
+      `Alva <no-reply@alvaexpansion.com>`); probar recepción real y respuesta.
 - [ ] `CONTACT_EMAIL_MODE=resend` y `RESEND_API_KEY` configurados solo en
       Vercel (nunca en el repositorio).
 - [ ] Turnstile real configurado (`NEXT_PUBLIC_TURNSTILE_SITE_KEY`,
@@ -36,16 +39,24 @@ No publicar ni difundir el formulario hasta completar **todos** estos puntos:
 - [ ] Solo entonces: quitar `noindex: true` de Start a Conversation y añadir
       `"/start-a-conversation"` a `indexableRoutes` en `src/app/sitemap.ts`.
 
+### Pendientes inmediatos (2026-11-30)
+
+- [x] Verificar `alvaexpansion.com` en Resend (HECHO 2026-11-30).
+- [ ] Pasar `CONTACT_FROM_EMAIL` a `Alva <no-reply@alvaexpansion.com>` en
+      Railway (manual) y probar la recepción real; sigue pendiente.
+- [ ] Crear el widget Turnstile real para el dominio de Railway; sin widget
+      real, producción responde 503.
+
 ## 2. Dominio, DNS y HTTPS
 
-- [ ] Comprar `alvaexpansion.com` y decidir el dominio canónico
-      (`www` vs. apex; redirigir el otro con 308).
-- [ ] Añadir el dominio en Vercel (Project → Settings → Domains) y crear los
-      registros DNS indicados.
+- [ ] Decidir el dominio canónico (`www` vs. apex; redirigir el otro con 308).
+      El dominio ya existe y está verificado en Resend (2026-11-30).
+- [ ] Añadir el dominio en Railway (Project → Service → Settings → Networking
+      → Custom Domain) y crear los registros DNS indicados.
 - [ ] Verificar emisión y renovación automática del certificado TLS.
 - [ ] Forzar HTTPS y comprobar que HTTP redirige a HTTPS.
 - [ ] Configurar `NEXT_PUBLIC_SITE_URL=https://alvaexpansion.com` (sin slash
-      final) **en el entorno Production** y reconstruir.
+      final) **en el entorno Production** y hacer **Redeploy** (rebuild).
 - [ ] Revisar que canonical, hreflang, Open Graph y sitemap usan el dominio
       final.
 - [ ] HSTS (`Strict-Transport-Security`) solo se emite con
@@ -53,15 +64,15 @@ No publicar ni difundir el formulario hasta completar **todos** estos puntos:
       No enviar el dominio a la lista de preload hasta validar todos los
       subdominios.
 
-## 3. Variables de entorno en Vercel
+## 3. Variables de entorno en Railway
 
-Configurar por entorno (Production / Preview / Development). No compartir
-valores entre Production y Preview.
+Configurar por entorno (Production / staging / local). No compartir valores
+entre Production y staging.
 
-| Variable | Production | Preview/staging | Notas |
+| Variable | Production | Staging | Notas |
 | --- | --- | --- | --- |
-| `SITE_INDEXABLE` | `true` solo al lanzar | `false` | Server-side, build-time. Rebuild obligatorio. |
-| `NEXT_PUBLIC_SITE_URL` | `https://alvaexpansion.com` | URL exacta del preview | Se inlinea en build. Rebuild obligatorio. |
+| `SITE_INDEXABLE` | `true` solo al lanzar | `false` | Server-side, build-time. Redeploy obligatorio. |
+| `NEXT_PUBLIC_SITE_URL` | `https://alvaexpansion.com` | URL exacta del staging | Se inlinea en build. Redeploy obligatorio. |
 | `CONTACT_EMAIL_MODE` | `resend` | `console` | `console` en producción devuelve 503. |
 | `RESEND_API_KEY` | secreto real | vacío | Nunca `NEXT_PUBLIC_*`. |
 | `CONTACT_TO_EMAIL` | buzón real | buzón de pruebas | Sin PII en logs. |
@@ -69,15 +80,20 @@ valores entre Production y Preview.
 | `TURNSTILE_SECRET_KEY` | secreto real | test/vacío | Server-side. |
 | `NEXT_PUBLIC_TURNSTILE_SITE_KEY` | site key real | test key | Público, inlineado en build. |
 | `NEXT_PUBLIC_SHOW_EDGAR_PROFILE` | según aprobación | `false` | Público, inlineado en build. |
+| `NEXT_PUBLIC_GA_MEASUREMENT_ID` | Pendiente (ID real) | vacío | Público, inlineado en build. Vacío o inválido desactiva GA4; solo mide si `SITE_INDEXABLE=true`. Formato `G-XXXXXXXXXX`. |
+
+En Railway, las variables se editan en **Project → Service → Variables**.
+Cambiar una variable exige **Redeploy** para reconstruir; **Restart** solo
+reinicia el proceso y no reinicia el build.
 
 Recordatorio:
 
 - `NEXT_PUBLIC_*` se inlinea en el bundle en **build**: cambiarla exige
-  rebuild y redeploy.
+  **Redeploy** (rebuild).
 - `SITE_INDEXABLE` también se evalúa en build porque metadata, `robots.txt` y
   sitemap son estáticos, y debe seguir disponible en runtime para rutas
-  dinámicas (404) y headers. Cambiarla exige rebuild y redeploy.
-- Los secretos se guardan en Vercel (o en el gestor del equipo), nunca en
+  dinámicas (404) y headers. Cambiarla exige **Redeploy** (rebuild).
+- Los secretos se guardan en Railway (o en el gestor del equipo), nunca en
   `.env.example`, README, capturas ni issues.
 
 ## 4. Legal
@@ -111,7 +127,8 @@ Recordatorio:
 
 ## 6. Cookies
 
-La única cookie propia prevista es `NEXT_LOCALE`.
+La única cookie propia prevista es `NEXT_LOCALE`. GA4 solo añade cookies de
+terceros después del consentimiento explícito.
 
 | Atributo | Valor |
 | --- | --- |
@@ -124,10 +141,22 @@ La única cookie propia prevista es `NEXT_LOCALE`.
 | `Secure` | Sí en producción (HTTPS); no en desarrollo local por HTTP |
 | `HttpOnly` | No |
 
-`HttpOnly` no se activa porque la API `localeCookie` de next-intl no lo
-expone y el selector de idioma escribe la misma cookie desde el navegador.
-No contiene información sensible ni se usa para seguimiento. Debe figurar en
-la Cookie Policy antes del lanzamiento.
+| Cookie | Proveedor | Finalidad | Duración | Ruta | `SameSite` | `Secure` | `HttpOnly` | Consentimiento |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `_ga` | Google Analytics 4 (tercero) | Medición agregada de uso | Hasta 2 años | `/` | `Lax` | Sí en producción | No | Solo tras consentimiento explícito |
+| `_ga_<container-id>` | Google Analytics 4 (tercero) | Medición agregada de uso | Hasta 2 años | `/` | `Lax` | Sí en producción | No | Solo tras consentimiento explícito |
+
+Google Analytics 4 no se carga antes de aceptar: el script de
+`googletagmanager.com` solo se inyecta tras el consentimiento. La preferencia
+se guarda en `localStorage` bajo la clave `alva.analytics-consent.v1` (no es
+una cookie) y puede revocarse desde el footer o la Cookie Policy. En staging no
+se mide (`SITE_INDEXABLE=false`).
+
+`HttpOnly` no se activa en `NEXT_LOCALE` porque la API `localeCookie` de
+next-intl no lo expone y el selector de idioma escribe la misma cookie desde el
+navegador. No contiene información sensible ni se usa para seguimiento. Tanto
+`NEXT_LOCALE` como las cookies de GA4 deben figurar en la Cookie Policy antes
+del lanzamiento; su publicación y aprobación legal siguen pendientes.
 
 ## 7. Protección de staging en Vercel
 
@@ -167,9 +196,12 @@ dominio final, valorar condicionarlo a `VERCEL_ENV === "production"` en
   - picos de `RATE_LIMITED` o `TURNSTILE_FAILED`.
 - No registrar el cuerpo de la petición ni la respuesta del proveedor de
   correo si incluye direcciones.
-- No añadir Sentry, GA, Vercel Analytics, Speed Insights ni píxeles sin
-  consentimiento y sin actualizar Privacy/Cookie Policy. Si se añade un
-  proveedor, revisar su CSP y su retención.
+- GA4 ya está implementado detrás de consentimiento opt-in, pero siguen
+  pendientes el ID real (`NEXT_PUBLIC_GA_MEASUREMENT_ID`) y la aprobación legal
+  de la Cookie Policy. No darlo por activo hasta cerrar ambos puntos.
+- No añadir Sentry, Vercel Analytics, Speed Insights, píxeles ni otros
+  proveedores sin consentimiento y sin actualizar Privacy/Cookie Policy. Si se
+  añade un proveedor, revisar su CSP y su retención.
 - Documentar el runbook de fallo de correo: comprobar configuración, cuota y
   estado de Resend; responder manualmente si hay solicitudes afectadas.
 

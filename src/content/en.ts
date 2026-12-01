@@ -483,5 +483,77 @@ export const en: SiteContent = {
       heading: "Referring a company or proposing a collaboration?",
       body: "Use the same form and select the type of inquiry. For a referral, tell us about the company and why the fit seems worth exploring. For a collaboration, tell us what you bring and the kind of project where it applies."
     }
+  },
+  cookiePolicy: {
+    meta: {
+      title: "Cookie Policy · Alva",
+      description:
+        "The cookies and local storage this site uses, including Google Analytics cookies that load only after you accept."
+    },
+    hero: {
+      eyebrow: "Legal",
+      title: "Cookie Policy",
+      lead:
+        "This page explains the cookies and local storage used by this site, what they are for and how you can change your analytics choice."
+    },
+    overview: {
+      heading: "What this site stores",
+      paragraphs: [
+        "This site stores a small amount of information in your browser. Some of it is needed to remember your language. Google Analytics is optional and loads only after you accept analytics.",
+        "When you first visit, a notice lets you accept or reject analytics. You can reopen it from the Cookie settings link in the footer or from this page, and change your choice at any time."
+      ]
+    },
+    cookies: {
+      heading: "Cookies",
+      caption: "Cookies used by this site",
+      columns: {
+        name: "Name",
+        purpose: "Purpose",
+        provider: "Provider",
+        duration: "Duration"
+      },
+      rows: [
+        {
+          name: "NEXT_LOCALE",
+          purpose: "Essential: remembers the language you selected.",
+          provider: "Alva (first party)",
+          duration: "1 year"
+        },
+        {
+          name: "_ga",
+          purpose:
+            "Analytics: distinguishes visitors so site usage can be measured. Set only after you accept analytics.",
+          provider: "Google Analytics (third party)",
+          duration: "Up to 2 years"
+        },
+        {
+          name: "_ga_<container-id>",
+          purpose:
+            "Analytics: keeps the session state for Google Analytics 4. Set only after you accept analytics.",
+          provider: "Google Analytics (third party)",
+          duration: "Up to 2 years"
+        }
+      ]
+    },
+    preference: {
+      heading: "Your analytics preference",
+      paragraphs: [
+        "Your choice is stored in localStorage under alva.analytics-consent.v1 with the value granted or denied. It stays in your browser, is not sent to our servers and does not identify you.",
+        "The preference is stored only to remember your decision. If you clear this site's data in your browser, the notice will ask again."
+      ]
+    },
+    managing: {
+      heading: "Managing cookies in your browser",
+      paragraphs: [
+        "You can delete or block cookies in your browser settings. If you block the NEXT_LOCALE cookie, the site will not remember the language you selected.",
+        "Rejecting analytics removes the analytics cookies stored by this site and stops Google Analytics from using them. The Google Analytics opt-out add-on below is another way to opt out across sites."
+      ]
+    },
+    links: {
+      heading: "More information",
+      privacyLabel: "Privacy Notice",
+      optOutLabel: "Google Analytics opt-out browser add-on",
+      optOutUrl: "https://tools.google.com/dlpage/gaoptout"
+    }
   }
 };

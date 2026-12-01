@@ -1,12 +1,15 @@
+import type {ReactNode} from "react";
 import Image from "next/image";
 import {getTranslations} from "next-intl/server";
 import {getPathname, Link} from "@/i18n/navigation";
 import type {Locale} from "@/content/types";
 import {BRAND_DESCRIPTOR, COPYRIGHT} from "@/content/brand";
+import {isAnalyticsEnabled} from "@/lib/analytics";
 import {getNavigation, type NavItem} from "@/lib/nav";
 import {contact} from "@/lib/site";
 import {cn} from "@/lib/cn";
 import {getSiteContent} from "@/content";
+import {ConsentSettingsButton} from "@/components/consent/ConsentSettingsButton";
 import {ButtonLink} from "@/components/ui/ButtonLink";
 import {Container} from "@/components/ui/Container";
 import {EnglishTerm} from "@/components/ui/EnglishTerm";
@@ -26,11 +29,13 @@ const labelClass = "mb-2 font-mono text-eyebrow uppercase";
 function FooterColumn({
   id,
   title,
-  items
+  items,
+  children
 }: {
   id: string;
   title: string;
   items: NavItem[];
+  children?: ReactNode;
 }) {
   return (
     <nav aria-labelledby={id} data-m="footer-item">
@@ -45,6 +50,7 @@ function FooterColumn({
             </Link>
           </li>
         ))}
+        {children}
       </ul>
     </nav>
   );
@@ -63,9 +69,11 @@ function FooterColumn({
 export async function SiteFooter({locale}: Props) {
   const t = await getTranslations({locale, namespace: "Ui"});
   const nav = await getTranslations({locale, namespace: "Nav"});
+  const consent = await getTranslations({locale, namespace: "Consent"});
   const navigation = await getNavigation(locale);
   const content = getSiteContent(locale);
   const hasContact = Boolean(contact.email || contact.phone);
+  const analyticsEnabled = isAnalyticsEnabled();
   const howPath = getPathname({href: "/how-we-work", locale});
 
   // The method, from the site's own copy: stage name (English term) and the
@@ -186,7 +194,17 @@ export async function SiteFooter({locale}: Props) {
             id="footer-legal"
             items={navigation.legal}
             title={t("legalNavigation")}
-          />
+          >
+            {analyticsEnabled ? (
+              <li>
+                <ConsentSettingsButton
+                  className={cn(linkClass, "cursor-pointer text-left")}
+                >
+                  {consent("settings")}
+                </ConsentSettingsButton>
+              </li>
+            ) : null}
+          </FooterColumn>
 
           <div data-m="footer-item">
             <p className={labelClass}>{t("language")}</p>

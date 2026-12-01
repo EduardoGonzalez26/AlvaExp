@@ -260,10 +260,51 @@ export type StartAConversationContent = {
   };
 };
 
+export type CookieTableRow = {
+  name: string;
+  purpose: string;
+  provider: string;
+  duration: string;
+};
+
+export type CookiePolicyContent = {
+  meta: PageMeta;
+  hero: {
+    eyebrow: string;
+    title: string;
+    lead: string;
+  };
+  overview: {
+    heading: string;
+    paragraphs: string[];
+  };
+  cookies: {
+    heading: string;
+    caption: string;
+    columns: CookieTableRow;
+    rows: CookieTableRow[];
+  };
+  preference: {
+    heading: string;
+    paragraphs: string[];
+  };
+  managing: {
+    heading: string;
+    paragraphs: string[];
+  };
+  links: {
+    heading: string;
+    privacyLabel: string;
+    optOutLabel: string;
+    optOutUrl: string;
+  };
+};
+
 export type SiteContent = {
   home: HomeContent;
   howWeWork: HowWeWorkContent;
   whyLatinAmerica: WhyLatinAmericaContent;
   about: AboutContent;
   startAConversation: StartAConversationContent;
+  cookiePolicy: CookiePolicyContent;
 };

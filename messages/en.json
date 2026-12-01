@@ -28,6 +28,14 @@
     "notFoundDescription": "The page you are looking for does not exist or has moved.",
     "backToHome": "Back to Home"
   },
+  "Consent": {
+    "title": "Cookies on this site",
+    "description": "This site uses a language preference cookie and, only with your consent, Google Analytics cookies to understand how the site is used. You can accept or reject analytics now and change your choice later.",
+    "accept": "Accept analytics",
+    "reject": "Reject",
+    "settings": "Cookie settings",
+    "policyLink": "Cookie Policy"
+  },
   "ContactForm": {
     "required": "required",
     "sending": "Sending...",

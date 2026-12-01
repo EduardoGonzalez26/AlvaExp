@@ -11,3 +11,12 @@ declare module "next-intl" {
     Messages: typeof en;
   }
 }
+
+declare global {
+  interface Window {
+    /** Google Analytics command queue, created just before gtag.js loads. */
+    dataLayer?: unknown[];
+    /** Command helper used to queue Consent Mode and config calls. */
+    gtag?: (...args: unknown[]) => void;
+  }
+}

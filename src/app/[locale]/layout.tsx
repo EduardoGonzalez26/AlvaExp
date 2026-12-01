@@ -7,6 +7,7 @@ import {BRAND_ASSETS, BRAND_LOCKUP, OG_IMAGE_SIZE} from "@/content/brand";
 import {getPathname} from "@/i18n/navigation";
 import {routing} from "@/i18n/routing";
 import {getSiteContent} from "@/content";
+import {getGaMeasurementId, isAnalyticsEnabled} from "@/lib/analytics";
 import {getCountryOptions} from "@/lib/countries";
 import {getTurnstileSiteKey} from "@/lib/contact/site-key";
 import {isSiteIndexable} from "@/lib/indexing";
@@ -14,6 +15,7 @@ import {buildSiteSchema} from "@/lib/schema";
 import {pageUrl} from "@/lib/seo";
 import {siteUrl} from "@/lib/site";
 import {JsonLd} from "@/components/seo/JsonLd";
+import {AnalyticsConsent} from "@/components/consent/AnalyticsConsent";
 import {SiteFooter} from "@/components/layout/SiteFooter";
 import {SiteHeader} from "@/components/layout/SiteHeader";
 import {RouteLoader} from "@/components/motion/RouteLoader";
@@ -111,7 +113,8 @@ export default async function LocaleLayout({children, params}: Props) {
   }
 
   const t = await getTranslations({locale, namespace: "Ui"});
-  const {Ui, ContactForm} = await getMessages();
+  const {Ui, ContactForm, Consent} = await getMessages();
+  const measurementId = isAnalyticsEnabled() ? getGaMeasurementId() : null;
 
   return (
     <html
@@ -129,7 +132,7 @@ export default async function LocaleLayout({children, params}: Props) {
           )}
         />
         {/* Only the strings used by Client Components travel to the browser. */}
-        <NextIntlClientProvider messages={{Ui, ContactForm}}>
+        <NextIntlClientProvider messages={{Ui, ContactForm, Consent}}>
           <SmoothScroll />
           <PageMotion />
           <RouteLoader />
@@ -154,6 +157,9 @@ export default async function LocaleLayout({children, params}: Props) {
             {children}
           </main>
           <SiteFooter locale={locale} />
+          {measurementId ? (
+            <AnalyticsConsent measurementId={measurementId} />
+          ) : null}
         </NextIntlClientProvider>
       </body>
     </html>

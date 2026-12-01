@@ -1,0 +1,164 @@
+import {afterEach, describe, expect, it} from "vitest";
+import {getGaMeasurementId, isAnalyticsEnabled} from "../analytics";
+import {
+  CONSENT_STORAGE_KEY,
+  isAnalyticsCookieName,
+  parseConsent,
+  readConsent,
+  writeConsent
+} from "../consent";
+
+const originalSiteIndexable = process.env.SITE_INDEXABLE;
+const originalMeasurementId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID;
+
+afterEach(() => {
+  if (originalSiteIndexable === undefined) {
+    delete process.env.SITE_INDEXABLE;
+  } else {
+    process.env.SITE_INDEXABLE = originalSiteIndexable;
+  }
+
+  if (originalMeasurementId === undefined) {
+    delete process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID;
+  } else {
+    process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID = originalMeasurementId;
+  }
+});
+
+describe("getGaMeasurementId", () => {
+  it("returns null when the value is absent or blank", () => {
+    delete process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID;
+
+    expect(getGaMeasurementId()).toBeNull();
+    expect(getGaMeasurementId(undefined)).toBeNull();
+    expect(getGaMeasurementId(null)).toBeNull();
+    expect(getGaMeasurementId("")).toBeNull();
+    expect(getGaMeasurementId("   ")).toBeNull();
+  });
+
+  it("rejects values that are not GA4 measurement IDs", () => {
+    for (const value of ["UA-12345-1", "G-", "GT-ABC123", "g-abc123", "G-ABC 123"]) {
+      expect(getGaMeasurementId(value)).toBeNull();
+    }
+  });
+
+  it("accepts a valid ID and trims surrounding whitespace", () => {
+    expect(getGaMeasurementId("G-ABC123")).toBe("G-ABC123");
+    expect(getGaMeasurementId("  G-ABC123  ")).toBe("G-ABC123");
+  });
+
+  it("reads the environment variable by default", () => {
+    process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID = " G-ENV123 ";
+
+    expect(getGaMeasurementId()).toBe("G-ENV123");
+  });
+});
+
+describe("isAnalyticsEnabled", () => {
+  it("requires the indexing gate even with a valid ID", () => {
+    process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID = "G-ABC123";
+    process.env.SITE_INDEXABLE = "false";
+    expect(isAnalyticsEnabled()).toBe(false);
+
+    delete process.env.SITE_INDEXABLE;
+    expect(isAnalyticsEnabled()).toBe(false);
+  });
+
+  it("requires a valid measurement ID even when the gate is open", () => {
+    process.env.SITE_INDEXABLE = "true";
+
+    delete process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID;
+    expect(isAnalyticsEnabled()).toBe(false);
+
+    process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID = "UA-12345-1";
+    expect(isAnalyticsEnabled()).toBe(false);
+
+    process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID = "G-";
+    expect(isAnalyticsEnabled()).toBe(false);
+  });
+
+  it("enables analytics only with both the gate and a valid ID", () => {
+    process.env.SITE_INDEXABLE = "true";
+    process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID = "G-ABC123";
+
+    expect(isAnalyticsEnabled()).toBe(true);
+  });
+});
+
+describe("parseConsent", () => {
+  it("accepts only the two stored decisions", () => {
+    expect(parseConsent("granted")).toBe("granted");
+    expect(parseConsent("denied")).toBe("denied");
+  });
+
+  it("treats absent or unknown values as no decision", () => {
+    for (const value of [null, undefined, "", "GRANTED", "true", "denied "]) {
+      expect(parseConsent(value)).toBeNull();
+    }
+  });
+});
+
+function createStorage() {
+  const values = new Map<string, string>();
+
+  return {
+    values,
+    getItem: (key: string) => values.get(key) ?? null,
+    setItem: (key: string, value: string) => {
+      values.set(key, value);
+    }
+  };
+}
+
+describe("readConsent and writeConsent", () => {
+  it("writes and reads the decision under the versioned key", () => {
+    const storage = createStorage();
+
+    writeConsent(storage, "granted");
+    expect(storage.values.get(CONSENT_STORAGE_KEY)).toBe("granted");
+    expect(readConsent(storage)).toBe("granted");
+
+    writeConsent(storage, "denied");
+    expect(readConsent(storage)).toBe("denied");
+  });
+
+  it("treats absent or invalid stored values as no decision", () => {
+    const storage = createStorage();
+
+    expect(readConsent(storage)).toBeNull();
+
+    storage.values.set(CONSENT_STORAGE_KEY, "yes");
+    expect(readConsent(storage)).toBeNull();
+
+    expect(readConsent(null)).toBeNull();
+    expect(readConsent(undefined)).toBeNull();
+  });
+
+  it("survives storage that is unavailable", () => {
+    const blocked = {
+      getItem(): string | null {
+        throw new Error("blocked");
+      },
+      setItem(): void {
+        throw new Error("blocked");
+      }
+    };
+
+    expect(readConsent(blocked)).toBeNull();
+    expect(() => writeConsent(blocked, "denied")).not.toThrow();
+  });
+});
+
+describe("isAnalyticsCookieName", () => {
+  it("matches GA4 cookies", () => {
+    for (const name of ["_ga", "_ga_ABC123", "_ga_ABC123_XYZ"]) {
+      expect(isAnalyticsCookieName(name)).toBe(true);
+    }
+  });
+
+  it("does not match unrelated cookies", () => {
+    for (const name of ["NEXT_LOCALE", "ga", "_gcl_au", "__ga"]) {
+      expect(isAnalyticsCookieName(name)).toBe(false);
+    }
+  });
+});
