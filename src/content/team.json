@@ -1,0 +1,62 @@
+{
+  "members": [
+    {
+      "id": "emilio",
+      "name": {
+        "es": "Emilio Rivas",
+        "en": "Emilio Rivas Garin"
+      },
+      "visible": true,
+      "photo": null,
+      "summary": {
+        "es": "Emilio cuenta con más de una década de experiencia en desarrollo de negocio, finanzas y operaciones en Estados Unidos y México. Ha construido equipos y capacidades regionales desde México y ha dirigido una organización multidisciplinaria de más de 30 profesionales que daba apoyo a las Américas. Cuenta con un Executive MBA del IPADE Business School.",
+        "en": "Emilio brings more than a decade of experience in business development, finance and operations in the United States and Mexico. He has built regional teams and capabilities from Mexico and led a multidisciplinary organization of more than 30 professionals supporting the Americas. He holds an Executive MBA from IPADE Business School."
+      },
+      "bio": {
+        "es": [
+          "Emilio cuenta con más de una década de experiencia en desarrollo comercial, finanzas y operaciones en Estados Unidos y México. Su trayectoria incluye la creación de equipos regionales y capacidades operativas con base en México dentro de una multinacional del sector de salud visual, así como la dirección de una organización multidisciplinaria de más de 30 profesionales que daba apoyo a Norteamérica y las Américas.",
+          "Su experiencia abarca planeación de negocio, precios, gestión de ingresos, análisis de datos y operaciones comerciales. Antes, dirigió ventas, desarrollo de negocio y relaciones con clientes en una agencia de servicios de marketing en Miami.",
+          "Tiene su base en Ciudad de México, cuenta con un Executive MBA del IPADE Business School y trabaja en inglés y español."
+        ],
+        "en": [
+          "Emilio brings more than a decade of experience in commercial development, finance and operations in the United States and Mexico. His experience includes building regional teams and operating capabilities based in Mexico within a global eye care company, and leading a multidisciplinary organization of more than 30 professionals supporting North America and the Americas.",
+          "His background spans business planning, pricing, revenue management, data analysis and commercial operations. Earlier, he led sales, business development and client relationships at a marketing services agency in Miami.",
+          "Based in Mexico City, he holds an Executive MBA from IPADE Business School and works in English and Spanish."
+        ]
+      }
+    },
+    {
+      "id": "edgar",
+      "name": {
+        "es": "Edgar Hintze",
+        "en": "Edgar Hintze"
+      },
+      "visible": true,
+      "photo": null,
+      "summary": {
+        "es": "Edgar tiene experiencia en crecimiento comercial, retail y comercio electrónico en canales de venta de México y Estados Unidos, con trayectoria en Amazon, Logitech y Kellogg’s. Como General Manager para México de Amplified Industries, trabaja en la apertura del mercado mexicano. Cuenta con un Executive MBA del IPADE Business School.",
+        "en": "Edgar brings experience in commercial growth, retail and ecommerce across Mexico and U.S. sales channels, with a background at Amazon, Logitech and Kellogg’s. As General Manager for Mexico at Amplified Industries, he is working to open the Mexican market. He holds an Executive MBA from IPADE Business School."
+      },
+      "bio": {
+        "es": [
+          "Edgar tiene experiencia en crecimiento comercial, retail y comercio electrónico en canales de venta de México y Estados Unidos. Actualmente es General Manager para México de Amplified Industries, donde trabaja en la apertura del mercado mexicano.",
+          "Antes fue Direct to Consumer Manager en Logitech México y gestionó cuentas de comercio electrónico en Estados Unidos con Amazon y Walmart para Mobi Muebles. En Amazon México trabajó en reclutamiento y gestión de proveedores, incluida la categoría de monitores. Anteriormente, en Kellogg’s, manejó cuentas clave de retail con presupuestos anuales de ventas de hasta MXN 320 millones.",
+          "Estudió Negocios Internacionales en la Universidad Anáhuac, cuenta con un Executive MBA del IPADE Business School y trabaja en inglés y español."
+        ],
+        "en": [
+          "Edgar brings experience in commercial growth, retail and ecommerce across Mexico and U.S. sales channels. He serves as General Manager for Mexico at Amplified Industries, working to open the Mexican market.",
+          "He previously served as Direct to Consumer Manager at Logitech Mexico and managed U.S. ecommerce accounts with Amazon and Walmart at Mobi Muebles. At Amazon Mexico, he worked in vendor recruitment and management, including the monitors category. Earlier at Kellogg’s, he managed key retail accounts with annual sales budgets of up to MXN 320 million.",
+          "He studied International Business at Universidad Anáhuac, holds an Executive MBA from IPADE Business School and works in English and Spanish."
+        ]
+      }
+    }
+  ],
+  "contact": {
+    "email": "alvaexpansion@gmail.com",
+    "phone": "",
+    "address": {
+      "es": "",
+      "en": ""
+    }
+  }
+}
