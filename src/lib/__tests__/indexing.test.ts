@@ -42,7 +42,7 @@ describe("robots", () => {
 
     const result = robots();
 
-    expect(result.rules).toEqual({userAgent: "*", allow: "/"});
+    expect(result.rules).toEqual({userAgent: "*", allow: "/", disallow: "/admin"});
     expect(String(result.sitemap)).toMatch(/\/sitemap\.xml$/);
   });
 });
