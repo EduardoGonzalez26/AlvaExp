@@ -11,6 +11,9 @@ export default defineConfig({
     environment: "node",
     include: ["src/**/*.test.ts"],
     clearMocks: true,
-    restoreMocks: true
+    restoreMocks: true,
+    // next-intl imports "next/navigation" without an extension, which Node's
+    // ESM resolver rejects; let Vite resolve it (needed by @/i18n/navigation).
+    server: {deps: {inline: ["next-intl"]}}
   }
 });

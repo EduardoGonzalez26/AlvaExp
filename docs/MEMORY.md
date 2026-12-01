@@ -81,3 +81,7 @@
 - QA manual con ID real: confirmar 0 peticiones a googletagmanager/google-analytics antes de aceptar; aceptar → page_view; rechazar/revocar → sin cookies `_ga*`.
 - Aprobación legal de Cookie Policy (y Privacy Notice, aún placeholder).
 - Verificación del build en Railway (Linux); el build local alternativo con `--webpack` ya pasó.
+
+## Selector de idioma (2026-11-30)
+- Fix: en SSG de /es, `usePathname()` de next-intl devuelve "/cookie-policy/" (ruta interna con barra) y el switcher renderizaba "/es/cookie-policy/" (redirección). `toInternalPathname` (src/lib/locale.ts) normaliza a la clave de `routing.pathnames`; la opción actual va sin `locale` (sin /en/ forzado). El 307 de "/en/…" al cambiar ES→EN se mantiene: es lo que actualiza NEXT_LOCALE.
+- En observación (no tocar sin aprobación): 404 RSC en enlaces legales. Con curl y navegación normal no da 404 (probable deploy o pestaña vieja). Sí se reproduce tras cambiar ES→EN con el switcher: prefetch `/how-we-work/`, `/cookie-policy/`, `/why-latin-america/?_rsc=5wVN6US65eJT-yJe` → 404 (también en prod con el código anterior).

@@ -5,6 +5,7 @@ import {useLocale, useTranslations} from "next-intl";
 import {Link, usePathname, useRouter} from "@/i18n/navigation";
 import {routing} from "@/i18n/routing";
 import {cn} from "@/lib/cn";
+import {toInternalPathname} from "@/lib/locale";
 import {BoldOnHover} from "@/components/ui/BoldOnHover";
 
 type Props = {
@@ -46,7 +47,8 @@ let finishTransition: (() => void) | null = null;
 export function LocaleSwitcher({className, tone = "light"}: Props) {
   const t = useTranslations("Ui");
   const currentLocale = useLocale();
-  const pathname = usePathname();
+  // Same internal route key on server and client (see toInternalPathname).
+  const pathname = toInternalPathname(usePathname());
   const router = useRouter();
 
   // The new language has rendered: let the transition play.
@@ -122,7 +124,10 @@ export function LocaleSwitcher({className, tone = "light"}: Props) {
                 href={pathname}
                 hrefLang={locale}
                 lang={locale}
-                locale={locale}
+                // Only a language change needs `locale`: next-intl then forces
+                // the prefix (/en/…) so the middleware updates NEXT_LOCALE. The
+                // current option links straight to the canonical URL.
+                locale={isCurrent ? undefined : locale}
                 onClick={(event) => switchTo(event, locale)}
               >
                 <BoldOnHover reserve="font-medium" weight="group-hover/bold:font-medium group-focus-visible/bold:font-medium">
