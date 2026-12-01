@@ -1,5 +1,5 @@
 import {afterEach, describe, expect, it} from "vitest";
-import {getGaMeasurementId, isAnalyticsEnabled} from "../analytics";
+import {createGtag, getGaMeasurementId, isAnalyticsEnabled} from "../analytics";
 import {
   CONSENT_STORAGE_KEY,
   isAnalyticsCookieName,
@@ -51,6 +51,38 @@ describe("getGaMeasurementId", () => {
     process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID = " G-ENV123 ";
 
     expect(getGaMeasurementId()).toBe("G-ENV123");
+  });
+});
+
+describe("createGtag", () => {
+  type QueuedCommand = {length: number; [index: number]: unknown};
+
+  it("queues the array-like arguments object, not a real array", () => {
+    const dataLayer: unknown[] = [];
+    const gtag = createGtag(dataLayer);
+
+    gtag("config", "G-TEST");
+
+    expect(dataLayer).toHaveLength(1);
+    const command = dataLayer[0] as QueuedCommand;
+    expect(Array.isArray(command)).toBe(false);
+    expect(command.length).toBe(2);
+    expect(command[0]).toBe("config");
+    expect(command[1]).toBe("G-TEST");
+  });
+
+  it("preserves every argument, including objects", () => {
+    const dataLayer: unknown[] = [];
+    const gtag = createGtag(dataLayer);
+    const params = {test_param: "alva"};
+
+    gtag("event", "test_alva", params);
+
+    const command = dataLayer[0] as QueuedCommand;
+    expect(command.length).toBe(3);
+    expect(command[0]).toBe("event");
+    expect(command[1]).toBe("test_alva");
+    expect(command[2]).toBe(params);
   });
 });
 

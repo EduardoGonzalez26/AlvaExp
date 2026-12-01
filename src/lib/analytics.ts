@@ -46,14 +46,22 @@ export function isAnalyticsEnabled(): boolean {
   return isSiteIndexable() && getGaMeasurementId() !== null;
 }
 
+/**
+ * Queues gtag commands the way the official snippet does: gtag.js expects the
+ * array-like `arguments` object, not a real array. Pushing an array leaves
+ * `consent`, `config` and `event` unprocessed (no g/collect requests).
+ */
+export function createGtag(dataLayer: unknown[]): Gtag {
+  return function gtag() {
+    // eslint-disable-next-line prefer-rest-params -- gtag.js requires the array-like arguments object.
+    dataLayer.push(arguments as unknown as unknown[]);
+  };
+}
+
 /** Creates the command queue and the gtag helper exactly once. */
 function ensureGtag(): Gtag {
-  window.dataLayer = window.dataLayer ?? [];
-  window.gtag =
-    window.gtag ??
-    ((...args: unknown[]) => {
-      window.dataLayer?.push(args);
-    });
+  const dataLayer = (window.dataLayer = window.dataLayer ?? []);
+  window.gtag = window.gtag ?? createGtag(dataLayer);
 
   return window.gtag;
 }
