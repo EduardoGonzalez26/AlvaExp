@@ -7,7 +7,11 @@ import {BRAND_ASSETS, BRAND_LOCKUP, OG_IMAGE_SIZE} from "@/content/brand";
 import {getPathname} from "@/i18n/navigation";
 import {routing} from "@/i18n/routing";
 import {getSiteContent} from "@/content";
-import {getGaMeasurementId, isAnalyticsEnabled} from "@/lib/analytics";
+import {
+  getGaMeasurementId,
+  getGtmId,
+  isAnalyticsEnabled
+} from "@/lib/analytics";
 import {getCountryOptions} from "@/lib/countries";
 import {getTurnstileSiteKey} from "@/lib/contact/site-key";
 import {isSiteIndexable} from "@/lib/indexing";
@@ -114,7 +118,9 @@ export default async function LocaleLayout({children, params}: Props) {
 
   const t = await getTranslations({locale, namespace: "Ui"});
   const {Ui, ContactForm, Consent} = await getMessages();
-  const measurementId = isAnalyticsEnabled() ? getGaMeasurementId() : null;
+  const analyticsEnabled = isAnalyticsEnabled();
+  const measurementId = analyticsEnabled ? getGaMeasurementId() : null;
+  const gtmId = analyticsEnabled ? getGtmId() : null;
 
   return (
     <html
@@ -157,8 +163,8 @@ export default async function LocaleLayout({children, params}: Props) {
             {children}
           </main>
           <SiteFooter locale={locale} />
-          {measurementId ? (
-            <AnalyticsConsent measurementId={measurementId} />
+          {measurementId || gtmId ? (
+            <AnalyticsConsent gtmId={gtmId} measurementId={measurementId} />
           ) : null}
         </NextIntlClientProvider>
       </body>

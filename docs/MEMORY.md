@@ -82,6 +82,13 @@
 - Aprobación legal de Cookie Policy (y Privacy Notice, aún placeholder).
 - Verificación del build en Railway (Linux); el build local alternativo con `--webpack` ya pasó.
 
+## GTM opt-in (2026-12-01)
+- `NEXT_PUBLIC_GTM_ID` (formato `GTM-[A-Z0-9]+`, vacío = off) se valida en `src/lib/analytics.ts`; el banner aparece si hay GA4 o GTM y `SITE_INDEXABLE=true`. GTM solo se carga tras consentimiento (opt-in), nunca con `<noscript>`.
+- Contenedor `GTM-5QZ6NBM8` inspeccionado: publicado pero VACÍO (0 tags/triggers). GA4 directo sigue siendo la única fuente de `page_view`; no se añade ningún tag GA4 desde el código.
+- Bootstrap compartido: Consent Mode default denied → update granted una sola vez, `config` GA4 + `gtag.js` si hay ID, y `gtm.js` si hay contenedor; inyecciones idempotentes. Revocar actualiza consent a denied y expira `_ga*`.
+- CSP Report-Only: `https://tagassistant.google.com` en `connect-src` y `frame-src` para Preview/Tag Assistant.
+- Pendiente: si algún día se añade un tag GA4 dentro de GTM, configurarlo con `send_page_view: false` para no duplicar `page_view`.
+
 ## Selector de idioma (2026-11-30)
 - Fix: en SSG de /es, `usePathname()` de next-intl devuelve "/cookie-policy/" (ruta interna con barra) y el switcher renderizaba "/es/cookie-policy/" (redirección). `toInternalPathname` (src/lib/locale.ts) normaliza a la clave de `routing.pathnames`; la opción actual va sin `locale` (sin /en/ forzado). El 307 de "/en/…" al cambiar ES→EN se mantiene: es lo que actualiza NEXT_LOCALE.
 - En observación (no tocar sin aprobación): 404 RSC en enlaces legales. Con curl y navegación normal no da 404 (probable deploy o pestaña vieja). Sí se reproduce tras cambiar ES→EN con el switcher: prefetch `/how-we-work/`, `/cookie-policy/`, `/why-latin-america/?_rsc=5wVN6US65eJT-yJe` → 404 (también en prod con el código anterior).

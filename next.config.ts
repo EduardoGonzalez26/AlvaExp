@@ -18,14 +18,17 @@ const isProduction = process.env.NODE_ENV === "production";
  * `Content-Security-Policy` and replace `'unsafe-inline'` with nonces/hashes.
  * See docs/launch-checklist.md.
  *
- * GA4 is opt-in: the Google tag is only injected after the visitor accepts
- * analytics consent, so googletagmanager.com is allowed but must not receive
- * requests before consent. The policy stays Report-Only until the production
- * reports (Next.js, Turnstile and GA4 after consent) are clean.
+ * GA4 is opt-in and loaded directly (gtag.js is the only source of
+ * page_view). GTM is also opt-in and loads only after the visitor accepts;
+ * no GA4 tag lives inside the container. googletagmanager.com is allowed but
+ * must not receive requests before consent. The policy stays Report-Only until
+ * the production reports (Next.js, Turnstile, GA4 and GTM after consent) are
+ * clean.
  *
  * Turnstile needs challenges.cloudflare.com for its script, iframe and
- * network requests. Fonts are self-hosted by next/font, so font-src stays
- * 'self'. Images are local assets, data URIs, or GA4 beacons after consent.
+ * network requests. tagassistant.google.com enables GTM Preview and Tag
+ * Assistant. Fonts are self-hosted by next/font, so font-src stays 'self'.
+ * Images are local assets, data URIs, or GA4 beacons after consent.
  */
 const contentSecurityPolicy = [
   "default-src 'self'",
@@ -33,8 +36,8 @@ const contentSecurityPolicy = [
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: https://*.google-analytics.com",
   "font-src 'self'",
-  "connect-src 'self' https://challenges.cloudflare.com https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com",
-  "frame-src https://challenges.cloudflare.com",
+  "connect-src 'self' https://challenges.cloudflare.com https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://tagassistant.google.com",
+  "frame-src https://challenges.cloudflare.com https://tagassistant.google.com",
   "worker-src 'self' blob:",
   "object-src 'none'",
   "base-uri 'self'",

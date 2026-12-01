@@ -81,6 +81,7 @@ entre Production y staging.
 | `NEXT_PUBLIC_TURNSTILE_SITE_KEY` | site key real | test key | Público, inlineado en build. |
 | `NEXT_PUBLIC_SHOW_EDGAR_PROFILE` | según aprobación | `false` | Público, inlineado en build. |
 | `NEXT_PUBLIC_GA_MEASUREMENT_ID` | Pendiente (ID real) | vacío | Público, inlineado en build. Vacío o inválido desactiva GA4; solo mide si `SITE_INDEXABLE=true`. Formato `G-XXXXXXXXXX`. |
+| `NEXT_PUBLIC_GTM_ID` | Pendiente (ID real) | vacío | Público, inlineado en build. Vacío o inválido desactiva GTM; solo carga tras consentimiento y con `SITE_INDEXABLE=true`. Formato `GTM-XXXXXXXX`. No añadir un tag GA4 dentro de GTM. |
 
 En Railway, las variables se editan en **Project → Service → Variables**.
 Cambiar una variable exige **Redeploy** para reconstruir; **Restart** solo

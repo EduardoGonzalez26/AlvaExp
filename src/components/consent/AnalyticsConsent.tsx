@@ -14,7 +14,8 @@ import {
 import {Container} from "@/components/ui/Container";
 
 type Props = {
-  measurementId: string;
+  measurementId: string | null;
+  gtmId: string | null;
 };
 
 /** localStorage may be blocked (private mode, site data restrictions). */
@@ -27,13 +28,14 @@ function browserStorage(): ConsentStorage | null {
 }
 
 /**
- * Opt-in analytics notice. It loads only when the server has a valid
- * measurement ID on an indexable site. Nothing from Google is requested until
- * the visitor accepts; the choice is stored in localStorage and can be
- * reopened from the footer settings button. It is a non-modal region: it does
- * not lock scrolling or take focus on first load.
+ * Opt-in analytics notice. It loads only when the server has a valid GA4
+ * measurement ID and/or a valid GTM container ID on an indexable site.
+ * Nothing from Google is requested until the visitor accepts; the choice is
+ * stored in localStorage and can be reopened from the footer settings button.
+ * It is a non-modal region: it does not lock scrolling or take focus on first
+ * load.
  */
-export function AnalyticsConsent({measurementId}: Props) {
+export function AnalyticsConsent({measurementId, gtmId}: Props) {
   const t = useTranslations("Consent");
   const bannerRef = useRef<HTMLElement>(null);
   const [visible, setVisible] = useState(false);
@@ -45,7 +47,7 @@ export function AnalyticsConsent({measurementId}: Props) {
     const stored = readConsent(browserStorage());
 
     if (stored === "granted") {
-      grantAnalyticsConsent(measurementId);
+      grantAnalyticsConsent(measurementId, gtmId);
     }
 
     if (stored === null) {
@@ -53,7 +55,7 @@ export function AnalyticsConsent({measurementId}: Props) {
       const frame = window.requestAnimationFrame(() => setVisible(true));
       return () => window.cancelAnimationFrame(frame);
     }
-  }, [measurementId]);
+  }, [gtmId, measurementId]);
 
   // A settings button asks the mounted banner to show again.
   useEffect(() => {
@@ -76,7 +78,7 @@ export function AnalyticsConsent({measurementId}: Props) {
     writeConsent(browserStorage(), decision);
 
     if (decision === "granted") {
-      grantAnalyticsConsent(measurementId);
+      grantAnalyticsConsent(measurementId, gtmId);
     } else {
       revokeAnalyticsConsent();
     }
