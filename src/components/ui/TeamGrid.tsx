@@ -41,7 +41,7 @@ const WHEEL_THRESHOLD = 50;
 const WHEEL_IDLE = 150;
 
 /** Card width; the ring radius is derived from it in CSS (see ringRadius). */
-const RING_SIZES = "(min-width:768px) 30rem, 78vw";
+const RING_SIZES = "(min-width:1024px) 24vw, 65vw";
 
 const ARROW_CLASS =
   "inline-flex size-11 shrink-0 items-center justify-center rounded-full border border-alva-blue/30 text-alva-blue transition-colors duration-200 ease-(--ease-brand) hover:bg-alva-blue hover:text-alva-paper";
@@ -85,12 +85,16 @@ export function TeamGrid({members, variant, locale}: Props) {
 }
 
 /**
- * Ring radius as a multiple of the card width. With few cards 1.15 W pushes
- * the side cards far enough out to peek past the front one; with many cards
- * the chord between neighbours (2R·sin(π/n)) must stay wider than a card.
+ * Ring radius as a multiple of the card width. With three cards the radius
+ * barely changes the peek on its own: at perspective 1600 the side cards are
+ * compressed to ~0.7 and stay hidden behind the front one. 1.8 W with the
+ * 2200px perspective (see the stage) shows about half of each side card at
+ * 1440. From four cards the angles are wider, so the compact 1.05 W minimum
+ * (chord 2R·sin(π/n) wider than a card) is enough.
  */
 function ringRadius(count: number) {
-  return Math.max(1.15, 0.6 / Math.sin(Math.PI / count));
+  const minimum = count <= 3 ? 1.8 : 1.05;
+  return Math.max(minimum, 0.6 / Math.sin(Math.PI / count));
 }
 
 /** Rounded so server and client serialize the exact same style strings. */
@@ -113,12 +117,20 @@ function fixed(value: number) {
  *                             side cards further back for extra depth;
  *   rotateY(θ) translateZ(R)  places the card on the circle at angle θ;
  *   rotateY(-θ + yaw)         cancels the orbit angle and keeps a small
- *                             yaw = 32°·sin θ, so side cards turn along the
+ *                             yaw = 26°·sin θ, so side cards turn along the
  *                             ring but their face always points forward
  *                             (never the reverse). sin is periodic, so the
  *                             yaw is continuous even when θ passes ±180°;
  *   scale(s)                  extra shrink by angular distance on top of
  *                             the perspective.
+ *
+ * With three cards at 120° the side cards sit almost entirely behind the
+ * front one (only ~98px peek at 1440). A horizontal squeeze of the orbit
+ * (--ring-squeeze, 0.5, 0.35 from xl) brings them inward so they overlap the
+ * front card and still show ~200px of their face: the orbit becomes an
+ * ellipse, matching the decorative hairline below. The squeeze is zero at the
+ * front (sin θ) and only applies to three-card rings; larger rings have wider
+ * angles and do not need it.
  *
  * Side cards keep the brand blue (opacity ~0.87 instead of a wash over the
  * paper background) and are dimmed with brightness, so depth reads as
@@ -132,12 +144,15 @@ function ringPose(slot: number, count: number) {
   // Normalized angular distance from the front: 0 (front) .. 1 (back).
   const wrapped = ((((theta + 180) % 360) + 360) % 360) - 180;
   const distance = Math.abs(wrapped) / 180;
-  const yaw = 32 * Math.sin(radians);
+  const yaw = 26 * Math.sin(radians);
+  // Positive on both sides: moves either side card toward the centre.
+  const squeeze = count <= 3 ? "var(--ring-squeeze)" : "0";
+  const shift = -Math.sin(radians);
 
   return {
     distance,
     style: {
-      transform: `translateZ(calc(var(--ring-r) * -1 - var(--card-w) * ${fixed(0.3 * distance)})) rotateY(${fixed(theta)}deg) translateZ(var(--ring-r)) rotateY(${fixed(-theta + yaw)}deg) scale(${fixed(1 - 0.27 * distance)})`,
+      transform: `translateX(calc(var(--card-w) * ${squeeze} * ${fixed(shift)})) translateZ(calc(var(--ring-r) * -1 - var(--card-w) * ${fixed(0.3 * distance)})) rotateY(${fixed(theta)}deg) translateZ(var(--ring-r)) rotateY(${fixed(-theta + yaw)}deg) scale(${fixed(1 - 0.27 * distance)})`,
       // Cards near the back are hidden so large teams do not clutter.
       opacity: distance > 0.8 ? 0 : fixed(1 - 0.2 * distance),
       filter: `brightness(${fixed(1 - 0.3 * distance)})`,
@@ -311,7 +326,7 @@ function TeamRing({members, variant, locale}: Props) {
       // Bleeds into the gutters so side cards reach the edge, then clips the
       // horizontal overflow (clip, unlike hidden, keeps the y axis visible
       // and creates no scroll container).
-      className="-mx-gutter overflow-x-clip px-gutter [--card-w:min(78vw,28rem)] md:[--card-w:30rem]"
+      className="-mx-gutter overflow-x-clip px-gutter [--card-w:88vw] md:[--card-w:65vw]"
       data-m="reveal"
       onKeyDown={onKeyDown}
       role="region"
@@ -369,7 +384,7 @@ function TeamRing({members, variant, locale}: Props) {
          */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute bottom-0 left-1/2 h-[clamp(3rem,7vw,5rem)] w-[calc(var(--card-w)*1.7)] max-w-full -translate-x-1/2 translate-y-1/2 rounded-[50%] border border-alva-blue/25"
+          className="pointer-events-none absolute bottom-0 left-1/2 h-[clamp(3rem,7vw,5rem)] w-[calc(var(--card-w)*1.45)] max-w-full -translate-x-1/2 translate-y-1/2 rounded-[50%] border border-alva-blue/25"
         />
 
         {/*
@@ -380,7 +395,7 @@ function TeamRing({members, variant, locale}: Props) {
          */}
         <div
           className={cn(
-            "grid touch-pan-y justify-items-center [perspective:1400px] [transform-style:preserve-3d] md:[perspective:1600px]",
+            "grid touch-pan-y justify-items-center [--ring-squeeze:0.5] [perspective:1400px] [transform-style:preserve-3d] md:[perspective:2200px] xl:[--ring-squeeze:0.35]",
             // Text stays selectable at rest; only an active drag blocks it.
             dragging ? "cursor-grabbing select-none" : "cursor-grab"
           )}
@@ -429,6 +444,7 @@ function TeamRing({members, variant, locale}: Props) {
                   inert={!isActive}
                 >
                   <ProfileCard
+                    layout="ring"
                     locale={locale}
                     member={member}
                     sizes={RING_SIZES}
