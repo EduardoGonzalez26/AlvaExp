@@ -26,13 +26,6 @@ export type LinkContent = {
   href: RouteHref;
 };
 
-export type Profile = {
-  id: "emilio" | "edgar";
-  name: string;
-  /** One paragraph on Home, several on About. */
-  bio: string | string[];
-};
-
 /** Source registry identifiers (section 9 of the brief). Never rendered as text. */
 export type SourceId = "D1" | "D2" | "D3" | "D11";
 
@@ -77,7 +70,6 @@ export type HomeContent = {
   };
   team: {
     heading: string;
-    profiles: Profile[];
     link: LinkContent;
   };
   finalCta: {
@@ -190,7 +182,6 @@ export type AboutContent = {
   };
   team: {
     heading: string;
-    profiles: Profile[];
   };
   working: {
     heading: string;

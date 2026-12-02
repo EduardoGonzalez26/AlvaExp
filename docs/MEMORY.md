@@ -54,7 +54,7 @@
 
 ## Checkpoint (2026-11-30)
 - Plataforma real: Railway (no Vercel). Variables en Project → Service → Variables; **Redeploy** reconstruye, **Restart** no reinicia el build.
-- Correo destino: alvaexpansion@gmail.com (publicado en `src/lib/site.ts`, footer `mailto`; sin test dependiente). Remitente definitivo: `Alva <no-reply@alvaexpansion.com>`.
+- Correo destino: alvaexpansion@gmail.com (entonces en `src/lib/site.ts`; hoy el footer lo lee de `team.json → contact`, ver checkpoint 2026-12-01). Remitente definitivo: `Alva <no-reply@alvaexpansion.com>`.
 - Dominio `alvaexpansion.com` verificado en Resend (2026-11-30); remitente definitivo no-reply@alvaexpansion.com; pendiente Turnstile real y prueba de recepción.
 - Resend: cuenta creada; `RESEND_API_KEY` aún no cargada. Turnstile real aún no configurado.
 - Suite: `npm test` 10 archivos / 132 tests OK; lint y typecheck OK (verificado por el agente frontend).
@@ -92,3 +92,59 @@
 ## Selector de idioma (2026-11-30)
 - Fix: en SSG de /es, `usePathname()` de next-intl devuelve "/cookie-policy/" (ruta interna con barra) y el switcher renderizaba "/es/cookie-policy/" (redirección). `toInternalPathname` (src/lib/locale.ts) normaliza a la clave de `routing.pathnames`; la opción actual va sin `locale` (sin /en/ forzado). El 307 de "/en/…" al cambiar ES→EN se mantiene: es lo que actualiza NEXT_LOCALE.
 - En observación (no tocar sin aprobación): 404 RSC en enlaces legales. Con curl y navegación normal no da 404 (probable deploy o pestaña vieja). Sí se reproduce tras cambiar ES→EN con el switcher: prefetch `/how-we-work/`, `/cookie-policy/`, `/why-latin-america/?_rsc=5wVN6US65eJT-yJe` → 404 (también en prod con el código anterior).
+
+## Equipo y contacto editables (2026-12-01)
+- Equipo: `src/content/team.json` + `src/content/team.ts` (zod) sustituyen los arrays de `en.ts`/`es.ts`. Campos `id`, `name` ES/EN, `visible`, `photo`, `summary` ES/EN (Home) y `bio` ES/EN (About). Al 2026-12-01 había 3 visibles: `emilio` (ES «Emilio Rivas», EN «Emilio Garin»), `edgar` y `carlos-ramirez`, entonces el único con foto. El JSON-LD `employee` deriva de esos visibles. Se eliminó el override obsoleto `about.team.profiles.0.name` de `src/content/overrides.json`.
+- `/admin` → pestaña Equipo: alta (id slug), edición de nombre/resumen/bio ES/EN, borrado, reordenado, ocultar/mostrar y subir/reemplazar/quitar foto JPG (≤4 MB). Guarda con `POST /api/admin/team` (auth, zod, body ≤4 MB) en `team.json`; la foto sube antes con `POST /api/admin/image` a `public/images/team/<id>.jpg` y el JSON se persiste al pulsar Guardar. En producción cada guardado es un commit a GitHub y requiere redeploy.
+- Footer: email, teléfono y dirección salen de `team.json → contact`, editables desde Equipo. Email `mailto:`, teléfono `tel:`, dirección texto plano; vacíos no se renderizan. Hoy email alvaexpansion@gmail.com; teléfono y dirección pendientes de captura del cliente.
+- Layout `TeamGrid`: 0 no renderiza; 1 tarjeta centrada; 2 grid; 3 o más anillo 3D (reemplazó al scroll-snap ≥4; ver checkpoint «Carrusel 3D circular del equipo»).
+- Fotos opcionales en `ProfileCard` con `next/image`; puesto y contacto opcionales (ver checkpoint 2026-12-02), sin enlaces a perfiles personales.
+- Contacto: `US` es la primera opción y queda preseleccionado (`DEFAULT_COUNTRY_CODE`); el país solo se envía cuando el tipo de consulta lo admite.
+- Se retiraron `src/lib/flags.ts` y `NEXT_PUBLIC_SHOW_EDGAR_PROFILE`; la visibilidad ahora es el campo `visible` de `/admin`.
+
+### Fix guardado local del panel
+- Causa: `storageMode()` priorizaba `GITHUB_TOKEN` sobre el entorno, así que `next dev` guardaba en GitHub.
+- Solución: `src/lib/admin/storage.ts` respeta `ADMIN_STORAGE` (`local`/`github`). Sin variable, development/test usa local aunque exista token; production usa GitHub con credenciales y, si faltan, `unavailable`. Producción rechaza `local` por disco efímero. `src/lib/admin/__tests__/storage.test.ts` cubre los casos.
+- Estado: HEAD `3f5cf7b`, al día con origin/main; los commits remotos `Admin: actualiza equipo y contacto` (x2) y `Admin: reemplaza foto de equipo (carlos-ramirez.jpg)` están sincronizados. El guardado de Carlos en `team.json` quedó en el working tree sin commitear. El panel local muestra «Recarga el sitio» en vez de esperar redeploy.
+
+### Archivos clave
+- `src/content/team.json`, `src/content/team.ts`, `src/content/__tests__/team.test.ts`
+- `src/components/admin/TeamEditor.tsx`, `src/app/admin/page.tsx`, `src/app/api/admin/team/route.ts`, `src/app/api/admin/image/route.ts`
+- `src/components/ui/TeamGrid.tsx`, `src/components/ui/ProfileCard.tsx`, `src/components/layout/SiteFooter.tsx`
+- `src/lib/countries.ts`, `src/lib/contact/form.ts`, `src/lib/schema.ts`, `src/content/overrides.json`
+- `src/lib/admin/storage.ts`, `src/lib/admin/__tests__/storage.test.ts`, `public/images/team/carlos-ramirez.jpg`; `public/images/team/.gitkeep` mantiene el directorio.
+
+### Verificación
+- `npm run lint`: sin errores ni warnings. `npm run typecheck`: sin errores.
+- `npm test`: 17 archivos / 203 tests, 0 fallos.
+- `npm run build`: correcto, 23/23 páginas estáticas; rutas `/api/admin/team` y `/api/admin/image` presentes. Warnings preexistentes de Turbopack sobre acceso dinámico al filesystem en `src/lib/admin/storage.ts` (no rompen el build).
+
+### Pendientes y riesgos
+- El cliente debe capturar teléfono y dirección reales; faltan las fotos de Emilio y Edgar si se quieren.
+- En producción, la vista previa de una foto nueva puede dar 404 hasta el redeploy.
+- `/api/admin/image` bufferiza el multipart antes de validar el tamaño: riesgo residual solo para admin autenticado.
+- No hubo prueba con navegador/Playwright.
+- Quedan menciones históricas del flag en `instrucciones_para_agente_maestro_proyecto_alva.md` (documento histórico; no se reescribe).
+- Nota de contenido: el nombre ES de Emilio es «Emilio Rivas» en Home y About (antes About lo sobrescribía a «Emilio Rivas» y Home ES mostraba «Emilio Rivas Garin»).
+
+## Carrusel 3D circular del equipo (2026-12-01)
+- Pedido y aprobado por el cliente: excepción explícita a «sin 3D», solo para este carrusel (detalle en `DECISIONS.md` › Diseño y marca y Movimiento).
+- `TeamGrid`: 0 → nada; 1 → centrada; 2 → grid de 2; ≥3 → anillo 3D `TeamRing`. Se eliminó el carrusel scroll-snap.
+- Ajuste tras revisión visual: sin relleno vacío en la tarjeta frontal; laterales con profundidad (escala, Z, `brightness`) en vez de lavado.
+- Controles (flechas + dots) movidos encima del anillo, a 16 px de la pestaña de la frontal; tarjetas alineadas arriba (`self-start`).
+- Gestos: arrastre con ratón y swipe táctil con seguimiento en vivo y asentamiento en la más cercana (40 px o 20 % del ancho); eje decidido en los primeros 8 px (vertical = scroll); wheel/trackpad horizontal no pasivo, solo previene si |deltaX| > |deltaY|, umbral 50 px, un paso por gesto con bloqueo de 150 ms; `select-none` y cursor grab solo durante el arrastre; un arrastre anula el clic posterior. Detalle en `DECISIONS.md` › Movimiento.
+- Bug corregido (touch): el navegador captura implícitamente el puntero en el hijo tocado; al pedir `setPointerCapture` en el escenario, el hijo disparaba `lostpointercapture`, que burbujeaba y cancelaba el gesto. Fix: el escenario solo cancela si `event.target === event.currentTarget`.
+- Archivos: `src/components/ui/TeamGrid.tsx`, `messages/es.json`, `messages/en.json` (`Ui.teamSlide`, `Ui.teamGoTo`).
+- Verificación: lint y typecheck OK; `npm test` 203/203. Playwright (playwright-core temporal fuera del repo, Chromium 1255) en `/es/` y `/es/nosotros/` a 1440 y 390: anillo con 3 tarjetas, flecha siguiente → «Edgar Hintze. 2 de 3», 0 px de overflow horizontal, 0 errores de consola. `next build` no se repitió; el último completo (antes del anillo) pasó 23/23.
+- Lección: ejecutar `next build` con `next dev` corriendo en el mismo directorio tumba el dev server (sobrescribe `.next`).
+- Verificación de gestos (Playwright, script temporal fuera del repo): drag con ratón 1→2; swipe táctil izquierda 1→2 y derecha 2→1; swipe vertical hace scroll sin cambiar de tarjeta; wheel horizontal 2→3; wheel vertical hace scroll. Lint, typecheck y 203/203 tests OK. Build no repetido (dev server activo).
+- Pendientes: probar en Safari (primer uso de `preserve-3d` y `overflow-x: clip`); correr `next build` con el dev server detenido antes de commitear; en dev, el loader de primera visita (`RouteLoader`, estado `initial`, `pointer-events: auto`) bloquea toques/clics 1–3 s: comprobar su duración en producción.
+
+## Detalles de las tarjetas del equipo (2026-12-02)
+- Carlos Ramírez se borró desde el panel: `team.json` queda con 2 visibles, Emilio y Edgar. `public/images/team/carlos-ramirez.jpg` sigue en el repo, huérfana.
+- Nuevos campos por integrante en `team.json`/`team.ts` (zod): `role` ES/EN (≤120), `location` ES/EN (≤200), `email` (vacío o válido ≤254) y `phone` (vacío o patrón `^[+0-9()\-.\s]{3,40}$`). Emilio y Edgar tienen `location` «Ciudad de México, MX» / «Mexico City, MX»; `role`, `email` y `phone` vacíos a propósito.
+- `/admin` → Equipo: inputs de puesto ES/EN, ubicación ES/EN, correo y teléfono; validación cliente y payload actualizados.
+- `ProfileCard`: orden foto → nombre → puesto (eyebrow mono uppercase sage) → hairline → contacto → bio. Puesto y bloque de contacto solo si hay datos; los vacíos no dejan hueco. Contacto con pin/sobre/teléfono, `mailto:`/`tel:`, iconos SVG de 16 px y etiquetas sr-only. Relaja «solo nombre y bio»; sigue prohibido enlazar perfiles personales o sociales. JSON-LD no añade estos datos. Claves `Ui`: `teamContact`, `teamLocation`, `teamEmail`, `teamPhone`.
+- Archivos: `src/content/team.{json,ts}`, `src/components/ui/ProfileCard.tsx`, `src/components/admin/TeamEditor.tsx`, `messages/{es,en}.json`.
+- Verificación: lint y typecheck OK; `npm test` 17 archivos / 208 tests; `npm run build` OK con el dev server detenido y devuelto a :3000. Playwright 1440/390 en `/es/`, `/` y `/es/nosotros/`: 2 tarjetas, ubicación visible en ambas tarjetas, 0 overflow horizontal, 0 errores de consola. Con 2 integrantes se usa la grid; el anillo 3D sigue desde 3.
+- Pendientes: completar puestos ES/EN desde el panel; correos/teléfonos vacíos hasta que el cliente los dé; probar un email largo real; decidir si se borra la foto huérfana de Carlos.

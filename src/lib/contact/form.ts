@@ -1,3 +1,4 @@
+import {DEFAULT_COUNTRY_CODE} from "@/lib/countries";
 import {
   BUSINESS_STAGES,
   INQUIRY_TYPES,
@@ -155,7 +156,7 @@ export function createEmptyContactForm(): ContactFormValues {
     privacyAccepted: false,
     website: "",
     role: "",
-    country: "",
+    country: DEFAULT_COUNTRY_CODE,
     stage: "",
     referralSource: ""
   };

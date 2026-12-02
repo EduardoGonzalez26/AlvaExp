@@ -1,4 +1,5 @@
 import {describe, expect, it} from "vitest";
+import {teamContent} from "@/content/team";
 import {buildPageSchema, buildSiteSchema} from "@/lib/schema";
 
 type SchemaNode = Record<string, unknown>;
@@ -25,11 +26,18 @@ describe("JSON-LD", () => {
     const schema = buildSiteSchema("es", CONTACT_URL);
     const organization = node(schema, "Organization");
     const website = node(schema, "WebSite");
+    const employees = organization.employee as SchemaNode[];
+    // Derive the expected published team from the content, not from a fixture:
+    // hidden members must not reach structured data.
+    const visibleNames = teamContent.members
+      .filter((member) => member.visible)
+      .map((member) => member.name.en);
 
     expect(organization.name).toBe("Alva");
     expect(organization.slogan).toBe("Validate · Build · Scale");
     expect(organization.knowsLanguage).toEqual(["en", "es"]);
-    expect(organization.employee).toHaveLength(2);
+    expect(employees).toHaveLength(visibleNames.length);
+    expect(employees.map((employee) => employee.name)).toEqual(visibleNames);
     expect(organization.areaServed).toEqual(
       expect.arrayContaining([
         expect.objectContaining({"@type": "Country", name: "Mexico"})

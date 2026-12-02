@@ -4,16 +4,30 @@ import path from "node:path";
 /**
  * Where admin edits are saved.
  *
- * Production: each save is a commit to the GitHub repo (GITHUB_TOKEN with
- * contents:write, GITHUB_REPO "owner/name", GITHUB_BRANCH default "main").
- * The host redeploys on push, so changes go live in a couple of minutes and
- * every edit stays in git history (easy to review or revert).
+ * Three modes, selected with the optional ADMIN_STORAGE variable:
+ * - "github": each save is a commit to the GitHub repo (GITHUB_TOKEN with
+ *   contents:write, GITHUB_REPO "owner/name", GITHUB_BRANCH default "main").
+ *   The host redeploys on push, so changes go live in a couple of minutes and
+ *   every edit stays in git history. Requires token+repo; otherwise saves are
+ *   refused ("unavailable") instead of silently falling back to local.
+ * - "local": files are written to disk. Only for development/test; production
+ *   returns "unavailable" because its disk is ephemeral.
+ * - "unavailable": saving is refused.
  *
- * Local development without GITHUB_TOKEN: files are written to disk.
+ * Default without ADMIN_STORAGE: "local" in development/test (even when a
+ * token is present, so localhost edits never hit the remote repo), and
+ * "github" in production when token+repo exist (otherwise "unavailable").
+ * Unrecognized ADMIN_STORAGE values are ignored and the default applies.
  */
 export function storageMode(): "github" | "local" | "unavailable" {
-  if (process.env.GITHUB_TOKEN && process.env.GITHUB_REPO) return "github";
-  return process.env.NODE_ENV === "production" ? "unavailable" : "local";
+  const preference = process.env.ADMIN_STORAGE?.trim().toLowerCase();
+  const hasGithub = Boolean(process.env.GITHUB_TOKEN && process.env.GITHUB_REPO);
+  const isProduction = process.env.NODE_ENV === "production";
+
+  if (preference === "github") return hasGithub ? "github" : "unavailable";
+  if (preference === "local") return isProduction ? "unavailable" : "local";
+  if (!isProduction) return "local";
+  return hasGithub ? "github" : "unavailable";
 }
 
 async function github(pathname: string, init?: RequestInit) {

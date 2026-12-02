@@ -90,18 +90,6 @@ export const en: SiteContent = {
     },
     team: {
       heading: "Meet the people behind Alva",
-      profiles: [
-        {
-          id: "emilio",
-          name: "Emilio Rivas Garin",
-          bio: "Emilio brings more than a decade of experience in business development, finance and operations in the United States and Mexico. He has built regional teams and capabilities from Mexico and led a multidisciplinary organization of more than 30 professionals supporting the Americas. He holds an Executive MBA from IPADE Business School."
-        },
-        {
-          id: "edgar",
-          name: "Edgar Hintze",
-          bio: "Edgar brings experience in commercial growth, retail and ecommerce across Mexico and U.S. sales channels, with a background at Amazon, Logitech and Kellogg’s. As General Manager for Mexico at Amplified Industries, he is working to open the Mexican market. He holds an Executive MBA from IPADE Business School."
-        }
-      ],
       link: {label: "Meet the team", href: "/about"}
     },
     finalCta: {
@@ -377,27 +365,7 @@ export const en: SiteContent = {
       body: "Partnering with Alva means developing the business together. We evaluate the opportunity with you, decide the commitments with you and then lead the local launch, bringing in and coordinating the people and specialists it requires, and keep building as the business evolves. We commit to the business, not just to a scope of work. The form of each partnership is shaped by the opportunity and defined together before each step begins."
     },
     team: {
-      heading: "Meet the team",
-      profiles: [
-        {
-          id: "emilio",
-          name: "Emilio Rivas Garin",
-          bio: [
-            "Emilio brings more than a decade of experience in commercial development, finance and operations in the United States and Mexico. His experience includes building regional teams and operating capabilities based in Mexico within a global eye care company, and leading a multidisciplinary organization of more than 30 professionals supporting North America and the Americas.",
-            "His background spans business planning, pricing, revenue management, data analysis and commercial operations. Earlier, he led sales, business development and client relationships at a marketing services agency in Miami.",
-            "Based in Mexico City, he holds an Executive MBA from IPADE Business School and works in English and Spanish."
-          ]
-        },
-        {
-          id: "edgar",
-          name: "Edgar Hintze",
-          bio: [
-            "Edgar brings experience in commercial growth, retail and ecommerce across Mexico and U.S. sales channels. He serves as General Manager for Mexico at Amplified Industries, working to open the Mexican market.",
-            "He previously served as Direct to Consumer Manager at Logitech Mexico and managed U.S. ecommerce accounts with Amazon and Walmart at Mobi Muebles. At Amazon Mexico, he worked in vendor recruitment and management, including the monitors category. Earlier at Kellogg’s, he managed key retail accounts with annual sales budgets of up to MXN 320 million.",
-            "He studied International Business at Universidad Anáhuac, holds an Executive MBA from IPADE Business School and works in English and Spanish."
-          ]
-        }
-      ]
+      heading: "Meet the team"
     },
     working: {
       heading: "How we work with you",

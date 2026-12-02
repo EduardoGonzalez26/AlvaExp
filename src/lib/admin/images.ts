@@ -14,3 +14,15 @@ export const EDITABLE_IMAGES = [
 ] as const;
 
 export const MAX_IMAGE_BYTES = 4 * 1024 * 1024;
+
+/**
+ * Team photos are stored at public/images/team/<id>.jpg. The id pattern must
+ * stay in sync with TEAM_MEMBER_ID_PATTERN in src/content/team.ts; the .jpg
+ * extension is mandatory because the upload validates JPEG magic bytes only.
+ */
+export const TEAM_PHOTO_PATH_PATTERN =
+  /^public\/images\/team\/[a-z0-9][a-z0-9-]{1,39}\.jpg$/;
+
+export function isTeamPhotoPath(path: string): boolean {
+  return TEAM_PHOTO_PATH_PATTERN.test(path);
+}

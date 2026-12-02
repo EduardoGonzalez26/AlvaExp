@@ -33,12 +33,3 @@ export const siteUrl = new URL(SITE_URL);
 export function absoluteUrl(pathname: string): string {
   return new URL(pathname, SITE_URL).toString();
 }
-
-/**
- * Public contact details shown in the footer. Any empty value is hidden, so
- * nothing renders until real, approved details are added here.
- */
-export const contact: {email: string; phone: string} = {
-  email: "alvaexpansion@gmail.com",
-  phone: ""
-};

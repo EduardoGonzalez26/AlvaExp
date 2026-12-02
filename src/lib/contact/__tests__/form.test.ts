@@ -1,4 +1,5 @@
 import {describe, expect, it} from "vitest";
+import {DEFAULT_COUNTRY_CODE} from "../../countries";
 import {
   buildContactPayload,
   createEmptyContactForm,
@@ -25,6 +26,10 @@ function validValues(
 }
 
 describe("contact form helpers", () => {
+  it("preselects the default country", () => {
+    expect(createEmptyContactForm().country).toBe(DEFAULT_COUNTRY_CODE);
+  });
+
   describe("conditional field visibility", () => {
     it.each([
       ["website", "expansion", true],
@@ -222,14 +227,14 @@ describe("contact form helpers", () => {
       expect(payload.turnstileToken).toBeUndefined();
     });
 
-    it("omits empty optional fields", () => {
+    it("keeps the default country and omits empty optional fields", () => {
       const payload = buildContactPayload(validValues(), {locale: "en"});
 
       expect(payload.company).toBeUndefined();
       expect(payload.markets).toBeUndefined();
       expect(payload.website).toBeUndefined();
       expect(payload.role).toBeUndefined();
-      expect(payload.country).toBeUndefined();
+      expect(payload.country).toBe(DEFAULT_COUNTRY_CODE);
       expect(payload.stage).toBeUndefined();
       expect(payload.referralSource).toBeUndefined();
       expect(payload.privacyAccepted).toBe(true);

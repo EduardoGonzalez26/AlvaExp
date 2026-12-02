@@ -1,5 +1,6 @@
 import {describe, expect, it} from "vitest";
 import {
+  DEFAULT_COUNTRY_CODE,
   getCountryOptions,
   isIsoCountryCode,
   ISO_COUNTRY_CODES
@@ -22,6 +23,11 @@ describe("country options", () => {
     expect(isIsoCountryCode("us")).toBe(false);
   });
 
+  it("preselects the United States", () => {
+    expect(DEFAULT_COUNTRY_CODE).toBe("US");
+    expect(isIsoCountryCode(DEFAULT_COUNTRY_CODE)).toBe(true);
+  });
+
   it("localizes names and uses the code as the submitted value", () => {
     const english = getCountryOptions("en");
     const spanish = getCountryOptions("es");
@@ -37,11 +43,17 @@ describe("country options", () => {
     );
   });
 
-  it("sorts by the localized label", () => {
-    const english = getCountryOptions("en");
-    const labels = english.map((option) => option.label);
-    const sorted = [...labels].sort(new Intl.Collator("en").compare);
+  it("puts the default country first and sorts the rest by localized label", () => {
+    for (const locale of ["en", "es"] as const) {
+      const options = getCountryOptions(locale);
 
-    expect(labels).toEqual(sorted);
+      expect(options[0]?.value).toBe(DEFAULT_COUNTRY_CODE);
+      expect(options).toHaveLength(ISO_COUNTRY_CODES.length);
+
+      const rest = options.slice(1).map((option) => option.label);
+      const sorted = [...rest].sort(new Intl.Collator(locale).compare);
+
+      expect(rest).toEqual(sorted);
+    }
   });
 });

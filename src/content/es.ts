@@ -90,18 +90,6 @@ export const es: SiteContent = {
     },
     team: {
       heading: "Conoce a las personas detrás de Alva",
-      profiles: [
-        {
-          id: "emilio",
-          name: "Emilio Rivas Garin",
-          bio: "Emilio cuenta con más de una década de experiencia en desarrollo de negocio, finanzas y operaciones en Estados Unidos y México. Ha construido equipos y capacidades regionales desde México y ha dirigido una organización multidisciplinaria de más de 30 profesionales que daba apoyo a las Américas. Cuenta con un Executive MBA del IPADE Business School."
-        },
-        {
-          id: "edgar",
-          name: "Edgar Hintze",
-          bio: "Edgar tiene experiencia en crecimiento comercial, retail y comercio electrónico en canales de venta de México y Estados Unidos, con trayectoria en Amazon, Logitech y Kellogg’s. Como General Manager para México de Amplified Industries, trabaja en la apertura del mercado mexicano. Cuenta con un Executive MBA del IPADE Business School."
-        }
-      ],
       link: {label: "Conoce al equipo", href: "/about"}
     },
     finalCta: {
@@ -376,27 +364,7 @@ export const es: SiteContent = {
       body: "Aliarse con Alva significa desarrollar el negocio juntos. Evaluamos la oportunidad contigo, decidimos los compromisos contigo y después lideramos el lanzamiento local, incorporando y coordinando a las personas y los especialistas que requiere, y seguimos construyendo conforme el negocio evoluciona. Nos comprometemos con el negocio, no solo con un alcance de trabajo. La forma de cada alianza la define la oportunidad y la acordamos juntos antes de que empiece cada paso."
     },
     team: {
-      heading: "Conoce al equipo",
-      profiles: [
-        {
-          id: "emilio",
-          name: "Emilio Rivas Garin",
-          bio: [
-            "Emilio cuenta con más de una década de experiencia en desarrollo comercial, finanzas y operaciones en Estados Unidos y México. Su trayectoria incluye la creación de equipos regionales y capacidades operativas con base en México dentro de una multinacional del sector de salud visual, así como la dirección de una organización multidisciplinaria de más de 30 profesionales que daba apoyo a Norteamérica y las Américas.",
-            "Su experiencia abarca planeación de negocio, precios, gestión de ingresos, análisis de datos y operaciones comerciales. Antes, dirigió ventas, desarrollo de negocio y relaciones con clientes en una agencia de servicios de marketing en Miami.",
-            "Tiene su base en Ciudad de México, cuenta con un Executive MBA del IPADE Business School y trabaja en inglés y español."
-          ]
-        },
-        {
-          id: "edgar",
-          name: "Edgar Hintze",
-          bio: [
-            "Edgar tiene experiencia en crecimiento comercial, retail y comercio electrónico en canales de venta de México y Estados Unidos. Actualmente es General Manager para México de Amplified Industries, donde trabaja en la apertura del mercado mexicano.",
-            "Antes fue Direct to Consumer Manager en Logitech México y gestionó cuentas de comercio electrónico en Estados Unidos con Amazon y Walmart para Mobi Muebles. En Amazon México trabajó en reclutamiento y gestión de proveedores, incluida la categoría de monitores. Anteriormente, en Kellogg’s, manejó cuentas clave de retail con presupuestos anuales de ventas de hasta MXN 320 millones.",
-            "Estudió Negocios Internacionales en la Universidad Anáhuac, cuenta con un Executive MBA del IPADE Business School y trabaja en inglés y español."
-          ]
-        }
-      ]
+      heading: "Conoce al equipo"
     },
     working: {
       heading: "Cómo trabajamos contigo",

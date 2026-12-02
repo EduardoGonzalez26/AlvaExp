@@ -54,16 +54,32 @@ export function isIsoCountryCode(value: string): boolean {
 }
 
 /**
- * Country options sorted with the locale's collation. Built on the server and
- * passed to the client form, so the options are identical during SSR and
- * hydration even if the browser ICU data differs from Node's.
+ * The contact form preselects the United States: it is the site's primary
+ * market. Keeping it first (instead of sorting it with the rest) makes the
+ * preselected option predictable across locales.
+ */
+export const DEFAULT_COUNTRY_CODE = "US";
+
+/**
+ * Country options with the default country first and the rest sorted with the
+ * locale's collation. Built on the server and passed to the client form, so
+ * the options are identical during SSR and hydration even if the browser ICU
+ * data differs from Node's.
  */
 export function getCountryOptions(locale: Locale): CountryOption[] {
   const displayNames = new Intl.DisplayNames([locale], {type: "region"});
   const collator = new Intl.Collator(locale, {sensitivity: "base"});
 
-  return ISO_3166_ALPHA_2.map((code) => ({
+  const options = ISO_3166_ALPHA_2.map((code) => ({
     value: code,
     label: displayNames.of(code) ?? code
-  })).sort((a, b) => collator.compare(a.label, b.label));
+  }));
+  const sorted = options
+    .filter((option) => option.value !== DEFAULT_COUNTRY_CODE)
+    .sort((a, b) => collator.compare(a.label, b.label));
+  const defaultOption = options.find(
+    (option) => option.value === DEFAULT_COUNTRY_CODE
+  );
+
+  return defaultOption ? [defaultOption, ...sorted] : sorted;
 }

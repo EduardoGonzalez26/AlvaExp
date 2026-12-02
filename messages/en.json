@@ -15,6 +15,7 @@
     "footerNavigation": "Navigation",
     "legalNavigation": "Legal",
     "contact": "Contact",
+    "address": "Address",
     "language": "Language",
     "languageEnglish": "English",
     "languageSpanish": "Español",
@@ -26,7 +27,16 @@
     "placeholderNotice": "This page is coming soon.",
     "notFoundTitle": "Page not found",
     "notFoundDescription": "The page you are looking for does not exist or has moved.",
-    "backToHome": "Back to Home"
+    "backToHome": "Back to Home",
+    "teamCarousel": "Team carousel",
+    "teamPrevious": "Previous team member",
+    "teamNext": "Next team member",
+    "teamSlide": "{current} of {total}",
+    "teamGoTo": "Show {name}",
+    "teamContact": "Member contact",
+    "teamLocation": "Location",
+    "teamEmail": "Email",
+    "teamPhone": "Phone"
   },
   "Consent": {
     "title": "Cookies on this site",

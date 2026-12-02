@@ -6,7 +6,7 @@ import type {Locale} from "@/content/types";
 import {BRAND_DESCRIPTOR, COPYRIGHT} from "@/content/brand";
 import {isAnalyticsEnabled} from "@/lib/analytics";
 import {getNavigation, type NavItem} from "@/lib/nav";
-import {contact} from "@/lib/site";
+import {getTeamContact} from "@/content/team";
 import {cn} from "@/lib/cn";
 import {getSiteContent} from "@/content";
 import {ConsentSettingsButton} from "@/components/consent/ConsentSettingsButton";
@@ -58,7 +58,8 @@ function FooterColumn({
 
 /**
  * Footer: brand, site navigation, legal links, optional contact details and
- * the minimal copyright. Empty contact fields are not rendered.
+ * the minimal copyright. Empty fields are not rendered; email and phone are
+ * links, the address stays plain text.
  *
  * It is where the page lands on the brand transition: blue at the top (so it
  * joins the blue closing panel without a seam) fading to green at the bottom.
@@ -72,7 +73,8 @@ export async function SiteFooter({locale}: Props) {
   const consent = await getTranslations({locale, namespace: "Consent"});
   const navigation = await getNavigation(locale);
   const content = getSiteContent(locale);
-  const hasContact = Boolean(contact.email || contact.phone);
+  const contact = getTeamContact(locale);
+  const hasContact = Boolean(contact.email || contact.phone || contact.address);
   const analyticsEnabled = isAnalyticsEnabled();
   const howPath = getPathname({href: "/how-we-work", locale});
 
@@ -227,6 +229,14 @@ export async function SiteFooter({locale}: Props) {
                     <a className={linkClass} href={`tel:${contact.phone}`}>
                       {contact.phone}
                     </a>
+                  </li>
+                ) : null}
+                {contact.address ? (
+                  <li>
+                    <span className="flex min-h-11 items-center text-ui">
+                      <span className="sr-only">{t("address")}: </span>
+                      {contact.address}
+                    </span>
                   </li>
                 ) : null}
               </ul>

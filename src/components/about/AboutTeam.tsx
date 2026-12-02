@@ -1,4 +1,5 @@
 import type {AboutContent, Locale} from "@/content/types";
+import {getVisibleTeamMembers} from "@/content/team";
 import {Container} from "@/components/ui/Container";
 import {Emphasis} from "@/components/ui/Emphasis";
 import {Section} from "@/components/ui/Section";
@@ -10,11 +11,13 @@ type Props = {
 };
 
 /**
- * "Meet the team" with the long approved bios. <TeamGrid> applies the Edgar
- * Hintze flag: one centered card when it is off, two equal cards when it is on.
- * No descriptors or personal-profile links are added.
+ * "Meet the team" with the long approved bios. Membership and visibility come
+ * from the team content, edited from the admin panel. No descriptors or
+ * personal-profile links are added.
  */
 export function AboutTeam({content, locale}: Props) {
+  const members = getVisibleTeamMembers();
+
   return (
     <Section wave>
       <Container>
@@ -22,7 +25,7 @@ export function AboutTeam({content, locale}: Props) {
           <Emphasis text={content.heading} />
         </h2>
 
-        <TeamGrid locale={locale} profiles={content.profiles} />
+        <TeamGrid locale={locale} members={members} variant="bio" />
       </Container>
     </Section>
   );

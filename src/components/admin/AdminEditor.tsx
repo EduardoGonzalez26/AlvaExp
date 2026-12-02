@@ -2,9 +2,19 @@
 
 import {useMemo, useState} from "react";
 import type {EditableField} from "@/content/overrides";
+import type {TeamContent} from "@/content/team";
+import {TeamEditor} from "./TeamEditor";
 
 type Locale = "es" | "en";
 type Image = {path: string; label: string; url: string};
+type Tab = Locale | "team" | "images";
+
+const TABS: {key: Tab; label: string}[] = [
+  {key: "es", label: "Textos ES"},
+  {key: "en", label: "Textos EN"},
+  {key: "team", label: "Equipo"},
+  {key: "images", label: "Imágenes"}
+];
 
 const SECTION_LABELS: Record<string, string> = {
   home: "Inicio",
@@ -29,14 +39,16 @@ export function AdminEditor({
   fields,
   overrides,
   images,
-  storage
+  storage,
+  team
 }: {
   fields: Record<Locale, EditableField[]>;
   overrides: Record<Locale, Record<string, string>>;
   images: Image[];
   storage: "github" | "local" | "unavailable";
+  team: TeamContent;
 }) {
-  const [tab, setTab] = useState<Locale | "images">("es");
+  const [tab, setTab] = useState<Tab>("es");
   const [values, setValues] = useState(overrides);
   const [query, setQuery] = useState("");
   const [status, setStatus] = useState("");
@@ -44,7 +56,7 @@ export function AdminEditor({
   const [dirty, setDirty] = useState(false);
   const [imageVersion, setImageVersion] = useState<Record<string, number>>({});
 
-  const locale = tab === "images" ? "es" : tab;
+  const locale: Locale = tab === "en" ? "en" : "es";
   const grouped = useMemo(() => {
     const q = query.trim().toLowerCase();
     const groups: Record<string, EditableField[]> = {};
@@ -121,14 +133,14 @@ export function AdminEditor({
       <header className="admin-bar">
         <strong>Alva · Administración</strong>
         <nav aria-label="Secciones">
-          {(["es", "en", "images"] as const).map((key) => (
+          {TABS.map(({key, label}) => (
             <button aria-pressed={tab === key} key={key} onClick={() => setTab(key)} type="button">
-              {key === "es" ? "Textos ES" : key === "en" ? "Textos EN" : "Imágenes"}
+              {label}
             </button>
           ))}
         </nav>
         <div className="admin-bar-actions">
-          {tab !== "images" && (
+          {(tab === "es" || tab === "en") && (
             <button className="admin-primary" disabled={busy || !dirty} onClick={save} type="button">
               Guardar cambios
             </button>
@@ -169,6 +181,8 @@ export function AdminEditor({
             ))}
           </div>
         </section>
+      ) : tab === "team" ? (
+        <TeamEditor initial={team} storage={storage} />
       ) : (
         <section className="admin-texts">
           <input

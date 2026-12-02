@@ -4,7 +4,7 @@
       "id": "emilio",
       "name": {
         "es": "Emilio Rivas",
-        "en": "Emilio Garin"
+        "en": "Emilio Rivas"
       },
       "visible": true,
       "photo": null,
@@ -23,7 +23,17 @@
           "His background spans business planning, pricing, revenue management, data analysis and commercial operations. Earlier, he led sales, business development and client relationships at a marketing services agency in Miami.",
           "Based in Mexico City, he holds an Executive MBA from IPADE Business School and works in English and Spanish."
         ]
-      }
+      },
+      "role": {
+        "es": "Fundador",
+        "en": "Founder"
+      },
+      "location": {
+        "es": "Ciudad de México, MX",
+        "en": "Mexico City, MX"
+      },
+      "email": "emilio@alvaexpansion.com",
+      "phone": "5511223344"
     },
     {
       "id": "edgar",
@@ -48,7 +58,17 @@
           "He previously served as Direct to Consumer Manager at Logitech Mexico and managed U.S. ecommerce accounts with Amazon and Walmart at Mobi Muebles. At Amazon Mexico, he worked in vendor recruitment and management, including the monitors category. Earlier at Kellogg’s, he managed key retail accounts with annual sales budgets of up to MXN 320 million.",
           "He studied International Business at Universidad Anáhuac, holds an Executive MBA from IPADE Business School and works in English and Spanish."
         ]
-      }
+      },
+      "role": {
+        "es": "Fundador",
+        "en": "Founder"
+      },
+      "location": {
+        "es": "Ciudad de México, MX",
+        "en": "Mexico City, MX"
+      },
+      "email": "edgar@alvaexpansion.com",
+      "phone": "5566778899"
     }
   ],
   "contact": {

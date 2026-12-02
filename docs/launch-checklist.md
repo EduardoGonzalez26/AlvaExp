@@ -79,7 +79,7 @@ entre Production y staging.
 | `CONTACT_FROM_EMAIL` | remitente verificado | remitente de pruebas | Formato `Alva <no-reply@dominio>`. |
 | `TURNSTILE_SECRET_KEY` | secreto real | test/vacío | Server-side. |
 | `NEXT_PUBLIC_TURNSTILE_SITE_KEY` | site key real | test key | Público, inlineado en build. |
-| `NEXT_PUBLIC_SHOW_EDGAR_PROFILE` | según aprobación | `false` | Público, inlineado en build. |
+| `ADMIN_STORAGE` | vacío (GitHub si hay credenciales) | vacío (según entorno) | Opcional: `local` o `github`. Sin valor: local en dev/test; GitHub en production si existen `GITHUB_TOKEN` y `GITHUB_REPO`; si faltan, no guarda. `local` se rechaza en production. |
 | `NEXT_PUBLIC_GA_MEASUREMENT_ID` | Pendiente (ID real) | vacío | Público, inlineado en build. Vacío o inválido desactiva GA4; solo mide si `SITE_INDEXABLE=true`. Formato `G-XXXXXXXXXX`. |
 | `NEXT_PUBLIC_GTM_ID` | Pendiente (ID real) | vacío | Público, inlineado en build. Vacío o inválido desactiva GTM; solo carga tras consentimiento y con `SITE_INDEXABLE=true`. Formato `GTM-XXXXXXXX`. No añadir un tag GA4 dentro de GTM. |
 
@@ -124,6 +124,9 @@ Recordatorio:
 - [ ] Enlaces internos y externos sin 404; fuentes con `rel="noopener
       noreferrer"`.
 - [ ] 404 correcta y no indexable.
+- [ ] Equipo: revisar en `/admin` → Equipo la visibilidad y las fotos de cada integrante; comprobar Home/About y JSON-LD tras el redeploy.
+- [ ] Tarjetas del equipo: puesto/ubicación/correo/teléfono opcionales; los vacíos no dejan hueco y los enlaces `mailto:`/`tel:` funcionan.
+- [ ] Contacto del footer: teléfono y dirección reales capturados en `/admin` → Equipo (los campos vacíos no se muestran).
 - [ ] Revisión manual axe/Lighthouse (gate manual, ver sección 9).
 
 ## 6. Cookies

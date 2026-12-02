@@ -63,3 +63,33 @@
   background: var(--blue); color: #fff; font-size: 14px;
 }
 .admin-upload input { display: none; }
+
+/* Team editor: member list, photo upload and footer contact. */
+.admin-team { display: grid; gap: 16px; margin-top: 16px; }
+.admin-team-add { display: flex; flex-wrap: wrap; gap: 10px; align-items: end; }
+.admin-team-add .admin-field { flex: 1 1 260px; }
+.admin-team-list { display: grid; gap: 14px; }
+.admin-team-member { display: grid; gap: 14px; }
+.admin-team-head { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
+.admin-team-id { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 12px; color: #6b7a89; }
+.admin-team-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.admin-team-actions button:disabled { opacity: 0.45; cursor: default; }
+.admin .admin-check { display: inline-flex; gap: 8px; align-items: center; font-size: 13px; color: #33465c; }
+.admin .admin-check input { width: auto; }
+.admin .admin-team-danger { border-color: #e3b5b5; color: #a4161a; }
+.admin-team-pair { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+.admin-team-note { font-size: 12px; color: #6b7a89; }
+.admin-team-photo { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+.admin-team-photo img {
+  width: 148px; aspect-ratio: 4 / 3; object-fit: cover; display: block;
+  border: 1px solid var(--line); border-radius: 6px;
+}
+.admin-team-photo-empty {
+  display: grid; place-items: center; width: 148px; aspect-ratio: 4 / 3;
+  border: 1px dashed var(--line); border-radius: 6px; color: #6b7a89; font-size: 13px;
+}
+.admin-team-photo-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.admin-team-contact { display: grid; gap: 12px; }
+.admin-team-contact h2 { margin: 0; font-size: 16px; color: var(--blue); }
+.admin-team-save { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.admin-status-error { background: #fbe9e9; border-left: 3px solid #a4161a; color: #a4161a; padding: 8px 12px; }

@@ -1,4 +1,5 @@
 import {BRAND_ASSETS, OG_IMAGE_SIZE} from "@/content/brand";
+import {teamContent} from "@/content/team";
 import type {FaqItem, Locale} from "@/content/types";
 import {absoluteUrl, SITE_URL} from "./site";
 
@@ -14,8 +15,13 @@ export const ORGANIZATION_ID = `${SITE_URL}/#organization`;
 export const WEBSITE_ID = `${SITE_URL}/#website`;
 export const SERVICE_ID = `${SITE_URL}/#business-expansion`;
 
-/** Team members published on the site (About and Home). */
-const TEAM = ["Emilio Rivas Garin", "Edgar Hintze"] as const;
+/**
+ * Team members published on the site (About and Home). Mirrors the JSON that
+ * the admin panel edits, so hidden members never appear in structured data.
+ */
+const TEAM = teamContent.members
+  .filter((member) => member.visible)
+  .map((member) => member.name.en);
 
 /**
  * Markets the site talks about. Schema.org Place/Country nodes are enough for
