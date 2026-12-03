@@ -4,13 +4,18 @@
     "home.hero.paragraphs.0": "Alva partners with founders and companies to develop and grow their business in Latin America. You bring the vision and the knowledge of your business. We bring commercial and financial judgment and the local leadership to act on it.",
     "home.hero.paragraphs.1": "Together, we identify where your business can compete, shape the route to market and decide what to build. Alva then leads the work in the market: testing demand, developing customer and channel relationships, and putting in place the people, processes and specialists the business needs to operate and grow.",
     "home.sharedVision.paragraphs.3": "Whether you are building a startup or taking an established company into a new market, we shape the partnership around your business and what you want to achieve.",
-    "home.whyPartner.items.0.body": "We define the opportunity, the priorities and the key decisions with you. Your knowledge of the business and the evidence from the market shape one plan, with clear responsibilities on each side."
+    "home.whyPartner.items.0.body": "We define the opportunity, the priorities and the key decisions with you. Your knowledge of the business and the evidence from the market shape one plan, with clear responsibilities on each side.",
+    "home.whyPartner.items.1.body": "We look beyond the size of a market. We assess demand, buying behavior, pricing, channels and the cost of serving customers, then tell you plainly whether the business case supports the next commitment.",
+    "home.whyPartner.items.2.body": "We lead the work with customers and channels, organize the local operation and coordinate the specialists the plan requires.",
+    "home.whyPartner.items.3.body": "Alva's leadership stays with the business from validation to growth. What we learn in the market carries forward, and we bring in the people and specialists each stage requires."
   },
   "es": {
     "home.hero.lead": "Construimos y lideramos tu expansión en el mercado.",
     "home.hero.paragraphs.0": "En Alva nos aliamos con emprendedores y empresas para desarrollar y hacer crecer su negocio en América Latina. Tú aportas la visión y el conocimiento de tu negocio. Nosotros aportamos criterio comercial y financiero y el liderazgo local para llevarlo a la práctica.",
     "home.hero.paragraphs.1": "Juntos identificamos dónde puede competir tu negocio, definimos la ruta de entrada y decidimos qué construir. Después, Alva lidera el trabajo en el mercado: prueba la demanda, desarrolla relaciones con clientes y canales, y reúne a las personas, los procesos y los especialistas que el negocio necesita para operar y crecer.",
     "home.sharedVision.paragraphs.3": "Ya sea que estés desarrollando una startup o llevando una empresa consolidada a un nuevo mercado, construimos la alianza alrededor de tu negocio y de lo que quieres lograr.",
-    "home.whyPartner.items.0.body": "Definimos contigo la oportunidad, las prioridades y las decisiones clave. Tu conocimiento del negocio y la evidencia del mercado dan forma a un solo plan, con responsabilidades claras para cada parte."
+    "home.whyPartner.items.0.body": "Definimos contigo la oportunidad, las prioridades y las decisiones clave. Tu conocimiento del negocio y la evidencia del mercado dan forma a un solo plan, con responsabilidades claras para cada parte.",
+    "home.whyPartner.items.1.body": "Miramos más allá del tamaño de un mercado. Evaluamos demanda, comportamiento de compra, precios, canales y costo de atender al cliente, y te decimos con claridad si el caso de negocio respalda el siguiente compromiso.",
+    "home.whyPartner.items.2.body": "Lideramos el trabajo con clientes y canales, organizamos la operación local y coordinamos a los especialistas que requiere el plan."
   }
 }
