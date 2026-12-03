@@ -8,7 +8,9 @@
     "home.whyPartner.items.1.body": "We look beyond the size of a market. We assess demand, buying behavior, pricing, channels and the cost of serving customers, then tell you plainly whether the business case supports the next commitment.",
     "home.whyPartner.items.2.body": "We lead the work with customers and channels, organize the local operation and coordinate the specialists the plan requires.",
     "home.whyPartner.items.3.body": "Alva's leadership stays with the business from validation to growth. What we learn in the market carries forward, and we bring in the people and specialists each stage requires.",
-    "howWeWork.phases.1.steps.0.paragraphs.1": "The build is complete when the commercial and operating foundations set out in the plan are in place. We then decide together what the next stage requires."
+    "howWeWork.phases.1.steps.0.paragraphs.1": "The build is complete when the commercial and operating foundations set out in the plan are in place. We then decide together what the next stage requires.",
+    "howWeWork.phases.2.steps.0.paragraphs.0": "As the business develops, Alva continues leading the commercial and local operating work we have agreed on. We deepen relationships with customers and partners, coordinate the people and specialists the operation needs, and review progress with you against the goals we set together.",
+    "howWeWork.phases.2.steps.0.paragraphs.1": "We also help build the team the next stage requires, including your own local organization when the time is right. The partnership evolves with the business, and at each stage we agree on who is responsible for what."
   },
   "es": {
     "home.hero.lead": "Construimos y lideramos tu expansión en el mercado.",
@@ -18,6 +20,8 @@
     "home.whyPartner.items.0.body": "Definimos contigo la oportunidad, las prioridades y las decisiones clave. Tu conocimiento del negocio y la evidencia del mercado dan forma a un solo plan, con responsabilidades claras para cada parte.",
     "home.whyPartner.items.1.body": "Miramos más allá del tamaño de un mercado. Evaluamos demanda, comportamiento de compra, precios, canales y costo de atender al cliente, y te decimos con claridad si el caso de negocio respalda el siguiente compromiso.",
     "home.whyPartner.items.2.body": "Lideramos el trabajo con clientes y canales, organizamos la operación local y coordinamos a los especialistas que requiere el plan.",
-    "howWeWork.phases.1.steps.0.paragraphs.1": "La construcción concluye cuando las bases comerciales y operativas previstas en el plan están establecidas. Entonces decidimos juntos qué requiere la siguiente etapa."
+    "howWeWork.phases.1.steps.0.paragraphs.1": "La construcción concluye cuando las bases comerciales y operativas previstas en el plan están establecidas. Entonces decidimos juntos qué requiere la siguiente etapa.",
+    "howWeWork.phases.2.steps.0.paragraphs.0": "Conforme el negocio se desarrolla, Alva sigue liderando el trabajo comercial y operativo local que acordamos. Profundizamos las relaciones con clientes y aliados, coordinamos a las personas y los especialistas que la operación necesita y revisamos contigo los avances frente a las metas que definimos juntos.",
+    "howWeWork.phases.2.steps.0.paragraphs.1": "También ayudamos a formar el equipo que requiere la siguiente etapa, incluida tu propia organización local cuando sea el momento. La alianza evoluciona con el negocio, y en cada etapa acordamos quién es responsable de qué."
   }
 }
