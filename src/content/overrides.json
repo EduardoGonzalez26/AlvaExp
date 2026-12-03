@@ -12,7 +12,9 @@
     "howWeWork.phases.2.steps.0.paragraphs.0": "As the business develops, Alva continues leading the commercial and local operating work we have agreed on. We deepen relationships with customers and partners, coordinate the people and specialists the operation needs, and review progress with you against the goals we set together.",
     "howWeWork.phases.2.steps.0.paragraphs.1": "We also help build the team the next stage requires, including your own local organization when the time is right. The partnership evolves with the business, and at each stage we agree on who is responsible for what.",
     "howWeWork.faq.items.0.question": "Which companies does Alva work with?",
-    "howWeWork.faq.items.0.answer": "We partner with founders, startups and companies from different countries exploring growth in Latin America. Some already have a market in mind; others are considering the region for the first time. Together, we define the opportunity, the markets to evaluate and the role Alva will take in developing the business."
+    "howWeWork.faq.items.0.answer": "We partner with founders, startups and companies from different countries exploring growth in Latin America. Some already have a market in mind; others are considering the region for the first time. Together, we define the opportunity, the markets to evaluate and the role Alva will take in developing the business.",
+    "howWeWork.faq.items.1.question": "Does Alva work with startups at an early stage?",
+    "howWeWork.faq.items.1.answer": "Yes. You do not need a completed expansion plan or a local team. We start by understanding your product or service, its stage of development and the assumptions behind the opportunity. Together, we define what can be tested at that stage and whether Alva is the right partner for the work."
   },
   "es": {
     "home.hero.lead": "Construimos y lideramos tu expansión en el mercado.",
@@ -26,6 +28,8 @@
     "howWeWork.phases.2.steps.0.paragraphs.0": "Conforme el negocio se desarrolla, Alva sigue liderando el trabajo comercial y operativo local que acordamos. Profundizamos las relaciones con clientes y aliados, coordinamos a las personas y los especialistas que la operación necesita y revisamos contigo los avances frente a las metas que definimos juntos.",
     "howWeWork.phases.2.steps.0.paragraphs.1": "También ayudamos a formar el equipo que requiere la siguiente etapa, incluida tu propia organización local cuando sea el momento. La alianza evoluciona con el negocio, y en cada etapa acordamos quién es responsable de qué.",
     "howWeWork.faq.items.0.question": "¿Con qué empresas trabaja Alva?",
-    "howWeWork.faq.items.0.answer": "Nos aliamos con emprendedores, startups y empresas de distintos países que exploran oportunidades de crecimiento en América Latina. Algunos ya tienen un mercado en mente; otros consideran la región por primera vez. Juntos definimos la oportunidad, los mercados que evaluaremos y el papel de Alva en el desarrollo del negocio."
+    "howWeWork.faq.items.0.answer": "Nos aliamos con emprendedores, startups y empresas de distintos países que exploran oportunidades de crecimiento en América Latina. Algunos ya tienen un mercado en mente; otros consideran la región por primera vez. Juntos definimos la oportunidad, los mercados que evaluaremos y el papel de Alva en el desarrollo del negocio.",
+    "howWeWork.faq.items.1.question": "¿Alva trabaja con startups en etapa temprana?",
+    "howWeWork.faq.items.1.answer": "Sí. No necesitas un plan de expansión terminado ni un equipo local. Empezamos por entender tu producto o servicio, su etapa de desarrollo y los supuestos de la oportunidad. Juntos definimos qué podemos probar en esa etapa y si Alva es el socio adecuado para ese trabajo."
   }
 }
