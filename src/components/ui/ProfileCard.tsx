@@ -31,7 +31,7 @@ function initials(name: string) {
  * compact card. By editorial rule there is no link to a personal or social
  * profile: the only links are mailto: and tel:.
  *
- * Visual: a blue card with the sage tab peeking behind it, as in the decks.
+ * Visual: a grey linen card with the sage tab peeking behind it, as in the decks.
  * On hover it behaves like a folder: the tab rises and turns green, the card
  * lifts and its top-right corner folds over (see .folder).
  */
@@ -52,18 +52,15 @@ export function ProfileCard({member, variant, locale}: Props) {
         aria-hidden="true"
         className="absolute inset-x-4 top-0 h-8 rounded-t-xl bg-alva-sage transition-[translate,background-color] duration-[420ms] ease-(--ease-brand) group-hover:-translate-y-1.5 group-hover:bg-alva-green md:right-1/3"
       />
-      <article
-        data-surface="dark"
-        className="folder flex h-full flex-col p-[clamp(1.5rem,3vw,2.75rem)] text-alva-paper"
-      >
-        <span aria-hidden="true" className="folder-surface bg-alva-blue" />
+      <article className="folder flex h-full flex-col p-[clamp(1.5rem,3vw,2.75rem)] text-alva-blue">
+        <span aria-hidden="true" className="folder-surface folder-texture bg-alva-stone" />
         <span aria-hidden="true" className="folder-flap bg-alva-sage" />
 
         <div className="flex items-center gap-[clamp(1.25rem,3vw,2.5rem)]">
           {/* Decorative: the name sits right beside it. */}
           <div
             aria-hidden="true"
-            className="relative grid size-20 shrink-0 place-items-center overflow-hidden rounded-full bg-alva-navy/40 font-serif text-card-title text-alva-sage ring-2 ring-alva-sage ring-offset-4 ring-offset-alva-blue md:size-28 lg:size-36"
+            className="relative grid size-20 shrink-0 place-items-center overflow-hidden rounded-full bg-alva-blue/10 font-serif text-card-title text-alva-blue ring-2 ring-alva-blue/30 ring-offset-4 ring-offset-alva-stone md:size-28 lg:size-36"
           >
             {member.photo ? (
               <Image
@@ -82,7 +79,7 @@ export function ProfileCard({member, variant, locale}: Props) {
             <NameLine name={name} role={role} />
             <div
               aria-hidden="true"
-              className="mt-4 h-px w-16 bg-alva-stone transition-[width] duration-(--duration-fill) ease-(--ease-brand) group-hover:w-full"
+              className="mt-4 h-px w-16 bg-alva-blue/25 transition-[width] duration-(--duration-fill) ease-(--ease-brand) group-hover:w-full"
             />
             {hasContact ? (
               <ContactList
@@ -199,7 +196,7 @@ function NameLine({name, role}: {name: string; role: string}) {
     <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
       <h3 className="min-w-0 text-profile-name break-words">{name}</h3>
       {role ? (
-        <p className="min-w-0 font-mono text-eyebrow uppercase text-alva-sage break-words">
+        <p className="min-w-0 font-mono text-eyebrow uppercase text-alva-teal break-words">
           {role}
         </p>
       ) : null}
@@ -229,7 +226,7 @@ function Icon({name}: {name: "pin" | "mail" | "phone"}) {
   return (
     <svg
       aria-hidden="true"
-      className="mt-0.5 size-4 shrink-0 text-alva-sage"
+      className="mt-0.5 size-4 shrink-0 text-alva-teal"
       fill="none"
       focusable="false"
       stroke="currentColor"
