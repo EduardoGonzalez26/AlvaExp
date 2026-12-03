@@ -1,4 +1,8 @@
 {
-  "en": {},
-  "es": {}
+  "en": {
+    "home.hero.lead": "We build and lead your expansion on the ground."
+  },
+  "es": {
+    "home.hero.lead": "Construimos y lideramos tu expansión en el mercado."
+  }
 }
