@@ -17,7 +17,16 @@ export const en: SiteContent = {
       ],
       formula: "Validate · Build · Scale",
       primaryCta: {label: "Talk to Alva", href: "/start-a-conversation"},
-      secondaryCta: {label: "Explore how we work", href: "/how-we-work"}
+      secondaryCta: {label: "Explore how we work", href: "/how-we-work"},
+      video: {
+        label: "Watch the overview",
+        duration: "58 sec",
+        title: "Alva in 58 seconds",
+        description:
+          "A short overview of how Alva builds and leads business expansion in Latin America: the region, the work and the partnership.",
+        languageNote: "",
+        close: "Close"
+      }
     },
     sharedVision: {
       heading: "A shared vision. A team that makes it happen.",
@@ -516,6 +525,98 @@ export const en: SiteContent = {
       privacyLabel: "Privacy Notice",
       optOutLabel: "Google Analytics opt-out browser add-on",
       optOutUrl: "https://tools.google.com/dlpage/gaoptout"
+    }
+  },
+  privacyNotice: {
+    meta: {
+      title: "Privacy Notice · Alva",
+      description:
+        "How Alva Expansion collects, uses and protects the personal data you share through this site."
+    },
+    hero: {
+      eyebrow: "Legal",
+      title: "Privacy Notice",
+      lead:
+        "This notice explains what personal data Alva Expansion collects through this site, why we use it and the rights you have over it."
+    },
+    draft: {
+      label: "Provisional draft",
+      text:
+        "This text was drafted with AI to cover the basics and is pending legal review. It is not legal advice and may change."
+    },
+    updated: "Last updated: December 3, 2026",
+    sections: [
+      {
+        heading: "Who is responsible for your data",
+        paragraphs: [
+          "Alva Expansion (\"Alva\", \"we\") is responsible for the personal data collected through this site. Our registered address is in Mexico City; the full street address is pending confirmation and will be added before this notice is final.",
+          "For any question about this notice or your data, write to the privacy contact listed at the end of this page."
+        ]
+      },
+      {
+        heading: "What data we collect",
+        paragraphs: [
+          "When you send the contact form or the conversation form, we collect the data you choose to provide: your name, email address, company, role, type of inquiry and message, plus anything else you include.",
+          "We also receive the messages you send us by email. Our hosting provider keeps basic technical logs, such as the IP address and the date of a request, to operate the site and keep it secure.",
+          "If you accept analytics, Google Analytics collects usage data such as the pages you visit and your approximate location. It loads only after you accept it; see the Cookie Policy for details.",
+          "We do not ask for sensitive personal data. Please do not send it through the forms."
+        ]
+      },
+      {
+        heading: "What we use it for",
+        paragraphs: [
+          "We use your data to answer your message, evaluate the inquiry, coordinate introductory conversations and send you the information you request.",
+          "We also use it to operate and improve the site, to prevent abuse and to comply with legal obligations."
+        ]
+      },
+      {
+        heading: "Legal basis and consent",
+        paragraphs: [
+          "By sending a form you consent to the processing described here. Analytics is optional and depends on the choice you make in the cookie notice; you can accept or reject it, and change your choice at any time.",
+          "You can withdraw your consent at any time by writing to the privacy contact. Withdrawing it does not affect processing carried out before that moment."
+        ]
+      },
+      {
+        heading: "How long we keep it",
+        paragraphs: [
+          "We keep your data only for as long as needed to handle your inquiry and the relationship that follows, and then delete it or block it. If a legal obligation requires a longer period, we keep it for that time."
+        ]
+      },
+      {
+        heading: "Who we share it with",
+        paragraphs: [
+          "We share data with service providers that help us run the site and answer you, such as hosting and email delivery providers. They process it only on our instructions. Google Analytics receives data only if you accept analytics.",
+          "We do not sell or rent your personal data. We may disclose it when a competent authority requires it under applicable law."
+        ]
+      },
+      {
+        heading: "Your rights",
+        paragraphs: [
+          "You can ask for access to your data, its rectification or cancellation, and you can object to its processing (the ARCO rights). You can also withdraw your consent and ask us to limit the use or disclosure of your data.",
+          "Write to the privacy contact at the end of this page and tell us what you need. We will answer within the periods set by applicable law. If you believe your rights have not been respected, you can go to the Mexican data protection authority (INAI)."
+        ]
+      },
+      {
+        heading: "Cookies",
+        paragraphs: [
+          "The site stores your analytics choice in your browser and loads Google Analytics only if you accept. The Cookie Policy explains the cookies, their purpose and how to change your choice."
+        ]
+      },
+      {
+        heading: "Changes to this notice",
+        paragraphs: [
+          "We may update this notice when our practices or the law change. The date at the top shows the latest version; if the changes are significant, we will make them visible on this page."
+        ]
+      }
+    ],
+    contact: {
+      heading: "Privacy contact",
+      text:
+        "For any question, request or complaint about your personal data, write to us at:",
+      emailLabel: "Email"
+    },
+    links: {
+      cookieLabel: "Cookie Policy"
     }
   }
 };

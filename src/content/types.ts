@@ -41,6 +41,17 @@ export type HomeContent = {
     formula: string;
     primaryCta: LinkContent;
     secondaryCta: LinkContent;
+    /** Tertiary action that opens the overview video in a modal. */
+    video: {
+      label: string;
+      duration: string;
+      title: string;
+      description: string;
+      /** Shown under the player when the narration is in another language. */
+      languageNote: string;
+      /** Accessible label of the dialog close button. */
+      close: string;
+    };
   };
   sharedVision: {
     heading: string;
@@ -291,6 +302,39 @@ export type CookiePolicyContent = {
   };
 };
 
+export type LegalSection = {
+  heading: string;
+  paragraphs: string[];
+};
+
+/**
+ * Provisional privacy notice. The first draft was written with AI and is
+ * pending legal review (see `draft`); the admin panel edits every string
+ * through the overrides system.
+ */
+export type PrivacyNoticeContent = {
+  meta: PageMeta;
+  hero: {
+    eyebrow: string;
+    title: string;
+    lead: string;
+  };
+  draft: {
+    label: string;
+    text: string;
+  };
+  updated: string;
+  sections: LegalSection[];
+  contact: {
+    heading: string;
+    text: string;
+    emailLabel: string;
+  };
+  links: {
+    cookieLabel: string;
+  };
+};
+
 export type SiteContent = {
   home: HomeContent;
   howWeWork: HowWeWorkContent;
@@ -298,4 +342,5 @@ export type SiteContent = {
   about: AboutContent;
   startAConversation: StartAConversationContent;
   cookiePolicy: CookiePolicyContent;
+  privacyNotice: PrivacyNoticeContent;
 };

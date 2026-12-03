@@ -17,7 +17,16 @@ export const es: SiteContent = {
       ],
       formula: "Validate · Build · Scale",
       primaryCta: {label: "Hablemos de tu expansión", href: "/start-a-conversation"},
-      secondaryCta: {label: "Conoce cómo trabajamos", href: "/how-we-work"}
+      secondaryCta: {label: "Conoce cómo trabajamos", href: "/how-we-work"},
+      video: {
+        label: "Ver el resumen",
+        duration: "58 s",
+        title: "Alva en 58 segundos",
+        description:
+          "Un resumen breve de cómo Alva construye y lidera la expansión de negocios en América Latina: la región, el trabajo y la alianza.",
+        languageNote: "Video en inglés, con subtítulos en inglés.",
+        close: "Cerrar"
+      }
     },
     sharedVision: {
       heading: "Una visión compartida. Un equipo que la hace realidad.",
@@ -516,6 +525,98 @@ export const es: SiteContent = {
       optOutLabel:
         "Complemento de inhabilitación para navegadores de Google Analytics",
       optOutUrl: "https://tools.google.com/dlpage/gaoptout"
+    }
+  },
+  privacyNotice: {
+    meta: {
+      title: "Aviso de Privacidad · Alva",
+      description:
+        "Cómo Alva Expansion recaba, usa y protege los datos personales que compartes a través de este sitio."
+    },
+    hero: {
+      eyebrow: "Legal",
+      title: "Aviso de Privacidad",
+      lead:
+        "Este aviso explica qué datos personales recaba Alva Expansion a través de este sitio, para qué los usamos y qué derechos tienes sobre ellos."
+    },
+    draft: {
+      label: "Borrador provisional",
+      text:
+        "Este texto se redactó con inteligencia artificial para cubrir lo esencial y está pendiente de revisión legal. No constituye asesoría jurídica y puede cambiar."
+    },
+    updated: "Última actualización: 3 de diciembre de 2026",
+    sections: [
+      {
+        heading: "Quién es responsable de tus datos",
+        paragraphs: [
+          "Alva Expansion (\"Alva\", \"nosotros\") es responsable de los datos personales que se recaban a través de este sitio. Nuestro domicilio está en la Ciudad de México; la dirección completa está pendiente de confirmar y se añadirá antes de que este aviso sea definitivo.",
+          "Para cualquier duda sobre este aviso o sobre tus datos, escribe al contacto de privacidad que aparece al final de esta página."
+        ]
+      },
+      {
+        heading: "Qué datos recabamos",
+        paragraphs: [
+          "Cuando envías el formulario de contacto o el de conversación, recabamos los datos que decidas proporcionar: nombre, correo electrónico, empresa, puesto, tipo de consulta y mensaje, además de cualquier otra información que incluyas.",
+          "También recibimos los mensajes que nos envías por correo. Nuestro proveedor de alojamiento conserva registros técnicos básicos, como la dirección IP y la fecha de una solicitud, para operar el sitio y mantenerlo seguro.",
+          "Si aceptas la analítica, Google Analytics recaba datos de uso como las páginas que visitas y tu ubicación aproximada. Solo se carga después de que la aceptas; consulta la Política de Cookies para más detalle.",
+          "No solicitamos datos personales sensibles. Por favor, no los envíes a través de los formularios."
+        ]
+      },
+      {
+        heading: "Para qué los usamos",
+        paragraphs: [
+          "Usamos tus datos para responder a tu mensaje, evaluar la consulta, coordinar conversaciones introductorias y enviarte la información que solicites.",
+          "También los usamos para operar y mejorar el sitio, prevenir abusos y cumplir obligaciones legales."
+        ]
+      },
+      {
+        heading: "Base legal y consentimiento",
+        paragraphs: [
+          "Al enviar un formulario consientes el tratamiento descrito en este aviso. La analítica es opcional y depende de la elección que hagas en el aviso de cookies; puedes aceptarla o rechazarla y cambiar tu elección en cualquier momento.",
+          "Puedes retirar tu consentimiento en cualquier momento escribiendo al contacto de privacidad. Retirarlo no afecta el tratamiento realizado antes de ese momento."
+        ]
+      },
+      {
+        heading: "Cuánto tiempo los conservamos",
+        paragraphs: [
+          "Conservamos tus datos solo el tiempo necesario para atender tu consulta y la relación que de ella derive, y después los eliminamos o los bloqueamos. Si una obligación legal exige un plazo mayor, los conservamos durante ese tiempo."
+        ]
+      },
+      {
+        heading: "Con quién los compartimos",
+        paragraphs: [
+          "Compartimos datos con proveedores de servicios que nos ayudan a operar el sitio y a responderte, como los de alojamiento y envío de correo. Ellos los tratan solo siguiendo nuestras instrucciones. Google Analytics recibe datos únicamente si aceptas la analítica.",
+          "No vendemos ni rentamos tus datos personales. Podemos revelarlos cuando una autoridad competente lo exija conforme a la ley aplicable."
+        ]
+      },
+      {
+        heading: "Tus derechos",
+        paragraphs: [
+          "Puedes solicitar el acceso a tus datos, su rectificación o su cancelación, y oponerte a su tratamiento (los derechos ARCO). También puedes retirar tu consentimiento y pedirnos que limitemos el uso o la divulgación de tus datos.",
+          "Escribe al contacto de privacidad al final de esta página y cuéntanos qué necesitas. Responderemos en los plazos que marca la ley aplicable. Si consideras que tus derechos no fueron respetados, puedes acudir al Instituto Nacional de Transparencia, Acceso a la Información y Protección de Datos Personales (INAI)."
+        ]
+      },
+      {
+        heading: "Cookies",
+        paragraphs: [
+          "El sitio guarda tu elección de analítica en tu navegador y carga Google Analytics solo si la aceptas. La Política de Cookies explica las cookies, su finalidad y cómo cambiar tu elección."
+        ]
+      },
+      {
+        heading: "Cambios a este aviso",
+        paragraphs: [
+          "Podemos actualizar este aviso cuando cambien nuestras prácticas o la ley. La fecha en la parte superior muestra la versión más reciente; si los cambios son relevantes, los haremos visibles en esta página."
+        ]
+      }
+    ],
+    contact: {
+      heading: "Contacto de privacidad",
+      text:
+        "Para cualquier duda, solicitud o queja sobre tus datos personales, escríbenos a:",
+      emailLabel: "Correo"
+    },
+    links: {
+      cookieLabel: "Política de Cookies"
     }
   }
 };

@@ -6,6 +6,7 @@ import {Container} from "@/components/ui/Container";
 import {Emphasis} from "@/components/ui/Emphasis";
 import {EnglishTerm} from "@/components/ui/EnglishTerm";
 import {Prose} from "@/components/ui/Prose";
+import {OverviewVideo} from "./OverviewVideo";
 
 type Props = {
   content: HomeContent["hero"];
@@ -86,6 +87,14 @@ export function Hero({content, locale}: Props) {
                   {content.secondaryCta.label}
                 </ButtonLink>
               </div>
+            </div>
+
+            <div
+              className="mt-[clamp(1rem,2vw,1.5rem)]"
+              data-m-i="cta"
+              data-m-pre=""
+            >
+              <OverviewVideo video={content.video} />
             </div>
           </div>
 

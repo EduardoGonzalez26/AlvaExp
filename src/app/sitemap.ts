@@ -6,10 +6,10 @@ import {pageUrl} from "@/lib/seo";
 
 /**
  * Only finished, indexable pages belong here. Start a Conversation is complete
- * but stays `noindex` and out of the sitemap until the Privacy Notice page and
- * real email delivery are live (see its page comment). Privacy Notice and
- * Cookie Policy are still placeholders. Add each route here when it is ready
- * to be indexed.
+ * but stays `noindex` and out of the sitemap until real email delivery is
+ * confirmed (see its page comment). Privacy Notice (provisional draft) and
+ * Cookie Policy stay `noindex` pending legal review. Add each route here when
+ * it is ready to be indexed.
  */
 const indexableRoutes: RouteHref[] = [
   "/",
