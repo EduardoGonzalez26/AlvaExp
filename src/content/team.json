@@ -69,6 +69,33 @@
       },
       "email": "edgar@alvaexpansion.com",
       "phone": "+52 961 236 8775"
+    },
+    {
+      "id": "new-integrant",
+      "name": {
+        "es": "Nuevo compañero",
+        "en": "New partner"
+      },
+      "visible": true,
+      "photo": null,
+      "summary": {
+        "es": "",
+        "en": ""
+      },
+      "bio": {
+        "es": [],
+        "en": []
+      },
+      "role": {
+        "es": "",
+        "en": ""
+      },
+      "location": {
+        "es": "",
+        "en": ""
+      },
+      "email": "",
+      "phone": ""
     }
   ],
   "contact": {
