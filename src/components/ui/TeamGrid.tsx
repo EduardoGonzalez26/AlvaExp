@@ -13,6 +13,7 @@ import {useTranslations} from "next-intl";
 import type {TeamMember} from "@/content/team";
 import type {Locale} from "@/content/types";
 import {cn} from "@/lib/cn";
+import {holdScrollAnchor} from "@/lib/scroll-anchor";
 import {ProfileCard, type TeamVariant} from "./ProfileCard";
 
 type Props = {
@@ -40,16 +41,13 @@ const WHEEL_THRESHOLD = 50;
 /** Quiet time (ms) that ends a trackpad gesture, inertia included. */
 const WHEEL_IDLE = 150;
 
-/** Card width; the ring radius is derived from it in CSS (see ringRadius). */
-const RING_SIZES = "(min-width:1024px) 24vw, 65vw";
-
 const ARROW_CLASS =
   "inline-flex size-11 shrink-0 items-center justify-center rounded-full border border-alva-blue/30 text-alva-blue transition-colors duration-200 ease-(--ease-brand) hover:bg-alva-blue hover:text-alva-paper";
 
 /**
  * Team layout. One member: a centered card. Two: a responsive two-column
- * grid. Three or more: a 3D ring carousel (TeamRing) with arrows, dots,
- * keyboard and swipe, no autoplay.
+ * grid. Three or more: a looping coverflow (TeamRing) with 3D only to the
+ * sides, arrows, dots (counter on mobile), keyboard and swipe, no autoplay.
  */
 export function TeamGrid({members, variant, locale}: Props) {
   const count = members.length;
@@ -69,13 +67,7 @@ export function TeamGrid({members, variant, locale}: Props) {
         data-m="stagger"
       >
         {members.map((member) => (
-          <ProfileCard
-            key={member.id}
-            locale={locale}
-            member={member}
-            sizes={count === 1 ? "(min-width:768px) 42rem, 100vw" : undefined}
-            variant={variant}
-          />
+          <ProfileCard key={member.id} locale={locale} member={member} variant={variant} />
         ))}
       </div>
     );
@@ -84,81 +76,50 @@ export function TeamGrid({members, variant, locale}: Props) {
   return <TeamRing locale={locale} members={members} variant={variant} />;
 }
 
-/**
- * Ring radius as a multiple of the card width. With three cards the radius
- * barely changes the peek on its own: at perspective 1600 the side cards are
- * compressed to ~0.7 and stay hidden behind the front one. 1.8 W with the
- * 2200px perspective (see the stage) shows about half of each side card at
- * 1440. From four cards the angles are wider, so the compact 1.05 W minimum
- * (chord 2R·sin(π/n) wider than a card) is enough.
- */
-function ringRadius(count: number) {
-  const minimum = count <= 3 ? 1.8 : 1.05;
-  return Math.max(minimum, 0.6 / Math.sin(Math.PI / count));
-}
-
 /** Rounded so server and client serialize the exact same style strings. */
 function fixed(value: number) {
   return Number(value.toFixed(3));
 }
 
+/** Side card centre, as a fraction of the card width from the front centre. */
+const SIDE_SHIFT = 0.8;
 /**
- * Geometry of one card on the ring.
+ * Side card yaw in degrees. The inner edge turns away (negative on the right),
+ * so side cards face the centre and never cut through the front card.
+ */
+const SIDE_YAW = -28;
+
+/**
+ * Geometry of one card in the coverflow: 3D only to the sides, nothing
+ * behind. The front card sits flat; the previous and next members stand to
+ * its left and right, turned, smaller and pushed back a little. Every other
+ * member waits hidden just past the sides (opacity 0, no pointer), so large
+ * teams never pile up behind the front card.
  *
  * `slot` is the card's continuous offset from the front, in steps
- * (index − position). `position` only ever grows or shrinks by one per move,
- * so every card rotates by exactly one step in the same direction: going
- * from the last member to the first turns the short way, with no rewind.
- *
- * Transform, read right to left from the card's point of view:
- *   translateZ(-R - push)     moves the ring centre back so the front card
- *                             sits at z = 0 (scale 1, layout position);
- *                             `push` (0.3 W per unit of distance) sinks the
- *                             side cards further back for extra depth;
- *   rotateY(θ) translateZ(R)  places the card on the circle at angle θ;
- *   rotateY(-θ + yaw)         cancels the orbit angle and keeps a small
- *                             yaw = 26°·sin θ, so side cards turn along the
- *                             ring but their face always points forward
- *                             (never the reverse). sin is periodic, so the
- *                             yaw is continuous even when θ passes ±180°;
- *   scale(s)                  extra shrink by angular distance on top of
- *                             the perspective.
- *
- * With three cards at 120° the side cards sit almost entirely behind the
- * front one (only ~98px peek at 1440). A horizontal squeeze of the orbit
- * (--ring-squeeze, 0.5, 0.35 from xl) brings them inward so they overlap the
- * front card and still show ~200px of their face: the orbit becomes an
- * ellipse, matching the decorative hairline below. The squeeze is zero at the
- * front (sin θ) and only applies to three-card rings; larger rings have wider
- * angles and do not need it.
- *
- * Side cards keep the brand blue (opacity ~0.87 instead of a wash over the
- * paper background) and are dimmed with brightness, so depth reads as
- * distance, not as fading. Every term depends on |wrapped θ|, which is
- * continuous, so nothing jumps mid-transition.
+ * (index − position − drag). It is wrapped into [−count/2, count/2) so the
+ * carousel loops; the jump at the wrap happens where cards are invisible
+ * (from four members), and with three it slides behind the front card.
  */
-function ringPose(slot: number, count: number) {
-  const step = 360 / count;
-  const theta = slot * step;
-  const radians = (theta * Math.PI) / 180;
-  // Normalized angular distance from the front: 0 (front) .. 1 (back).
-  const wrapped = ((((theta + 180) % 360) + 360) % 360) - 180;
-  const distance = Math.abs(wrapped) / 180;
-  const yaw = 26 * Math.sin(radians);
-  // Positive on both sides: moves either side card toward the centre.
-  const squeeze = count <= 3 ? "var(--ring-squeeze)" : "0";
-  const shift = -Math.sin(radians);
+function coverPose(slot: number, count: number) {
+  const half = count / 2;
+  const offset = ((((slot + half) % count) + count) % count) - half;
+  const distance = Math.abs(offset);
+  const side = Math.sign(offset);
+  // Hidden cards park just past the side position.
+  const reach = Math.min(distance, 1.5);
+  const near = Math.min(distance, 1);
+  // Fully visible up to one step, gone at 1.5.
+  const visible = Math.max(0, Math.min(1, (1.5 - distance) * 2));
 
   return {
-    distance,
+    hidden: visible === 0,
     style: {
-      transform: `translateX(calc(var(--card-w) * ${squeeze} * ${fixed(shift)})) translateZ(calc(var(--ring-r) * -1 - var(--card-w) * ${fixed(0.3 * distance)})) rotateY(${fixed(theta)}deg) translateZ(var(--ring-r)) rotateY(${fixed(-theta + yaw)}deg) scale(${fixed(1 - 0.27 * distance)})`,
-      // Cards near the back are hidden so large teams do not clutter.
-      opacity: distance > 0.8 ? 0 : fixed(1 - 0.2 * distance),
-      filter: `brightness(${fixed(1 - 0.3 * distance)})`,
-      // Depth is sorted by preserve-3d; z-index only matters if a browser
-      // flattens the scene.
-      zIndex: Math.round(100 - distance * 100)
+      transform: `translateX(calc(var(--card-w) * ${fixed(SIDE_SHIFT * side * reach)})) translateZ(calc(var(--card-w) * ${fixed(-0.12 * reach)})) rotateY(${fixed(SIDE_YAW * side * near)}deg) scale(${fixed(1 - 0.16 * reach)})`,
+      opacity: fixed(visible * (1 - 0.12 * near)),
+      // Depth reads as distance (dimmer), not as fading into the paper.
+      filter: `brightness(${fixed(1 - 0.3 * near)})`,
+      zIndex: Math.round(100 - reach * 40)
     } satisfies CSSProperties
   };
 }
@@ -180,8 +141,24 @@ function TeamRing({members, variant, locale}: Props) {
   } | null>(null);
   const suppressClick = useRef(false);
   const stageRef = useRef<HTMLDivElement>(null);
+  const cards = useRef<(HTMLDivElement | null)[]>([]);
+  // Height of the front card. The stage follows it, so a short profile does
+  // not sit on top of an empty block sized for the longest bio.
+  const [height, setHeight] = useState<number | null>(null);
 
   const active = ((position % count) + count) % count;
+
+  useEffect(() => {
+    const card = cards.current[active];
+    if (!card) return;
+    // The stage is about to animate to a new height; without this the
+    // browser scrolls the page to keep content below in place and the
+    // carousel jumps under the pointer.
+    holdScrollAnchor(900);
+    const observer = new ResizeObserver(() => setHeight(card.offsetHeight));
+    observer.observe(card);
+    return () => observer.disconnect();
+  }, [active]);
 
   /*
    * Trackpad: a two-finger horizontal swipe arrives as wheel events with
@@ -326,16 +303,17 @@ function TeamRing({members, variant, locale}: Props) {
       // Bleeds into the gutters so side cards reach the edge, then clips the
       // horizontal overflow (clip, unlike hidden, keeps the y axis visible
       // and creates no scroll container).
-      className="-mx-gutter overflow-x-clip px-gutter [--card-w:88vw] md:[--card-w:65vw]"
+      className="-mx-gutter overflow-x-clip px-gutter [--card-w:88vw] md:[--card-w:min(65vw,52rem)]"
       data-m="reveal"
       onKeyDown={onKeyDown}
       role="region"
     >
       {/*
-       * Controls sit above the ring, 16px over the sage tab of the front card
+       * Controls sit above the stage, 16px over the sage tab of the front card
        * (cards are top-aligned in the stage), and come first in reading order.
+       * Dots from md; on mobile a "03 / 09" counter keeps them on one line.
        */}
-      <div className="flex items-center justify-center gap-2 mb-4">
+      <div className="mb-4 flex items-center justify-center gap-2">
         <button
           aria-label={t("teamPrevious")}
           className={ARROW_CLASS}
@@ -344,7 +322,13 @@ function TeamRing({members, variant, locale}: Props) {
         >
           <Arrow direction="previous" />
         </button>
-        <div className="flex flex-wrap items-center justify-center">
+        <p
+          aria-hidden="true"
+          className="min-w-[7ch] text-center font-mono text-eyebrow tabular-nums text-alva-blue md:hidden"
+        >
+          {String(active + 1).padStart(2, "0")} / {String(count).padStart(2, "0")}
+        </p>
+        <div className="flex items-center justify-center max-md:hidden">
           {members.map((member, index) => (
             <button
               aria-current={index === active ? "true" : undefined}
@@ -376,26 +360,19 @@ function TeamRing({members, variant, locale}: Props) {
         </button>
       </div>
 
-      <div className="relative mb-[clamp(1.5rem,3.5vw,2.5rem)]">
-        {/*
-         * Decorative orbit: a hairline ellipse whose front arc runs under the
-         * front card and whose back arc shows between the side cards. It is
-         * painted before the stage, so every card covers it.
-         */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute bottom-0 left-1/2 h-[clamp(3rem,7vw,5rem)] w-[calc(var(--card-w)*1.45)] max-w-full -translate-x-1/2 translate-y-1/2 rounded-[50%] border border-alva-blue/25"
-        />
-
+      {/* Side cards fade out at the clip edge instead of being cut square. */}
+      <div className="relative mb-[clamp(1.5rem,3.5vw,2.5rem)] md:[mask-image:linear-gradient(to_right,transparent,#000_7%,#000_93%,transparent)]">
         {/*
          * Stage: one 3D rendering context. Every card sits in the same grid
-         * cell, so the stage is as tall as the tallest card and the layout
-         * does not jump between members. pan-y keeps vertical page scroll
-         * on touch while horizontal drags become swipes.
+         * cell; the stage takes the front card's height (animated) and side
+         * cards are cut to it. pan-y keeps vertical page scroll on touch
+         * while horizontal drags become swipes. The stage itself takes no
+         * hits: in 3D its plane (z = 0) would cover the side cards, which sit
+         * behind it. Pointer events from the cards still bubble up here.
          */}
         <div
           className={cn(
-            "grid touch-pan-y justify-items-center [--ring-squeeze:0.5] [perspective:1400px] [transform-style:preserve-3d] md:[perspective:2200px] xl:[--ring-squeeze:0.35]",
+            "pointer-events-none grid touch-pan-y justify-items-center transition-[height] duration-700 ease-(--ease-brand) [perspective:1400px] [transform-style:preserve-3d] motion-reduce:transition-none md:[perspective:2200px]",
             // Text stays selectable at rest; only an active drag blocks it.
             dragging ? "cursor-grabbing select-none" : "cursor-grab"
           )}
@@ -413,12 +390,12 @@ function TeamRing({members, variant, locale}: Props) {
           onPointerMove={onPointerMove}
           onPointerUp={(event) => endDrag(event, false)}
           ref={stageRef}
-          style={{"--ring-r": `calc(var(--card-w) * ${fixed(ringRadius(count))})`} as CSSProperties}
+          style={height === null ? undefined : {height}}
         >
           {members.map((member, index) => {
             const isActive = index === active;
             const name = member.name[locale];
-            const {distance, style} = ringPose(index - position - dragSteps, count);
+            const {hidden, style} = coverPose(index - position - dragSteps, count);
 
             return (
               <div
@@ -430,7 +407,7 @@ function TeamRing({members, variant, locale}: Props) {
                 // under the controls. No transition while dragging, so the
                 // ring tracks the pointer 1:1.
                 className={cn(
-                  "relative w-(--card-w) self-start will-change-transform [grid-area:1/1]",
+                  "pointer-events-auto relative w-(--card-w) self-start will-change-transform [grid-area:1/1]",
                   dragging
                     ? "transition-none"
                     : "transition-[transform,opacity,filter] duration-700 ease-(--ease-brand) motion-reduce:transition-none"
@@ -441,15 +418,21 @@ function TeamRing({members, variant, locale}: Props) {
               >
                 <div
                   aria-hidden={isActive ? undefined : true}
+                  // Side cards are cut to the front card's height: their
+                  // header (photo, name) stays readable and a long bio never
+                  // spills below the stage.
+                  className={
+                    isActive
+                      ? undefined
+                      : "overflow-hidden [mask-image:linear-gradient(to_bottom,#000_75%,transparent)]"
+                  }
                   inert={!isActive}
+                  ref={(node) => {
+                    cards.current[index] = node;
+                  }}
+                  style={isActive || height === null ? undefined : {maxHeight: height}}
                 >
-                  <ProfileCard
-                    layout="ring"
-                    locale={locale}
-                    member={member}
-                    sizes={RING_SIZES}
-                    variant={variant}
-                  />
+                  <ProfileCard locale={locale} member={member} variant={variant} />
                 </div>
                 {isActive ? null : (
                   // Inert content ignores pointers, so a non-inert overlay
@@ -459,7 +442,7 @@ function TeamRing({members, variant, locale}: Props) {
                     aria-label={t("teamGoTo", {name})}
                     className={cn(
                       "absolute inset-0 cursor-pointer rounded-xl",
-                      distance > 0.8 && "pointer-events-none"
+                      hidden && "pointer-events-none"
                     )}
                     // Clicks after a drag are swallowed by onClickCapture.
                     onClick={() => goTo(index)}

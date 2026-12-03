@@ -1,10 +1,10 @@
 import type {HomeContent, Locale} from "@/content/types";
 import {getVisibleTeamMembers} from "@/content/team";
+import {ButtonLink} from "@/components/ui/ButtonLink";
 import {Container} from "@/components/ui/Container";
 import {Emphasis} from "@/components/ui/Emphasis";
 import {Section} from "@/components/ui/Section";
-import {TextLink} from "@/components/ui/TextLink";
-import {TeamCabinet} from "./TeamCabinet";
+import {TeamGrid} from "@/components/ui/TeamGrid";
 
 type Props = {
   content: HomeContent["team"];
@@ -14,6 +14,9 @@ type Props = {
 /**
  * "Meet the people behind Alva". Which members show is decided by the
  * `visible` field in the team content, edited from the admin panel.
+ *
+ * Uses the same carousel as About (TeamGrid) with the short home summary.
+ * The filing-cabinet version (./TeamCabinet) is kept, unused for now.
  */
 export function Team({content, locale}: Props) {
   const members = getVisibleTeamMembers();
@@ -25,10 +28,12 @@ export function Team({content, locale}: Props) {
           <Emphasis text={content.heading} />
         </h2>
 
-        <TeamCabinet locale={locale} members={members} />
+        <TeamGrid locale={locale} members={members} variant="summary" />
 
-        <div className="mt-[clamp(2.5rem,5vw,4rem)] border-t border-alva-stone pt-[clamp(1.5rem,3vw,2rem)]">
-          <TextLink href={content.link.href}>{content.link.label}</TextLink>
+        <div className="mt-[clamp(1.5rem,3vw,2.5rem)] flex justify-center">
+          <ButtonLink className="max-sm:w-full" href={content.link.href} size="large">
+            {content.link.label}
+          </ButtonLink>
         </div>
       </Container>
     </Section>

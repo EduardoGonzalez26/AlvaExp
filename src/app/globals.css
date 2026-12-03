@@ -610,6 +610,46 @@
   }
 
   /*
+   * Home team folders (TeamCabinet). Each folder casts a soft shadow upwards
+   * onto the one behind, following the tab + body outline, so folders of
+   * similar tones still read apart. A closed folder lifts as one piece (tab
+   * and body together) and tilts slightly towards the pointer; it never rises
+   * above the next folder, which keeps covering its lower edge. The component
+   * writes --folder-rx/--folder-ry; keyboard focus lifts without tilting.
+   */
+  .team-folder {
+    position: relative;
+    filter: drop-shadow(
+      0 -6px 10px color-mix(in srgb, var(--color-alva-navy) 28%, transparent)
+    );
+    transition: transform 240ms var(--ease-brand);
+  }
+
+  .team-folder:first-child {
+    filter: none;
+  }
+
+  @media (hover: hover) {
+    .team-folder[data-lift]:hover {
+      transform: perspective(1000px) rotateX(var(--folder-rx, 0deg))
+        rotateY(var(--folder-ry, 0deg)) translateY(-0.5rem);
+    }
+  }
+
+  .team-folder[data-lift]:has(> h3 button:focus-visible) {
+    transform: translateY(-0.5rem);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .team-folder,
+    .team-folder[data-lift]:hover,
+    .team-folder[data-lift]:has(> h3 button:focus-visible) {
+      transform: none;
+      transition: none;
+    }
+  }
+
+  /*
    * Closing panel photos (see TeamPhotos): three photos crossfade, each held
    * about 6 s with a slow zoom. With reduced motion only the first one shows.
    */

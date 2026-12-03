@@ -5,40 +5,37 @@ import type {Locale} from "@/content/types";
 import {LocalizedText} from "./LocalizedText";
 
 export type TeamVariant = "summary" | "bio";
-export type TeamCardLayout = "default" | "ring";
 
 type Props = {
   member: TeamMember;
   /** Home uses the short summary; About uses the full bio. */
   variant: TeamVariant;
   locale: Locale;
-  /** `sizes` for the photo; the layout that places the card knows its width. */
-  sizes?: string;
-  /**
-   * "default": stacked card used by the 1–2 member grid. "ring": two-column
-   * card used only by the 3D ring (photo and details left, name and bio right).
-   */
-  layout?: TeamCardLayout;
 };
 
+/** Up to two initials, shown in the round avatar when there is no photo. */
+function initials(name: string) {
+  return name
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((word) => word[0]?.toUpperCase())
+    .join("");
+}
+
 /**
- * Team card: optional photo, name, role and optional contact details, plus the
- * approved copy. Photos are edited from the admin panel. Role, location, email
- * and phone are optional; empty values render nothing (no gaps). By editorial
- * rule there is still no link, button or icon to a personal or social profile:
- * the only links are mailto: and tel:.
+ * Team card: round photo (or initials), name, role and optional contact
+ * details in a header row, then the approved copy at full width. Photos are
+ * edited from the admin panel. Role, location, email, phone and bio are
+ * optional; empty values render nothing, so a member with no bio gets a
+ * compact card. By editorial rule there is no link to a personal or social
+ * profile: the only links are mailto: and tel:.
  *
  * Visual: a blue card with the sage tab peeking behind it, as in the decks.
  * On hover it behaves like a folder: the tab rises and turns green, the card
  * lifts and its top-right corner folds over (see .folder).
  */
-export function ProfileCard({
-  member,
-  variant,
-  locale,
-  sizes = "(min-width:768px) 50vw, 100vw",
-  layout = "default"
-}: Props) {
+export function ProfileCard({member, variant, locale}: Props) {
   const t = useTranslations("Ui");
   const name = member.name[locale];
   const role = member.role[locale].trim();
@@ -49,84 +46,6 @@ export function ProfileCard({
   const source = variant === "bio" ? member.bio[locale] : [member.summary[locale]];
   const paragraphs = source.map((paragraph) => paragraph.trim()).filter(Boolean);
 
-  const photo = member.photo ? (
-    <div
-      className={
-        layout === "ring"
-          ? "relative mb-6 aspect-[3/2] overflow-hidden rounded-lg bg-alva-navy/40 lg:aspect-auto lg:h-[clamp(17rem,30vw,26rem)]"
-          : "relative mb-6 aspect-[4/3] overflow-hidden rounded-lg bg-alva-navy/40"
-      }
-    >
-      <Image
-        alt={name}
-        className="object-cover"
-        fill
-        sizes={sizes}
-        src={member.photo}
-      />
-    </div>
-  ) : null;
-
-  const bio = (
-    <div className="mt-6 grid gap-5">
-      {paragraphs.map((paragraph, index) => (
-        <p className="text-body text-pretty" key={`${index}-${paragraph.slice(0, 40)}`}>
-          <LocalizedText locale={locale} text={paragraph} />
-        </p>
-      ))}
-    </div>
-  );
-
-  if (layout === "ring") {
-    /*
-     * Ring card. DOM: name first for screen readers, then the rest. On mobile
-     * the two `contents` wrappers dissolve and `order` puts the photo first,
-     * then name + role, hairline, contact and bio. From lg the wrappers become
-     * real columns: photo + contact on the left (36%), name + role and bio on
-     * the right.
-     */
-    return (
-      <div className="group relative h-full pt-3">
-        <div
-          aria-hidden="true"
-          className="absolute inset-x-4 top-0 h-8 rounded-t-xl bg-alva-sage transition-[translate,background-color] duration-[420ms] ease-(--ease-brand) group-hover:-translate-y-1.5 group-hover:bg-alva-green md:right-1/3"
-        />
-        <article
-          data-surface="dark"
-          className="folder grid h-full grid-cols-1 p-[clamp(1.5rem,2.5vw,2.75rem)] text-alva-paper lg:grid-cols-[36%_1fr] lg:items-start lg:gap-x-[clamp(1.5rem,3vw,2.5rem)]"
-        >
-          <span aria-hidden="true" className="folder-surface bg-alva-blue" />
-          <span aria-hidden="true" className="folder-flap bg-alva-sage" />
-
-          <div className="contents lg:order-2 lg:block lg:min-w-0">
-            <NameLine className="order-2" name={name} role={role} />
-            <div
-              aria-hidden="true"
-              className="order-3 mt-5 h-px w-16 bg-alva-stone transition-[width] duration-(--duration-fill) ease-(--ease-brand) group-hover:w-full"
-            />
-            <div className="order-5">{bio}</div>
-          </div>
-
-          <div className="contents lg:order-1 lg:block">
-            {photo ? <div className="order-1">{photo}</div> : null}
-            {hasContact ? (
-              <div className="order-4 mt-5 lg:mt-0">
-                <ContactList
-                  email={email}
-                  letters={{email: t("teamEmail"), phone: t("teamPhone"), title: t("teamContact")}}
-                  location={location}
-                  phone={phone}
-                  placeOrder={t("teamLocation")}
-                  ring
-                />
-              </div>
-            ) : null}
-          </div>
-        </article>
-      </div>
-    );
-  }
-
   return (
     <div className="group relative h-full pt-3">
       <div
@@ -135,36 +54,79 @@ export function ProfileCard({
       />
       <article
         data-surface="dark"
-        className="folder flex h-full flex-col p-[clamp(1.75rem,3.5vw,3rem)] text-alva-paper"
+        className="folder flex h-full flex-col p-[clamp(1.5rem,3vw,2.75rem)] text-alva-paper"
       >
         <span aria-hidden="true" className="folder-surface bg-alva-blue" />
         <span aria-hidden="true" className="folder-flap bg-alva-sage" />
-        {photo}
-        <NameLine name={name} role={role} />
-        <div
-          aria-hidden="true"
-          className="mt-5 h-px w-16 bg-alva-stone transition-[width] duration-(--duration-fill) ease-(--ease-brand) group-hover:w-full"
-        />
+
+        <div className="flex items-center gap-[clamp(1.25rem,3vw,2.5rem)]">
+          {/* Decorative: the name sits right beside it. */}
+          <div
+            aria-hidden="true"
+            className="relative grid size-20 shrink-0 place-items-center overflow-hidden rounded-full bg-alva-navy/40 font-serif text-card-title text-alva-sage ring-2 ring-alva-sage ring-offset-4 ring-offset-alva-blue md:size-28 lg:size-36"
+          >
+            {member.photo ? (
+              <Image
+                alt=""
+                className="object-cover"
+                fill
+                sizes="(min-width:1024px) 9rem, (min-width:768px) 7rem, 5rem"
+                src={member.photo}
+              />
+            ) : (
+              initials(name)
+            )}
+          </div>
+
+          <div className="min-w-0 flex-1">
+            <NameLine name={name} role={role} />
+            <div
+              aria-hidden="true"
+              className="mt-4 h-px w-16 bg-alva-stone transition-[width] duration-(--duration-fill) ease-(--ease-brand) group-hover:w-full"
+            />
+            {hasContact ? (
+              <ContactList
+                className="mt-4 max-md:hidden"
+                email={email}
+                letters={{email: t("teamEmail"), phone: t("teamPhone"), title: t("teamContact")}}
+                location={location}
+                phone={phone}
+                placeOrder={t("teamLocation")}
+              />
+            ) : null}
+          </div>
+        </div>
+
+        {/* On mobile the header is too narrow for contact: it goes below. */}
         {hasContact ? (
           <ContactList
+            className="mt-6 md:hidden"
             email={email}
             letters={{email: t("teamEmail"), phone: t("teamPhone"), title: t("teamContact")}}
             location={location}
             phone={phone}
             placeOrder={t("teamLocation")}
-            spacing="mt-5"
           />
         ) : null}
-        {bio}
+
+        {paragraphs.length > 0 ? (
+          <div className="mt-[clamp(1.5rem,3vw,2.25rem)] grid max-w-[70ch] gap-5">
+            {paragraphs.map((paragraph, index) => (
+              <p className="text-body text-pretty" key={`${index}-${paragraph.slice(0, 40)}`}>
+                <LocalizedText locale={locale} text={paragraph} />
+              </p>
+            ))}
+          </div>
+        ) : null}
       </article>
     </div>
   );
 }
 
 /**
- * Contact list. The ring shows email → phone → location, the default card
- * keeps location → email → phone. Empty values are omitted and each item uses
- * an sr-only label.
+ * Contact list: email → phone → location, stacked on mobile and in one
+ * wrapping row from md. Empty values are omitted and each item uses an
+ * sr-only label.
  */
 function ContactList({
   email,
@@ -172,16 +134,14 @@ function ContactList({
   phone,
   letters,
   placeOrder,
-  ring = false,
-  spacing
+  className
 }: {
   email: string;
   location: string;
   phone: string;
   letters: {email: string; phone: string; title: string};
   placeOrder: string;
-  ring?: boolean;
-  spacing?: string;
+  className?: string;
 }) {
   const items = {
     location: location ? (
@@ -209,13 +169,14 @@ function ContactList({
       </a>
     ) : null
   };
-  const order = ring
-    ? (["email", "phone", "location"] as const)
-    : (["location", "email", "phone"] as const);
+  const order = ["email", "phone", "location"] as const;
   const icons = {location: "pin", email: "mail", phone: "phone"} as const;
 
   return (
-    <ul aria-label={letters.title} className={`${spacing ?? ""} grid gap-2 text-ui-sm`}>
+    <ul
+      aria-label={letters.title}
+      className={`${className ?? ""} grid gap-2 text-ui-sm md:flex md:flex-wrap md:gap-x-6 md:gap-y-2`}
+    >
       {order.map((key) =>
         items[key] ? (
           <li className="flex min-w-0 items-start gap-2" key={key}>
@@ -231,19 +192,11 @@ function ContactList({
 /**
  * Name and role on one line. The role sits to the right of the name and wraps
  * below it when either is long; with no role only the name renders, so there
- * is no gap. `className` carries the mobile `order` of the ring layout.
+ * is no gap.
  */
-function NameLine({
-  name,
-  role,
-  className
-}: {
-  name: string;
-  role: string;
-  className?: string;
-}) {
+function NameLine({name, role}: {name: string; role: string}) {
   return (
-    <div className={`flex flex-wrap items-baseline gap-x-4 gap-y-1 ${className ?? ""}`}>
+    <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
       <h3 className="min-w-0 text-profile-name break-words">{name}</h3>
       {role ? (
         <p className="min-w-0 font-mono text-eyebrow uppercase text-alva-sage break-words">

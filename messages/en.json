@@ -36,7 +36,10 @@
     "teamContact": "Member contact",
     "teamLocation": "Location",
     "teamEmail": "Email",
-    "teamPhone": "Phone"
+    "teamPhone": "Phone",
+    "teamShowAll": "Show {count} more",
+    "teamShowLess": "Show less",
+    "teamPeople": "{count} people"
   },
   "Consent": {
     "title": "Cookies on this site",

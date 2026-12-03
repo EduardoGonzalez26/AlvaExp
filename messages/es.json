@@ -36,7 +36,10 @@
     "teamContact": "Contacto del integrante",
     "teamLocation": "Ubicación",
     "teamEmail": "Correo",
-    "teamPhone": "Teléfono"
+    "teamPhone": "Teléfono",
+    "teamShowAll": "Ver {count} más",
+    "teamShowLess": "Ver menos",
+    "teamPeople": "{count} personas"
   },
   "Consent": {
     "title": "Cookies en este sitio",
