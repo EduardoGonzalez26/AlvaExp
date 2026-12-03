@@ -35,7 +35,7 @@ Este documento registra las decisiones de implementación de la fundación del s
 
 - `localePrefix: 'as-needed'`: EN sin prefijo, ES con `/es`.
 - `x-default` apunta siempre a la versión EN.
-- El middleware de next-intl detecta `Accept-Language` y la cookie `NEXT_LOCALE`; el selector usa `<Link locale>` para conservar la página equivalente y actualizar la preferencia. Se verificó el cambio ES → EN en How We Work, que conserva la página y navega a `/how-we-work`.
+- Sin detección de idioma (2026-12-02): `localeDetection: false`, el sitio siempre abre en inglés y el idioma solo depende de la URL (`/es`). El selector usa `<Link locale>` para conservar la página equivalente. Se verificó el cambio ES → EN en How We Work, que conserva la página y navega a `/how-we-work`.
 - Los slugs en español se localizaron por SEO y claridad. El brief no especifica slugs; esta es una decisión de implementación, no copy.
 
 ## Diseño y marca
@@ -119,6 +119,7 @@ Capa de animación sobre el rediseño. El concepto no cambia: el azul pasa al ve
 - La visibilidad se controla con el campo `visible` de cada integrante desde `/admin` → Equipo. Sustituye al flag `NEXT_PUBLIC_SHOW_EDGAR_PROFILE` y a `src/lib/flags.ts`, retirados: se activa u oculta un integrante desde el panel; en producción hay que guardar y esperar el redeploy.
 - La pestaña Equipo de `/admin` permite alta (id slug), edición de nombre, resumen, bio, puesto, ubicación, correo y teléfono, borrado, reordenado, ocultar/mostrar y subir/reemplazar/quitar foto JPG (≤4 MB). Guarda con `POST /api/admin/team` (auth, zod, cuerpo ≤4 MB) en `team.json`; la foto se sube al instante con `POST /api/admin/image` (JPG, ≤4 MB) a `public/images/team/<id>.jpg` y el JSON se persiste al pulsar Guardar. En local escribe en disco y basta recargar; en producción cada guardado es un commit a GitHub y requiere redeploy.
 - La tarjeta `default` (grid de 1–2) sigue el orden foto 4:3 → fila nombre+puesto → hairline → contacto (ubicación → correo → teléfono) → bio. El puesto va inline a la derecha del nombre (`flex-wrap`, `items-baseline`, gap 16 px); si está vacío no se renderiza ni deja hueco, y si el nombre o el puesto es largo, baja de línea sin desbordar. El bloque de contacto (lista con pin/sobre/teléfono, `mailto:`/`tel:`, iconos SVG de 16 px y etiquetas sr-only) solo se renderiza si hay algún dato; los vacíos no dejan hueco. Esto relaja la regla anterior de «solo nombre y bio»: se permiten puesto y contacto opcionales, pero se mantiene la prohibición de enlaces a perfiles personales o sociales; los únicos enlaces son `mailto:` y `tel:`.
+- Home y About usan presentaciones distintas (2026-12-02). Home: archivero (`TeamCabinet`), una pila de carpetas que alternan tres tonos del degradado del logo (blue, teal, green), con pestañas escalonadas que muestran número de carpeta, puesto y nombre. Al hacer clic en la pestaña se despliega la foto, la ubicación y el resumen (acordeón, solo una abierta; todas cerradas al cargar). Sin enlaces dentro. About conserva el anillo 3D (`TeamGrid`).
 
 ## SEO
 
@@ -168,7 +169,7 @@ Capa de animación sobre el rediseño. El concepto no cambia: el azul pasa al ve
 - Start a Conversation y los placeholders conservan su `noindex` propio aunque el gate se abra; Start a Conversation sigue fuera del sitemap hasta publicar Privacy Notice y configurar correo real.
 - Formulario de contacto: Estados Unidos (`US`) es la primera opción y queda preseleccionado (`DEFAULT_COUNTRY_CODE`) por ser el mercado principal; el país solo se envía cuando el tipo de consulta lo admite.
 - Headers en `next.config.ts`: CSP en `Content-Security-Policy-Report-Only` para no bloquear Next.js ni Turnstile, HSTS solo con `NODE_ENV=production`, `Referrer-Policy`, `X-Content-Type-Options`, `Permissions-Policy`, `X-Frame-Options` y `Cross-Origin-Opener-Policy`. El siguiente paso es revisar los informes y migrar a CSP enforce con nonces.
-- Cookie `NEXT_LOCALE`: `Path=/`, `SameSite=Lax`, `Secure` en producción y un año de duración. `HttpOnly` no se activa porque `localeCookie` de next-intl no lo expone y el selector escribe la cookie desde el cliente. Solo contiene `en`/`es`.
+- Cookie `NEXT_LOCALE` retirada (2026-12-02, `localeCookie: false`): el idioma ya no se recuerda, así que el sitio no escribe cookies propias. Política de Cookies y aviso de cookies actualizados.
 - CI en `.github/workflows/ci.yml` (Node 20/22): instalación reproducible, lint, typecheck, test, build, rechazo de `c2pa:manifest` en `public/` y auditoría de producción con umbral high. `scripts/audit-prod.mjs` solo tolera el aviso de picomatch sin parche disponible que llega vía `next-intl > @parcel/watcher`; el resto de vulnerabilidades high/critical bloquean.
 - Dependabot semanal para npm y GitHub Actions, agrupando minor/patch.
 - Protección de staging, checklist de lanzamiento, monitorización sin PII y rollback documentados en `docs/launch-checklist.md`.

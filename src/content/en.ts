@@ -467,7 +467,7 @@ export const en: SiteContent = {
     overview: {
       heading: "What this site stores",
       paragraphs: [
-        "This site stores a small amount of information in your browser. Some of it is needed to remember your language. Google Analytics is optional and loads only after you accept analytics.",
+        "This site stores a small amount of information in your browser. The language is part of the address, so no cookie is needed for it. Google Analytics is optional and loads only after you accept analytics.",
         "When you first visit, a notice lets you accept or reject analytics. You can reopen it from the Cookie settings link in the footer or from this page, and change your choice at any time."
       ]
     },
@@ -481,12 +481,6 @@ export const en: SiteContent = {
         duration: "Duration"
       },
       rows: [
-        {
-          name: "NEXT_LOCALE",
-          purpose: "Essential: remembers the language you selected.",
-          provider: "Alva (first party)",
-          duration: "1 year"
-        },
         {
           name: "_ga",
           purpose:
@@ -513,7 +507,7 @@ export const en: SiteContent = {
     managing: {
       heading: "Managing cookies in your browser",
       paragraphs: [
-        "You can delete or block cookies in your browser settings. If you block the NEXT_LOCALE cookie, the site will not remember the language you selected.",
+        "You can delete or block cookies in your browser settings. The site works the same without them.",
         "Rejecting analytics removes the analytics cookies stored by this site and stops Google Analytics from using them. The Google Analytics opt-out add-on below is another way to opt out across sites."
       ]
     },

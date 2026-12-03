@@ -124,9 +124,8 @@ export function LocaleSwitcher({className, tone = "light"}: Props) {
                 href={pathname}
                 hrefLang={locale}
                 lang={locale}
-                // Only a language change needs `locale`: next-intl then forces
-                // the prefix (/en/…) so the middleware updates NEXT_LOCALE. The
-                // current option links straight to the canonical URL.
+                // Only a language change needs `locale`; the current option
+                // links straight to the canonical URL.
                 locale={isCurrent ? undefined : locale}
                 onClick={(event) => switchTo(event, locale)}
               >

@@ -40,7 +40,7 @@
   },
   "Consent": {
     "title": "Cookies en este sitio",
-    "description": "Este sitio usa una cookie para recordar tu idioma y, solo con tu consentimiento, cookies de Google Analytics para entender cómo se usa el sitio. Puedes aceptar o rechazar la analítica ahora y cambiar tu elección después.",
+    "description": "Este sitio usa cookies de Google Analytics solo con tu consentimiento, para entender cómo se usa el sitio. Puedes aceptar o rechazar la analítica ahora y cambiar tu elección después.",
     "accept": "Aceptar analítica",
     "reject": "Rechazar",
     "settings": "Configurar cookies",

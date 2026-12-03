@@ -466,7 +466,7 @@ export const es: SiteContent = {
     overview: {
       heading: "Qué guarda este sitio",
       paragraphs: [
-        "Este sitio guarda una pequeña cantidad de información en tu navegador. Parte de ella es necesaria para recordar tu idioma. Google Analytics es opcional y solo se carga si aceptas la analítica.",
+        "Este sitio guarda una pequeña cantidad de información en tu navegador. El idioma va en la dirección de la página, así que no hace falta una cookie para recordarlo. Google Analytics es opcional y solo se carga si aceptas la analítica.",
         "En tu primera visita, un aviso te permite aceptar o rechazar la analítica. Puedes volver a abrirlo desde el enlace Configurar cookies del pie de página o desde esta página, y cambiar tu elección en cualquier momento."
       ]
     },
@@ -480,12 +480,6 @@ export const es: SiteContent = {
         duration: "Duración"
       },
       rows: [
-        {
-          name: "NEXT_LOCALE",
-          purpose: "Esencial: recuerda el idioma que seleccionaste.",
-          provider: "Alva (propia)",
-          duration: "1 año"
-        },
         {
           name: "_ga",
           purpose:
@@ -512,7 +506,7 @@ export const es: SiteContent = {
     managing: {
       heading: "Gestionar cookies desde el navegador",
       paragraphs: [
-        "Puedes eliminar o bloquear cookies en la configuración de tu navegador. Si bloqueas la cookie NEXT_LOCALE, el sitio no recordará el idioma que seleccionaste.",
+        "Puedes eliminar o bloquear cookies en la configuración de tu navegador. El sitio funciona igual sin ellas.",
         "Al rechazar la analítica se eliminan las cookies de analítica guardadas por este sitio y Google Analytics deja de usarlas. El complemento de inhabilitación de Google Analytics que aparece abajo es otra forma de excluirte en todos los sitios."
       ]
     },

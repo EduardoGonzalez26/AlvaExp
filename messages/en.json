@@ -40,7 +40,7 @@
   },
   "Consent": {
     "title": "Cookies on this site",
-    "description": "This site uses a language preference cookie and, only with your consent, Google Analytics cookies to understand how the site is used. You can accept or reject analytics now and change your choice later.",
+    "description": "This site uses Google Analytics cookies, only with your consent, to understand how the site is used. You can accept or reject analytics now and change your choice later.",
     "accept": "Accept analytics",
     "reject": "Reject",
     "settings": "Cookie settings",
