@@ -25,6 +25,10 @@ type Props = {
   tone: "dark" | "light";
   /** Short pointer hint, e.g. "Hover a route". */
   hint: string;
+  /** Caption for the northern origins, e.g. "International Companies". */
+  originLabel: string;
+  /** Caption for the region below, e.g. "Latin America". */
+  regionLabel: string;
   className?: string;
 };
 
@@ -49,6 +53,8 @@ export function MapCanvas({
   origins,
   tone,
   hint,
+  originLabel,
+  regionLabel,
   className
 }: Props) {
   const ref = useRef<HTMLDivElement>(null);
@@ -365,14 +371,14 @@ export function MapCanvas({
         })}
       </svg>
 
-      {/* Labels: USA / LATAM and the hovered route. */}
+      {/* Labels: origin region, destination region and the hovered route. */}
       <span
         className={cn(
           "absolute top-[12%] right-[6%] font-mono text-eyebrow",
           dark ? "text-alva-paper" : "text-alva-blue"
         )}
       >
-        USA
+        {originLabel}
       </span>
       <span
         className={cn(
@@ -381,7 +387,7 @@ export function MapCanvas({
         )}
       >
         <span className="h-px w-6 bg-current" />
-        LATAM
+        {regionLabel}
       </span>
 
       {/* Pointer hint, only where hovering exists; it steps aside on first use. */}

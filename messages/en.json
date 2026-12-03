@@ -117,6 +117,8 @@
     "scl": "Santiago",
     "bue": "Buenos Aires",
     "route": "{from} → {to}",
-    "hint": "Hover a route"
+    "hint": "Hover a route",
+    "originLabel": "International Companies",
+    "regionLabel": "Latin America"
   }
 }
