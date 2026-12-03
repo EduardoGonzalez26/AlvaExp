@@ -116,9 +116,9 @@ function coverPose(slot: number, count: number) {
     hidden: visible === 0,
     style: {
       transform: `translateX(calc(var(--card-w) * ${fixed(SIDE_SHIFT * side * reach)})) translateZ(calc(var(--card-w) * ${fixed(-0.12 * reach)})) rotateY(${fixed(SIDE_YAW * side * near)}deg) scale(${fixed(1 - 0.16 * reach)})`,
-      opacity: fixed(visible * (1 - 0.12 * near)),
-      // Depth reads as distance (dimmer), not as fading into the paper.
-      filter: `brightness(${fixed(1 - 0.24 * near)})`,
+      opacity: fixed(visible * (1 - 0.05 * near)),
+      // Depth reads as distance (slightly dimmer), never as unreadable copy.
+      filter: `brightness(${fixed(1 - 0.1 * near)})`,
       zIndex: Math.round(100 - reach * 40)
     } satisfies CSSProperties
   };
@@ -360,8 +360,8 @@ function TeamRing({members, variant, locale}: Props) {
         </button>
       </div>
 
-      {/* Side cards fade out just at the clip edge instead of being cut square. */}
-      <div className="relative mb-[clamp(1.5rem,3.5vw,2.5rem)] md:[mask-image:linear-gradient(to_right,transparent,#000_2%,#000_98%,transparent)]">
+      {/* Side cards fade out only in the last half percent at the clip edge. */}
+      <div className="relative mb-[clamp(1.5rem,3.5vw,2.5rem)] md:[mask-image:linear-gradient(to_right,transparent,#000_0.5%,#000_99.5%,transparent)]">
         {/*
          * Stage: one 3D rendering context. Every card sits in the same grid
          * cell; the stage takes the front card's height (animated) and side

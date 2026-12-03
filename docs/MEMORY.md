@@ -270,6 +270,12 @@
 - FAQPage toma las 12 preguntas del contenido; `Faq.tsx` separa respuestas con línea en blanco en párrafos. `AREA_SERVED` quedó como `[{Place, Latin America}]`; test de schema y de teléfono de equipo actualizados a los datos vigentes.
 - Evidencia: lint, typecheck, 210/210 tests.
 
+## Equipo › menos difuminado lateral en el carrusel (2026-12-03, sin commit)
+- Antes: tarjetas laterales con `brightness(0.76)` y opacidad 0.88; máscara lateral `md` con degradado 2% por lado.
+- Después: `brightness(0.9)` y opacidad 0.95; máscara lateral reducida a 0.5% por lado. Geometría, giro 3D, escala, foco y controles intactos. Sin tokens nuevos ni colores hardcodeados.
+- Evidencia: lint, typecheck, 210/210 tests. Playwright (`team-side-fade2.mjs`) en Home y Nosotros ES, 1440 y 390: side `brightness(0.9)`/`opacity 0.95`, máscara 0.5%, foco visible 3px azul, ArrowRight cambia de slide, 0 overflow, 0 errores de consola, 0 respuestas ≥400. Capturas: `team-fade2-*-1440/390.png` en `%TEMP%/opencode`.
+- Deuda: no existe `DESIGN_SYSTEM.md`; la máscara inferior de tarjetas laterales (75%) se mantiene sin cambios.
+
 ## Equipo › tarjetas grises con textura y menos fundido lateral (2026-12-03, sin commit)
 - Antes: tarjetas azul (`alva-blue`) con texto papel; máscara lateral md `7%/93%` y dim de laterales 0.30.
 - Después: `.folder-texture` en `globals.css` (lino diagonal con `color-mix` de `alva-blue` 4% y `alva-paper` 16%, sin hex nuevos) sobre `bg-alva-stone`; texto/links `alva-blue` (7.94:1), rol e iconos `alva-teal` (5.94:1), divisor `alva-blue/25`, avatar `ring-alva-blue/30` con offset stone. Se quitó `data-surface="dark"` para que el foco vuelva a azul sobre gris (7.94:1). Tab/flap sage intactos.
