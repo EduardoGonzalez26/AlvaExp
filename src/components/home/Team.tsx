@@ -3,8 +3,8 @@ import {getVisibleTeamMembers} from "@/content/team";
 import {Container} from "@/components/ui/Container";
 import {Emphasis} from "@/components/ui/Emphasis";
 import {Section} from "@/components/ui/Section";
-import {TeamGrid} from "@/components/ui/TeamGrid";
 import {TextLink} from "@/components/ui/TextLink";
+import {TeamCabinet} from "./TeamCabinet";
 
 type Props = {
   content: HomeContent["team"];
@@ -25,7 +25,7 @@ export function Team({content, locale}: Props) {
           <Emphasis text={content.heading} />
         </h2>
 
-        <TeamGrid locale={locale} members={members} variant="summary" />
+        <TeamCabinet locale={locale} members={members} />
 
         <div className="mt-[clamp(2.5rem,5vw,4rem)] border-t border-alva-stone pt-[clamp(1.5rem,3vw,2rem)]">
           <TextLink href={content.link.href}>{content.link.label}</TextLink>
