@@ -5,7 +5,7 @@ export const es: SiteContent = {
     meta: {
       title: "Expansión de negocios en América Latina · Alva",
       description:
-        "Alva es tu socio de expansión comercial en América Latina: validamos la oportunidad, definimos la estrategia de entrada y lideramos la ejecución local."
+        "Alva es tu Business Expansion Partner en América Latina: validamos la oportunidad, definimos la estrategia de entrada y lideramos la ejecución local."
     },
     hero: {
       eyebrow: "Alva · Business Expansion Partner",
@@ -191,14 +191,24 @@ export const es: SiteContent = {
       heading: "Preguntas frecuentes",
       items: [
         {
-          question: "¿Necesitamos haber elegido un país?",
+          question: "¿Con qué empresas trabaja Alva?",
           answer:
-            "No. Puedes tener un mercado específico en mente, varios mercados que comparar o un interés inicial en explorar la región. Podemos empezar por definir la oportunidad que vale la pena probar."
+            "Nos aliamos con emprendedores, startups y empresas de distintos países que exploran oportunidades de crecimiento en América Latina. Algunos ya tienen un mercado en mente; otros consideran la región por primera vez. Juntos definimos la oportunidad, los mercados que evaluaremos y el papel de Alva en el desarrollo del negocio."
         },
         {
-          question: "¿Podemos evaluar más de un mercado?",
+          question: "¿Alva trabaja con startups en etapa temprana?",
           answer:
-            "Sí. Algunas empresas empiezan por un país; otras buscan una visión regional desde el inicio. Diseñamos el enfoque alrededor del negocio y de las preguntas que hay que responder, y construimos las capacidades locales que cada mercado requiere conforme se desarrolla la oportunidad."
+            "Sí. No necesitas un plan de expansión terminado ni un equipo local. Empezamos por entender tu producto o servicio, su etapa de desarrollo y los supuestos de la oportunidad. Juntos definimos qué podemos probar en esa etapa y si Alva es el socio adecuado para ese trabajo."
+        },
+        {
+          question: "¿Alva se enfoca en industrias específicas?",
+          answer:
+            "No nos limitamos a una industria. Evaluamos oportunidades en áreas como productos industriales, software, retail y comercio electrónico, y servicios especializados. En cada proyecto confirmamos la experiencia y las capacidades que requiere el trabajo e incorporamos especialistas del sector cuando hace falta."
+        },
+        {
+          question: "¿Necesitamos haber elegido un país?",
+          answer:
+            "No. Puedes tener un mercado en mente, varios que comparar o un interés en la región en su conjunto. Empezamos por definir la oportunidad que vale la pena probar, en un país o en varios, y construimos las capacidades locales que cada mercado requiere conforme se desarrolla la oportunidad."
         },
         {
           question: "¿Necesitamos un equipo local primero?",
@@ -206,40 +216,42 @@ export const es: SiteContent = {
             "No. Alva lidera el trabajo local y reúne las capacidades que requiere la oportunidad. Desarrollar un equipo local propio puede ser parte del negocio conforme crece."
         },
         {
-          question: "¿Una startup en etapa temprana puede hablar con Alva?",
+          question:
+            "¿Y si ya tenemos un distribuidor, un country manager o un equipo local?",
           answer:
-            "Sí. Una primera conversación nos ayuda a entender el negocio, su etapa y si existe una oportunidad que podamos desarrollar juntos."
+            "Pueden formar parte del plan. Revisamos contigo qué está funcionando, acordamos qué va a liderar Alva y coordinamos el trabajo de todos alrededor de un solo plan. Si todavía no los tienes, te ayudamos a decidir si el negocio los necesita y a encontrar e integrar a los adecuados. La combinación correcta depende de cómo compran tus clientes, cómo los atiendes y qué liderazgo requiere el mercado."
+        },
+        {
+          question: "¿Qué incluye la validación de mercado?",
+          answer:
+            "La validación combina investigación y análisis del mercado con conversaciones directas con posibles clientes, aliados de canal y otros actores relevantes. Alva lidera el trabajo y tu equipo participa donde su conocimiento importa. Revisamos las necesidades de los clientes, cómo toman sus decisiones de compra, las alternativas que usan hoy, los precios, los canales y el costo de atender el mercado. Recibes una recomendación respaldada por esa evidencia: avanzar, ajustar el enfoque o no continuar."
+        },
+        {
+          question:
+            "¿Quién se encarga de los requisitos legales, fiscales y de contratación?",
+          answer:
+            "Especialistas calificados se encargan de cada una de estas áreas. Según la oportunidad, pueden participar profesionales legales, fiscales, regulatorios y laborales, así como un employer of record. Cada uno responde por su propio trabajo profesional. Cuando la oportunidad lo requiere, también ayudamos a identificar a las cámaras empresariales e instituciones pertinentes y a coordinar el trabajo necesario para relacionarse con ellas. Alva lidera la coordinación e integración de estas líneas de trabajo dentro del plan comercial y operativo acordado."
+        },
+        {
+          question: "¿Cuánto tiempo toma?",
+          answer:
+            "Depende de la etapa. Validar la oportunidad depende de lo que haya que probar, de cómo compran tus clientes y de cuántos mercados estén involucrados. Construir la operación local depende del plan de implementación, de los especialistas que participan y de los requisitos regulatorios. Desarrollar el negocio después es un trabajo continuo, guiado por las metas que definimos juntos. Acordamos el alcance y los tiempos antes de que empiece cada etapa."
+        },
+        {
+          question:
+            "¿En qué se diferencia trabajar con Alva de contratar a una consultora?",
+          answer:
+            "Con Alva, el análisis y la ejecución forman parte del mismo trabajo, bajo el mismo liderazgo. Probamos la oportunidad con posibles clientes y aliados de canal, definimos contigo el enfoque comercial y lideramos el trabajo en el mercado conforme al plan que acordamos. Lo aprendido en la validación pasa a la construcción. Nuestras recomendaciones consideran el trabajo práctico necesario para llevarlas a cabo."
         },
         {
           question: "¿Alva es un fondo de venture capital?",
           answer:
-            "No. Alva es un Business Expansion Partner que ayuda a las empresas a validar oportunidades y liderar su expansión en América Latina."
+            "No. Alva es un Business Expansion Partner. Nuestro papel es desarrollar el negocio contigo y liderar el trabajo de expansión en el mercado. Aportamos criterio comercial y financiero a la oportunidad, validamos la demanda, desarrollamos relaciones con clientes y canales, organizamos la operación local y la lideramos conforme crece el negocio. Trabajamos con tu equipo y, si los tienes, con tus inversionistas.\n\nSegún la oportunidad, también estamos abiertos a aportar recursos y a facilitar el acceso al capital que el negocio necesita. La forma de nuestra participación se acuerda contigo."
         },
         {
           question: "¿Garantizan clientes o acceso al mercado?",
           answer:
             "Nos hacemos responsables del trabajo: probar la oportunidad con rigor, desarrollar las relaciones correctas y liderar la ejecución. Las decisiones de compra, las autorizaciones y los resultados comerciales dependen del mercado y de tu empresa."
-        },
-        {
-          question:
-            "¿Alva ayuda a empresas de Estados Unidos a entrar en México y América Latina?",
-          answer:
-            "Sí. Trabajamos con empresas con base en Estados Unidos que buscan entrar al mercado mexicano y construir desde ahí una presencia regional, y con empresas de otros mercados que quieren validar América Latina. La ruta de entrada se define mercado por mercado."
-        },
-        {
-          question: "¿Qué incluye la validación de mercado?",
-          answer:
-            "Evaluamos la demanda, el encaje del producto, las alternativas competitivas, los precios, los canales y la viabilidad comercial de atender el mercado. El resultado es una recomendación respaldada por evidencia: avanzar, ajustar el enfoque o no continuar."
-        },
-        {
-          question: "¿Trabajan con empresas industriales, software y retail?",
-          answer:
-            "Sí. Acompañamos empresas industriales, compañías de software y SaaS, negocios de retail y comercio electrónico, y firmas de servicios especializados que quieren expandirse en América Latina."
-        },
-        {
-          question: "¿Cuánto tiempo toma?",
-          answer:
-            "Depende de la pregunta y del mercado. Definimos juntos el alcance y los tiempos antes de cada paso, y te avisamos pronto si la evidencia apunta a una respuesta clara."
         }
       ]
     },
@@ -288,7 +300,7 @@ export const es: SiteContent = {
         },
         {
           title: "Capacidades locales.",
-          body: "El apoyo comercial, operativo y especializado necesario para atender a los clientes y crecer con confianza."
+          body: "Las personas, los aliados y los especialistas necesarios para llevar tu producto o servicio al cliente, atenderlo y operar localmente, a un costo sostenible para el negocio."
         }
       ]
     },
@@ -335,7 +347,7 @@ export const es: SiteContent = {
   },
   about: {
     meta: {
-      title: "Socio de expansión comercial en Latinoamérica · Alva",
+      title: "Business Expansion Partner en América Latina · Alva",
       description:
         "Conoce a Alva: criterio comercial y financiero, perspectiva internacional y ejecución local para expandir tu negocio en América Latina."
     },
@@ -370,7 +382,11 @@ export const es: SiteContent = {
     },
     partnership: {
       heading: "Qué significa aliarse con Alva",
-      body: "Aliarse con Alva significa desarrollar el negocio juntos. Evaluamos la oportunidad contigo, decidimos los compromisos contigo y después lideramos el lanzamiento local, incorporando y coordinando a las personas y los especialistas que requiere, y seguimos construyendo conforme el negocio evoluciona. Nos comprometemos con el negocio, no solo con un alcance de trabajo. La forma de cada alianza la define la oportunidad y la acordamos juntos antes de que empiece cada paso."
+      paragraphs: [
+        "Aliarse con Alva significa desarrollar el negocio juntos. Evaluamos la oportunidad y decidimos los compromisos contigo, y participas en cada decisión clave.",
+        "Después, Alva lidera el trabajo en el mercado, incorpora y coordina a las personas y los especialistas que requiere, y sigue construyendo conforme el negocio evoluciona. Trabajas directamente con el equipo de Alva.",
+        "Nos comprometemos con el negocio, no solo con un alcance de trabajo. La forma de cada alianza la define la oportunidad y la acordamos juntos antes de que empiece cada paso."
+      ]
     },
     team: {
       heading: "Conoce al equipo"

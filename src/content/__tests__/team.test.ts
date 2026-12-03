@@ -91,12 +91,12 @@ describe("team content", () => {
   it("returns contact values and keeps empty ones as empty", () => {
     expect(getTeamContact("es")).toEqual({
       email: "alvaexpansion@gmail.com",
-      phone: "",
+      phone: "+525536447818",
       address: ""
     });
     expect(getTeamContact("en")).toEqual({
       email: "alvaexpansion@gmail.com",
-      phone: "",
+      phone: "+525536447818",
       address: ""
     });
   });

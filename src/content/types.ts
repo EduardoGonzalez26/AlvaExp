@@ -189,7 +189,7 @@ export type AboutContent = {
   };
   partnership: {
     heading: string;
-    body: string;
+    paragraphs: string[];
   };
   team: {
     heading: string;

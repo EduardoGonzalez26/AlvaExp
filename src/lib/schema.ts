@@ -24,37 +24,16 @@ const TEAM = teamContent.members
   .map((member) => member.name.en);
 
 /**
- * Markets the site talks about. Schema.org Place/Country nodes are enough for
- * entity understanding; no postal address is claimed.
+ * Regional scope. A single Place node keeps the site aligned with its regional
+ * approach without claiming operating coverage in specific countries.
  */
-const AREA_SERVED = [
-  {"@type": "Place", name: "Latin America and the Caribbean"},
-  ...[
-    "Mexico",
-    "Brazil",
-    "Colombia",
-    "Argentina",
-    "Chile",
-    "Peru",
-    "Ecuador",
-    "Uruguay",
-    "Paraguay",
-    "Bolivia",
-    "Costa Rica",
-    "Panama",
-    "Dominican Republic",
-    "Guatemala",
-    "El Salvador",
-    "Honduras",
-    "Nicaragua"
-  ].map((name) => ({"@type": "Country", name}))
-];
+const AREA_SERVED = [{"@type": "Place", name: "Latin America"}];
 
 /** Schema copy. Visible page copy stays in src/content; this only feeds JSON-LD. */
 const COPY = {
   en: {
     organization:
-      "Alva is a business expansion partner in Latin America. It validates market opportunities, builds market entry and leads local execution for companies expanding from the United States, Mexico and other markets.",
+      "Alva is a business expansion partner in Latin America. It validates market opportunities, builds a local presence and leads local execution for founders, startups and companies from around the world.",
     website:
       "Alva · Business Expansion Partner in Latin America: validate, build and scale your business across the region.",
     serviceName: "Business expansion in Latin America",
@@ -80,13 +59,13 @@ const COPY = {
       "Channel development and distributors",
       "Local operations and soft landing",
       "Industrial, software, SaaS, retail and ecommerce expansion",
-      "US to Mexico and Latin America expansion"
+      "International expansion into Latin America"
     ],
     homeLabel: "Home"
   },
   es: {
     organization:
-      "Alva es un socio de expansión de negocios en América Latina. Valida oportunidades de mercado, construye la entrada al mercado y lidera la ejecución local de empresas que llegan desde Estados Unidos, México y otros mercados.",
+      "Alva es un socio de expansión de negocios en América Latina. Valida oportunidades de mercado, construye una presencia local y lidera la ejecución local de fundadores, startups y empresas de todo el mundo.",
     website:
       "Alva · Business Expansion Partner en América Latina: valida, construye y escala tu negocio en la región.",
     serviceName: "Expansión de negocios en América Latina",
@@ -112,7 +91,7 @@ const COPY = {
       "Desarrollo de canales y distribuidores",
       "Operaciones locales y soft landing",
       "Expansión de empresas industriales, software, SaaS, retail y ecommerce",
-      "Expansión de Estados Unidos a México y América Latina"
+      "Expansión internacional a América Latina"
     ],
     homeLabel: "Inicio"
   }

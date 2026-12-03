@@ -264,6 +264,12 @@
 - Evidencia: lint, typecheck, 210/210 tests, build 23/23. Playwright (`video-modal.mjs`, `video-play.mjs`, `hero-video-check.mjs`, `video-mobile-es.mjs`) en 320/390/768/1024/1440/1920: sin peticiones de video/póster antes de abrir; al abrir solo póster; al reproducir MP4 206 y `currentTime` avanza; Esc/backdrop cierran y el foco vuelve; badge EN; 0 overflow, 0 errores de consola, 0 respuestas ≥400.
 - Deuda: video solo en inglés (en ES se avisa); 1080p único (no hay variante 720p para móvil); subtítulos incrustados, sin pista WebVTT; cambiar el video desde el panel requeriría endpoint de subida.
 
+## Contenido › documento ALVA v1.2 (2026-12-03, sin commit)
+- Aplicadas las fichas pendientes desde FAQ: C-03 (12 preguntas y nuevo orden), L-01, N-01 (`about.partnership` ahora `paragraphs[]`), M-01 a M-10 (metas y JSON-LD) y verificación de I-01 a I-05.
+- Corregidos dos puntos ya aplicados: C-01 había reemplazado el segundo párrafo de Local Build en vez de añadir la frase (EN/ES), y faltaba I-04.4 ES en `overrides.json`.
+- FAQPage toma las 12 preguntas del contenido; `Faq.tsx` separa respuestas con línea en blanco en párrafos. `AREA_SERVED` quedó como `[{Place, Latin America}]`; test de schema y de teléfono de equipo actualizados a los datos vigentes.
+- Evidencia: lint, typecheck, 210/210 tests.
+
 ## Equipo › tarjetas grises con textura y menos fundido lateral (2026-12-03, sin commit)
 - Antes: tarjetas azul (`alva-blue`) con texto papel; máscara lateral md `7%/93%` y dim de laterales 0.30.
 - Después: `.folder-texture` en `globals.css` (lino diagonal con `color-mix` de `alva-blue` 4% y `alva-paper` 16%, sin hex nuevos) sobre `bg-alva-stone`; texto/links `alva-blue` (7.94:1), rol e iconos `alva-teal` (5.94:1), divisor `alva-blue/25`, avatar `ring-alva-blue/30` con offset stone. Se quitó `data-surface="dark"` para que el foco vuelva a azul sobre gris (7.94:1). Tab/flap sage intactos.

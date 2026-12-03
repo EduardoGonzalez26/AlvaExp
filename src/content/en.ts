@@ -109,9 +109,9 @@ export const en: SiteContent = {
   },
   howWeWork: {
     meta: {
-      title: "Market Validation & Go-to-Market Execution · Alva",
+      title: "Market Validation & Go to Market Execution · Alva",
       description:
-        "How we work: market validation, soft landing, channel development and on-the-ground execution to scale your business in Latin America."
+        "How we work: market validation, soft landing, channel development and execution on the ground to scale your business in Latin America."
     },
     hero: {
       title: "A *partnership* built\nto move forward.",
@@ -191,14 +191,24 @@ export const en: SiteContent = {
       heading: "Questions you may have",
       items: [
         {
-          question: "Do we need to have chosen a country?",
+          question: "Which companies does Alva work with?",
           answer:
-            "No. You may have a specific market in mind, several markets to compare or an interest in exploring the region. We can begin by defining the opportunity worth testing."
+            "We partner with founders, startups and companies from different countries exploring growth in Latin America. Some already have a market in mind; others are considering the region for the first time. Together, we define the opportunity, the markets to evaluate and the role Alva will take in developing the business."
         },
         {
-          question: "Can we assess more than one market?",
+          question: "Does Alva work with startups at an early stage?",
           answer:
-            "Yes. Some businesses begin with a single country; others want a regional view from the start. We shape the approach around the business and the questions that need answering, and we build the local capabilities each market requires as the opportunity develops."
+            "Yes. You do not need a completed expansion plan or a local team. We start by understanding your product or service, its stage of development and the assumptions behind the opportunity. Together, we define what can be tested at that stage and whether Alva is the right partner for the work."
+        },
+        {
+          question: "Does Alva focus on specific industries?",
+          answer:
+            "We are not limited to one industry. We evaluate opportunities in areas such as industrial products, software, retail and ecommerce, and specialized services. For each project, we confirm the experience and capabilities the work requires and bring in sector specialists when needed."
+        },
+        {
+          question: "Do we need to have chosen a country?",
+          answer:
+            "No. You may have one market in mind, several to compare or an interest in the region as a whole. We start by defining the opportunity worth testing, in one country or across several, and we build the local capabilities each market requires as the opportunity develops."
         },
         {
           question: "Do we need a local team first?",
@@ -206,40 +216,41 @@ export const en: SiteContent = {
             "No. Alva leads the local work and brings together the capabilities the opportunity requires. Developing a dedicated local team can be part of the business as it grows."
         },
         {
-          question: "Can a venture at an early stage talk to Alva?",
+          question:
+            "What if we already have a distributor, a country manager or a local team?",
           answer:
-            "Yes. A first conversation helps us understand the business, its stage and whether there is an opportunity we can develop together."
+            "They can be part of the plan. We review with you what is working, agree on what Alva will lead and coordinate everyone’s work around one plan. If you do not have them yet, we help you decide whether the business needs them and find and integrate the right ones. The right setup depends on how your customers buy, how you serve them and what leadership the market requires."
+        },
+        {
+          question: "What does market validation include?",
+          answer:
+            "Validation combines market research and analysis with direct conversations with prospective customers, channel partners and other relevant market participants. Alva leads the work, and your team takes part where its knowledge matters. We look at customer needs, how buying decisions are made, the alternatives customers use today, pricing, channels and the cost of serving the market. You receive a recommendation supported by that evidence: move forward, refine the approach or not proceed."
+        },
+        {
+          question: "Who handles legal, tax and hiring requirements?",
+          answer:
+            "Qualified specialists handle each of these areas. Depending on the opportunity, this can include legal, tax, regulatory and employment professionals, as well as an employer of record. Each one is responsible for their own professional work. Where the opportunity requires it, we also help identify the relevant business associations and institutions and coordinate the work needed to engage with them. Alva leads the coordination and integration of these workstreams within the agreed commercial and operating plan."
+        },
+        {
+          question: "How long does it take?",
+          answer:
+            "It depends on the stage. Validating the opportunity depends on what needs to be tested, how your customers buy and how many markets are involved. Building the local operation depends on the implementation plan, the specialists involved and any regulatory requirements. Developing the business afterward is ongoing work, guided by the goals we set together. We agree on the scope and timing before each stage begins."
+        },
+        {
+          question:
+            "How is working with Alva different from hiring a consulting firm?",
+          answer:
+            "With Alva, analysis and execution are part of the same work, under the same leadership. We test the opportunity with prospective customers and channel partners, shape the commercial approach with you and lead the work in the market against the plan we agree on. What we learn during validation carries into the build. Our recommendations are shaped by the practical work required to put them into action."
         },
         {
           question: "Is Alva a venture capital fund?",
           answer:
-            "No. Alva is a business expansion partner that helps companies validate opportunities and lead their expansion in Latin America."
+            "No. Alva is a business expansion partner. Our role is to develop the business with you and lead the expansion work in the market. We bring commercial and financial judgment to the opportunity, test demand, build customer and channel relationships, organize the local operation and lead it as the business grows. We work alongside your team and, if you have them, your investors.\n\nDepending on the opportunity, we are also open to committing resources alongside you and helping bring together the capital the business needs. The form of our participation is defined together."
         },
         {
           question: "Do you guarantee customers or market access?",
           answer:
             "We take responsibility for the work: testing the opportunity rigorously, developing the right relationships and leading the execution. Purchase decisions, authorizations and commercial outcomes depend on the market and on your company."
-        },
-        {
-          question:
-            "Does Alva help US companies enter Mexico and Latin America?",
-          answer:
-            "Yes. We work with companies based in the United States that want to enter the Mexican market and build a regional presence from there, as well as companies from other markets validating Latin America. The route to market is defined market by market."
-        },
-        {
-          question: "What does market validation include?",
-          answer:
-            "We assess demand, product fit, competitive alternatives, pricing, channels and the commercial feasibility of serving the market. The outcome is an evidence-backed recommendation: move forward, refine the approach or decide not to proceed."
-        },
-        {
-          question: "Do you work with industrial, software and retail companies?",
-          answer:
-            "Yes. We support industrial companies, software and SaaS businesses, retail and ecommerce companies, and specialist services firms expanding into Latin America."
-        },
-        {
-          question: "How long does it take?",
-          answer:
-            "It depends on the question and the market. We define the scope and timing together before each step, and we tell you early if the evidence points to a clear answer."
         }
       ]
     },
@@ -249,7 +260,7 @@ export const en: SiteContent = {
     meta: {
       title: "Market Entry Strategy in Latin America · Alva",
       description:
-        "Market entry strategy, market research and demand validation to expand your business across Latin America, one market at a time."
+        "Market entry strategy, market research and demand validation to expand your business across Latin America, market by market."
     },
     hero: {
       title: "One regional *vision*.\nA strategy built\nfor each market.",
@@ -288,7 +299,7 @@ export const en: SiteContent = {
         },
         {
           title: "Local capabilities.",
-          body: "The commercial, operational and specialist support needed to serve customers and grow with confidence."
+          body: "The people, partners and specialists needed to deliver your product or service to customers, support them and operate locally, at a cost the business can sustain."
         }
       ]
     },
@@ -338,7 +349,7 @@ export const en: SiteContent = {
     meta: {
       title: "Latin America Expansion Partner · About Alva",
       description:
-        "Meet Alva: commercial and financial judgment, international perspective and on-the-ground execution to expand your business in Latin America."
+        "Meet Alva: commercial and financial judgment, international perspective and execution on the ground to expand your business in Latin America."
     },
     hero: {
       title: "Built to develop\nbusiness *together*.",
@@ -371,7 +382,11 @@ export const en: SiteContent = {
     },
     partnership: {
       heading: "What partnering with Alva means",
-      body: "Partnering with Alva means developing the business together. We evaluate the opportunity with you, decide the commitments with you and then lead the local launch, bringing in and coordinating the people and specialists it requires, and keep building as the business evolves. We commit to the business, not just to a scope of work. The form of each partnership is shaped by the opportunity and defined together before each step begins."
+      paragraphs: [
+        "Partnering with Alva means developing the business together. We evaluate the opportunity and decide the commitments with you, and you remain part of every key decision.",
+        "Alva then leads the work in the market, bringing in and coordinating the people and specialists it requires, and keeps building as the business evolves. You work directly with the Alva team.",
+        "We commit to the business, not just to a scope of work. The form of each partnership is shaped by the opportunity and defined together before each step begins."
+      ]
     },
     team: {
       heading: "Meet the team"

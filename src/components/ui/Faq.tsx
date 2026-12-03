@@ -45,14 +45,16 @@ export function Faq({items, locale}: Props) {
               </span>
             </span>
           </summary>
-          <div className="max-w-[46rem] px-5 pb-7 sm:px-7 sm:pr-20">
-            <p className="text-body">
-              {locale ? (
-                <LocalizedText locale={locale} text={item.answer} />
-              ) : (
-                item.answer
-              )}
-            </p>
+          <div className="grid max-w-[46rem] gap-4 px-5 pb-7 sm:px-7 sm:pr-20">
+            {item.answer.split(/\n{2,}/).map((paragraph) => (
+              <p className="text-body" key={paragraph}>
+                {locale ? (
+                  <LocalizedText locale={locale} text={paragraph} />
+                ) : (
+                  paragraph
+                )}
+              </p>
+            ))}
           </div>
         </details>
       ))}

@@ -10,7 +10,7 @@ type Props = {
   content: AboutContent["partnership"];
 };
 
-/** "What partnering with Alva means": one continuous statement. */
+/** "What partnering with Alva means": three short statements. */
 export function Partnership({content}: Props) {
   return (
     <Section tone="stone">
@@ -25,7 +25,7 @@ export function Partnership({content}: Props) {
             </>
           }
         >
-          <Prose leadFirst paragraphs={[content.body]} />
+          <Prose leadFirst paragraphs={content.paragraphs} />
         </SplitLayout>
       </Container>
     </Section>

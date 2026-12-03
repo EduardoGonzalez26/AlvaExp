@@ -38,11 +38,9 @@ describe("JSON-LD", () => {
     expect(organization.knowsLanguage).toEqual(["en", "es"]);
     expect(employees).toHaveLength(visibleNames.length);
     expect(employees.map((employee) => employee.name)).toEqual(visibleNames);
-    expect(organization.areaServed).toEqual(
-      expect.arrayContaining([
-        expect.objectContaining({"@type": "Country", name: "Mexico"})
-      ])
-    );
+    expect(organization.areaServed).toEqual([
+      {"@type": "Place", name: "Latin America"}
+    ]);
     expect(organization.contactPoint).toMatchObject({
       "@type": "ContactPoint",
       url: CONTACT_URL
