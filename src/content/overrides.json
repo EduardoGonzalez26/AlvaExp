@@ -10,7 +10,9 @@
     "home.whyPartner.items.3.body": "Alva's leadership stays with the business from validation to growth. What we learn in the market carries forward, and we bring in the people and specialists each stage requires.",
     "howWeWork.phases.1.steps.0.paragraphs.1": "The build is complete when the commercial and operating foundations set out in the plan are in place. We then decide together what the next stage requires.",
     "howWeWork.phases.2.steps.0.paragraphs.0": "As the business develops, Alva continues leading the commercial and local operating work we have agreed on. We deepen relationships with customers and partners, coordinate the people and specialists the operation needs, and review progress with you against the goals we set together.",
-    "howWeWork.phases.2.steps.0.paragraphs.1": "We also help build the team the next stage requires, including your own local organization when the time is right. The partnership evolves with the business, and at each stage we agree on who is responsible for what."
+    "howWeWork.phases.2.steps.0.paragraphs.1": "We also help build the team the next stage requires, including your own local organization when the time is right. The partnership evolves with the business, and at each stage we agree on who is responsible for what.",
+    "howWeWork.faq.items.0.question": "Which companies does Alva work with?",
+    "howWeWork.faq.items.0.answer": "We partner with founders, startups and companies from different countries exploring growth in Latin America. Some already have a market in mind; others are considering the region for the first time. Together, we define the opportunity, the markets to evaluate and the role Alva will take in developing the business."
   },
   "es": {
     "home.hero.lead": "Construimos y lideramos tu expansión en el mercado.",
@@ -22,6 +24,8 @@
     "home.whyPartner.items.2.body": "Lideramos el trabajo con clientes y canales, organizamos la operación local y coordinamos a los especialistas que requiere el plan.",
     "howWeWork.phases.1.steps.0.paragraphs.1": "La construcción concluye cuando las bases comerciales y operativas previstas en el plan están establecidas. Entonces decidimos juntos qué requiere la siguiente etapa.",
     "howWeWork.phases.2.steps.0.paragraphs.0": "Conforme el negocio se desarrolla, Alva sigue liderando el trabajo comercial y operativo local que acordamos. Profundizamos las relaciones con clientes y aliados, coordinamos a las personas y los especialistas que la operación necesita y revisamos contigo los avances frente a las metas que definimos juntos.",
-    "howWeWork.phases.2.steps.0.paragraphs.1": "También ayudamos a formar el equipo que requiere la siguiente etapa, incluida tu propia organización local cuando sea el momento. La alianza evoluciona con el negocio, y en cada etapa acordamos quién es responsable de qué."
+    "howWeWork.phases.2.steps.0.paragraphs.1": "También ayudamos a formar el equipo que requiere la siguiente etapa, incluida tu propia organización local cuando sea el momento. La alianza evoluciona con el negocio, y en cada etapa acordamos quién es responsable de qué.",
+    "howWeWork.faq.items.0.question": "¿Con qué empresas trabaja Alva?",
+    "howWeWork.faq.items.0.answer": "Nos aliamos con emprendedores, startups y empresas de distintos países que exploran oportunidades de crecimiento en América Latina. Algunos ya tienen un mercado en mente; otros consideran la región por primera vez. Juntos definimos la oportunidad, los mercados que evaluaremos y el papel de Alva en el desarrollo del negocio."
   }
 }
