@@ -1,8 +1,12 @@
 {
   "en": {
-    "home.hero.lead": "We build and lead your expansion on the ground."
+    "home.hero.lead": "We build and lead your expansion on the ground.",
+    "home.hero.paragraphs.0": "Alva partners with founders and companies to develop and grow their business in Latin America. You bring the vision and the knowledge of your business. We bring commercial and financial judgment and the local leadership to act on it.",
+    "home.hero.paragraphs.1": "Together, we identify where your business can compete, shape the route to market and decide what to build. Alva then leads the work in the market: testing demand, developing customer and channel relationships, and putting in place the people, processes and specialists the business needs to operate and grow."
   },
   "es": {
-    "home.hero.lead": "Construimos y lideramos tu expansión en el mercado."
+    "home.hero.lead": "Construimos y lideramos tu expansión en el mercado.",
+    "home.hero.paragraphs.0": "En Alva nos aliamos con emprendedores y empresas para desarrollar y hacer crecer su negocio en América Latina. Tú aportas la visión y el conocimiento de tu negocio. Nosotros aportamos criterio comercial y financiero y el liderazgo local para llevarlo a la práctica.",
+    "home.hero.paragraphs.1": "Juntos identificamos dónde puede competir tu negocio, definimos la ruta de entrada y decidimos qué construir. Después, Alva lidera el trabajo en el mercado: prueba la demanda, desarrolla relaciones con clientes y canales, y reúne a las personas, los procesos y los especialistas que el negocio necesita para operar y crecer."
   }
 }
