@@ -270,6 +270,11 @@
 - FAQPage toma las 12 preguntas del contenido; `Faq.tsx` separa respuestas con línea en blanco en párrafos. `AREA_SERVED` quedó como `[{Place, Latin America}]`; test de schema y de teléfono de equipo actualizados a los datos vigentes.
 - Evidencia: lint, typecheck, 210/210 tests.
 
+## Equipo › biografías justificadas (2026-12-03, sin commit)
+- `ProfileCard` aplica `text-justify` a los párrafos de biografía (Home resumen y About completo). Sin cambios de copy ni de tarjeta.
+- Evidencia: lint, typecheck, 210/210 tests. Playwright About y Home ES, 1440 y 390: `text-align: justify`, 0 overflow, 0 errores de consola, 0 respuestas ≥400. Capturas: `bio-justify-*.png` en `%TEMP%/opencode`.
+- Deuda: en medidas cortas la justificación abre espacios; sin guiones automáticos para no alterar el texto.
+
 ## Equipo › menos difuminado lateral en el carrusel (2026-12-03, sin commit)
 - Antes: tarjetas laterales con `brightness(0.76)` y opacidad 0.88; máscara lateral `md` con degradado 2% por lado.
 - Después: `brightness(0.9)` y opacidad 0.95; máscara lateral reducida a 0.5% por lado. Geometría, giro 3D, escala, foco y controles intactos. Sin tokens nuevos ni colores hardcodeados.

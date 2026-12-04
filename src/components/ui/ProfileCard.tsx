@@ -109,7 +109,7 @@ export function ProfileCard({member, variant, locale}: Props) {
         {paragraphs.length > 0 ? (
           <div className="mt-[clamp(1.5rem,3vw,2.25rem)] grid max-w-[70ch] gap-5">
             {paragraphs.map((paragraph, index) => (
-              <p className="text-body text-pretty" key={`${index}-${paragraph.slice(0, 40)}`}>
+              <p className="text-body text-justify text-pretty" key={`${index}-${paragraph.slice(0, 40)}`}>
                 <LocalizedText locale={locale} text={paragraph} />
               </p>
             ))}
