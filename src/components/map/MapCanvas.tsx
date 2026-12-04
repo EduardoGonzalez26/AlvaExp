@@ -377,7 +377,7 @@ export function MapCanvas({
         {/* Labels: origin region, destination region and the hovered route. */}
         <span
           className={cn(
-            "absolute top-[12%] right-[6%] hidden font-mono text-eyebrow sm:block",
+            "absolute top-[12%] right-[2%] hidden font-mono text-eyebrow sm:block",
             dark ? "text-alva-paper" : "text-alva-blue"
           )}
         >
