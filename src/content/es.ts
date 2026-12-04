@@ -19,13 +19,12 @@ export const es: SiteContent = {
       primaryCta: {label: "Hablemos de tu expansión", href: "/start-a-conversation"},
       secondaryCta: {label: "Conoce cómo trabajamos", href: "/how-we-work"},
       video: {
-        label: "Ver el resumen",
-        duration: "58 s",
         title: "Alva en 58 segundos",
+        play: "Reproducir video",
+        pause: "Pausar video",
         description:
           "Un resumen breve de cómo Alva construye y lidera la expansión de negocios en América Latina: la región, el trabajo y la alianza.",
-        languageNote: "Video en inglés, con subtítulos en inglés.",
-        close: "Cerrar"
+        languageNote: "Video en inglés, con subtítulos en inglés."
       }
     },
     sharedVision: {

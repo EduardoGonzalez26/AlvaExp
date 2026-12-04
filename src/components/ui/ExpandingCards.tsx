@@ -8,6 +8,8 @@ type Props = {
   images?: (StaticImageData | null)[];
   /** Spanish pages tag English terms inside the copy (WCAG 3.1.2). */
   locale?: Locale;
+  /** Slightly rounds each card (rounded-lg); the outline follows the radius. */
+  rounded?: boolean;
 };
 
 /**
@@ -16,7 +18,7 @@ type Props = {
  * narrow; on touch and small screens they form a grid with all text shown.
  * The layout and transitions live in .expander (globals.css).
  */
-export function ExpandingCards({items, images = [], locale}: Props) {
+export function ExpandingCards({items, images = [], locale, rounded = false}: Props) {
   const text = (value: string) =>
     locale ? <LocalizedText locale={locale} text={value} /> : value;
 
@@ -27,7 +29,7 @@ export function ExpandingCards({items, images = [], locale}: Props) {
 
         return (
           <li
-            className="flex flex-col justify-between bg-alva-navy p-(--pad) text-alva-paper outline-offset-4 focus-visible:outline-2 focus-visible:outline-alva-green"
+            className={`flex flex-col justify-between bg-alva-navy p-(--pad) text-alva-paper outline-offset-4 focus-visible:outline-2 focus-visible:outline-alva-green${rounded ? " rounded-lg" : ""}`}
             key={item.title}
             tabIndex={0}
           >

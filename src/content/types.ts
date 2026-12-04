@@ -41,16 +41,15 @@ export type HomeContent = {
     formula: string;
     primaryCta: LinkContent;
     secondaryCta: LinkContent;
-    /** Tertiary action that opens the overview video in a modal. */
+    /** Overview video shown inline in the hero, beside the title. */
     video: {
-      label: string;
-      duration: string;
       title: string;
       description: string;
+      /** Accessible labels for the play/pause overlay button. */
+      play: string;
+      pause: string;
       /** Shown under the player when the narration is in another language. */
       languageNote: string;
-      /** Accessible label of the dialog close button. */
-      close: string;
     };
   };
   sharedVision: {

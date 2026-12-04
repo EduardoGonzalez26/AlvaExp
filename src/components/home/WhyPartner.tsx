@@ -17,7 +17,7 @@ export function WhyPartner({content}: Props) {
           <Emphasis text={content.heading} />
         </h2>
 
-        <ExpandingCards images={CARD_IMAGES.whyPartner} items={content.items} />
+        <ExpandingCards images={CARD_IMAGES.whyPartner} items={content.items} rounded />
       </Container>
     </Section>
   );

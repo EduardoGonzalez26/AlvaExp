@@ -31,8 +31,8 @@ export function Hero({content, locale}: Props) {
       <BrandShapes className="top-0 right-0" markId="hero" />
 
       <Container className="flex flex-1 flex-col">
-        <div className="grid flex-1 gap-10 lg:grid-cols-12 lg:gap-x-8">
-          <div className="min-w-0 lg:col-span-8 lg:pr-8">
+        <div className="grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-x-8">
+          <div className="min-w-0 lg:col-span-6">
             <div
               className="mb-[clamp(1.5rem,2.5vw,2.25rem)]"
               data-m-i="lockup"
@@ -66,56 +66,62 @@ export function Hero({content, locale}: Props) {
               {content.lead}
             </p>
 
-            <div className="mt-[clamp(1.5rem,2.5vw,2rem)] flex w-full max-w-2xl flex-col gap-3 sm:flex-row">
-              <div className="min-w-0 sm:flex-1" data-m-i="cta" data-m-pre="">
+            {/* Stacked full-width on mobile; from sm they sit side by side at
+                content width and wrap if both labels do not fit. */}
+            <div className="mt-[clamp(1.5rem,2.5vw,2rem)] flex w-full flex-col gap-3 sm:flex-row sm:flex-wrap">
+              <div className="min-w-0" data-m-i="cta" data-m-pre="">
                 <ButtonLink
-                  className="w-full"
+                  className="w-full sm:w-auto"
                   href={content.primaryCta.href}
-                  size="large"
+                  size="default"
                   variant="inverse-accent"
                 >
                   {content.primaryCta.label}
                 </ButtonLink>
               </div>
-              <div className="min-w-0 sm:flex-1" data-m-i="cta" data-m-pre="">
+              <div className="min-w-0" data-m-i="cta" data-m-pre="">
                 <ButtonLink
-                  className="w-full"
+                  className="w-full sm:w-auto"
                   href={content.secondaryCta.href}
-                  size="large"
+                  size="default"
                   variant="outline-inverse"
                 >
                   {content.secondaryCta.label}
                 </ButtonLink>
               </div>
             </div>
-
-            <div
-              className="mt-[clamp(1rem,2vw,1.5rem)]"
-              data-m-i="cta"
-              data-m-pre=""
-            >
-              <OverviewVideo video={content.video} />
-            </div>
           </div>
 
-          <div className="relative min-w-0 pt-6 lg:col-span-4 lg:pt-8">
-            <span
-              aria-hidden="true"
-              className="absolute inset-x-0 top-0 h-px bg-alva-stone"
-              data-m="rule"
+          {/* Same "cta" beat as the buttons: the video is the third action of
+              the first screen and enters right after them. */}
+          {/* lg:translate-y-8 nudges the video down visually without changing
+              the row height or the left column's centering. */}
+          <div className="min-w-0 lg:col-span-6 lg:translate-y-8" data-m-i="cta" data-m-pre="">
+            <OverviewVideo video={content.video} />
+          </div>
+        </div>
+
+        <div className="relative mt-[clamp(2.5rem,6svh,4.5rem)] pt-6 lg:pt-8">
+          <span
+            aria-hidden="true"
+            className="absolute inset-x-0 top-0 h-px bg-alva-stone"
+            data-m="rule"
+          />
+          <div className="max-w-[70ch] lg:max-w-none" data-m-i="text" data-m-pre="">
+            <Prose
+              className="lg:grid-cols-2 lg:gap-x-8"
+              locale={locale}
+              paragraphs={content.paragraphs}
             />
-            <div data-m-i="text" data-m-pre="">
-              <Prose locale={locale} paragraphs={content.paragraphs} />
-            </div>
-
-            <p
-              className="mt-8 border-t border-alva-stone pt-5 font-mono text-eyebrow"
-              data-m-i="text"
-              data-m-pre=""
-            >
-              <EnglishTerm locale={locale}>{content.formula}</EnglishTerm>
-            </p>
           </div>
+
+          <p
+            className="mt-8 border-t border-alva-stone pt-5 font-mono text-eyebrow"
+            data-m-i="text"
+            data-m-pre=""
+          >
+            <EnglishTerm locale={locale}>{content.formula}</EnglishTerm>
+          </p>
         </div>
       </Container>
 
