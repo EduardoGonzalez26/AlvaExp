@@ -97,6 +97,40 @@
       },
       "email": "john@alvaexpansion.com",
       "phone": "+1 (954) 478-3220"
+    },
+    {
+      "id": "natalia-pinheiro",
+      "name": {
+        "es": "Natalia Pinheiro",
+        "en": "Natalia Pinheiro"
+      },
+      "visible": true,
+      "photo": null,
+      "summary": {
+        "es": "",
+        "en": "Natalia Pinheiro is a Brazilian brand strategist, communications executive, and entrepreneur with over two decades of international business experience. Her career spans market introductions for multinational brands, strategic communications for ESPN’s Brazilian audience, consumer product branding for major retailers, and the development of hundreds of business identities through a marketing company she co-founded, scaled, and subsequently sold.\n\nAt ALVA, she combines Brazilian cultural fluency with extensive entrepreneurial and strategic communications experience to help companies uncover unexplored market opportunities, strengthen their competitive positioning, and build the brand credibility essential to sustainable growth."
+      },
+      "bio": {
+        "es": [],
+        "en": [
+          "Born, raised, and educated in Brazil, I bring a Brazilian cultural perspective to more than two decades of international experience in strategic communications, brand development, business operations, and entrepreneurship. My career has centered on helping businesses recognize unexplored opportunities, articulate their distinctive value, and translate that potential into commercial growth.",
+          "My background in public relations includes helping McCormick & Schmick’s establish its presence in South Florida, supporting national product launches for Rexall Sundown, and managing communications for ESPN Deportes as it introduced Portuguese-language coverage of the 2010 FIFA World Cup to a Brazilian audience traditionally loyal to Globo. The latter was a particularly meaningful experience. Overcoming cultural and emotional resistance required more than promotion. It required understanding deeply rooted perceptions, engaging credible voices, and creating opportunities for genuine audience participation.",
+          "As a Creative Director in the consumer goods industry, I developed brand strategies for products distributed through major retailers, including Walmart, Costco, Target, and Home Depot. I later co-founded and scaled a marketing company specializing in the insurance industry, leading the strategic, creative, and editorial development of hundreds of brands before ultimately selling the business.",
+          "Our work transformed conventional insurance agencies into recognizable brands with distinct identities, stronger value propositions, and meaningful community relationships. Building the company also gave me firsthand experience in developing teams, creating operational structures, and translating strategy into scalable business practices.",
+          "At ALVA, I bring that experience and my understanding of Brazil’s cultural and social nuances to companies seeking to expand their commercial horizons. My approach involves identifying overlooked competitive advantages, understanding the cultural and commercial dynamics that shape market opportunities, and developing brand positioning that establishes credibility and creates meaningful differentiation.",
+          "A company’s ability to communicate its value in culturally and commercially meaningful ways can be just as consequential as the value itself."
+        ]
+      },
+      "role": {
+        "es": "Partner",
+        "en": "Partner"
+      },
+      "location": {
+        "es": "São Paulo, Brazil",
+        "en": "São Paulo, Brazil"
+      },
+      "email": "natalia@alvaexpansion.com",
+      "phone": "+1 (561) 212-8024"
     }
   ],
   "contact": {
