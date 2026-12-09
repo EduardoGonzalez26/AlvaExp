@@ -70,29 +70,33 @@
     {
       "id": "new-integrant",
       "name": {
-        "es": "Nuevo compañero",
-        "en": "New partner"
+        "es": "John Tate",
+        "en": "John Tate"
       },
       "visible": true,
       "photo": null,
       "summary": {
         "es": "",
-        "en": ""
+        "en": "John Tate is a Miami-based entrepreneur who has founded seven businesses in the U.S. over the past 25 years. Trained in Industrial and Systems Engineering at The Ohio State University, he builds processes and uses software and AI to make marketing, sales and fulfillment more efficient. At Alva, he brings a founder’s perspective to evaluating growth opportunities and designing the operations needed to scale them."
       },
       "bio": {
         "es": [],
-        "en": []
+        "en": [
+          "Over the past 25 years, I’ve founded seven businesses in the United States, spanning retail, consumer technology, software and marketing. I earned my degree in Industrial and Systems Engineering from The Ohio State University. That training still shapes how I work: understand the process, find what limits it, and build a better way to run it. One of my early ventures was a software toolkit for business buyers, helping them with target identification, valuation and due diligence.",
+          "The marketing agency I co-founded initially served companies across industries, from startups to Fortune 500 businesses. I saw that by focusing on one market, we could simplify our marketing and build around a recurring set of client needs instead of reinventing how we delivered the work for each client. We went on to serve more than 400 businesses in that niche. To support that growth, I developed an internal software application that standardized and automated many areas within service delivery, reducing the staff hours required to deliver the work by more than 74%.",
+          "I exited the agency in 2026 to help other businesses apply the same thinking with AI across marketing, sales and fulfillment. At Alva, I bring that experience to decisions about where to expand, what to prove before committing capital, and how to build an operation that can serve the next thousand customers as well as the first ten."
+        ]
       },
       "role": {
-        "es": "",
-        "en": ""
+        "es": "Partner",
+        "en": "Partner"
       },
       "location": {
-        "es": "",
-        "en": ""
+        "es": "Miami, FL, USA",
+        "en": "Miami, FL, USA"
       },
-      "email": "",
-      "phone": ""
+      "email": "john@alvaexpansion.com",
+      "phone": "+1 (954) 478-3220"
     }
   ],
   "contact": {
