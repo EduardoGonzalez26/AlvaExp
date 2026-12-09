@@ -48,6 +48,9 @@ export type HomeContent = {
       /** Accessible labels for the play/pause overlay button. */
       play: string;
       pause: string;
+      /** Accessible labels for the fullscreen toggle. */
+      expand: string;
+      collapse: string;
       /** Shown under the player when the narration is in another language. */
       languageNote: string;
     };

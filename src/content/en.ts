@@ -22,6 +22,8 @@ export const en: SiteContent = {
         title: "Alva in 58 seconds",
         play: "Play video",
         pause: "Pause video",
+        expand: "View video fullscreen",
+        collapse: "Exit fullscreen",
         description:
           "A short overview of how Alva builds and leads business expansion in Latin America: the region, the work and the partnership.",
         languageNote: ""
