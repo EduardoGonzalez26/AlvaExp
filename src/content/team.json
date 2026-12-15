@@ -143,6 +143,45 @@
       },
       "email": "natalia@alvaexpansion.com",
       "phone": "+1 (561) 212-8024"
+    },
+    {
+      "id": "emiliano-schiavon",
+      "name": {
+        "es": "Emiliano Schiavon",
+        "en": "Emiliano Schiavon"
+      },
+      "visible": true,
+      "photo": "/images/team/emiliano-schiavon.jpg",
+      "summary": {
+        "es": "Emiliano Schiavon es un emprendedor radicado en Argentina que ayuda a empresas internacionales a desarrollar oportunidades comerciales en el país. Fundó y dirige Patagonia Sales Consulting, una agencia de generación de demanda con sede en Londres que atiende a empresas B2B en Reino Unido, Europa y Latinoamérica. Entre su experiencia se cuenta haber liderado el área comercial del distribuidor regional de Qualcomm y haber apoyado a empresas de tecnología para la salud en su expansión por Latinoamérica. A través de ALVA, ayuda a los fundadores a llegar a los compradores adecuados en Argentina y a convertir las primeras conversaciones en negocios.",
+        "en": "Emiliano Schiavon is an Argentina-based entrepreneur who helps international companies develop commercial opportunities in the country. He founded and runs Patagonia Sales Consulting, a London-based demand-generation agency serving B2B companies across the UK, Europe and Latin America. His experience includes leading commercial work for Qualcomm’s regional distribution partner and supporting health-tech companies expanding across Latin America. Through ALVA, he helps founders reach the right buyers in Argentina and turn early conversations into business."
+      },
+      "bio": {
+        "es": [
+          "La mayor parte de mi carrera ha girado en torno a una pregunta: ¿cómo logra una empresa iniciar conversaciones comerciales relevantes en un mercado donde nadie la conoce todavía? Fundé Patagonia Sales Consulting en Londres para ayudar a empresas B2B a responderla. Hoy, nuestro equipo desarrolla campañas de prospección *outbound* en Reino Unido, Europa y Latinoamérica para clientes que van desde empresas en etapa de escalamiento hasta marcas tecnológicas globales, incluidos programas para partners de SAP.",
+          "Vivo en Argentina, donde buena parte de mi trabajo consiste en ayudar a empresas internacionales a establecer relaciones comerciales. Como Gerencia Comercial del distribuidor regional de Qualcomm, presenté nuevas tecnologías a compradores de los sectores de energía, telecomunicaciones y gobierno. También he apoyado a empresas de tecnología para la salud, entre ellas un fabricante de prótesis, en el desarrollo de su distribución en Latinoamérica.",
+          "Esa experiencia me ha enseñado cuánto pesa el contexto local. Argentina tiene su propio ritmo comercial: quién influye en una compra, cómo se toman las decisiones y qué es lo que genera confianza en quien compra. Entender esas dinámicas desde el principio ayuda a las empresas a construir relaciones y a concentrar sus esfuerzos en oportunidades con un potencial real.",
+          "Paralelamente, he capacitado a equipos de ventas mediante programas de desarrollo comercial y entrenamientos de HubSpot para directivos y vendedores. Generar reuniones es solo una parte del trabajo; los equipos también necesitan procesos y constancia en el seguimiento para convertir esas conversaciones en ingresos.",
+          "Mi trabajo con ALVA reúne todas estas experiencias para fundadores que están evaluando Argentina: identificar quién compraría, entender por qué elegiría la oferta y construir una ruta práctica para llegar a esos compradores. Cuando decidimos desarrollar la oportunidad en conjunto, me mantengo involucrado en el pipeline: ayudo a avanzar las relaciones, doy seguimiento a las oportunidades y convierto el interés inicial en negocio."
+        ],
+        "en": [
+          "Most of my career has centered on one question: how does a company start meaningful commercial conversations in a market where nobody knows it yet? I founded Patagonia Sales Consulting in London to help B2B companies answer that question. Today, our team runs outbound campaigns across the UK, Europe and Latin America for clients ranging from scale-ups to global technology brands, including programmes for SAP partners.",
+          "I live in Argentina, where much of my work involves helping international companies establish commercial relationships. As Commercial Manager for Qualcomm’s regional distribution partner, I’ve introduced new technology to buyers in energy, telecommunications and government. I’ve also helped health-tech companies, including a prosthetics manufacturer, develop distribution across Latin America.",
+          "That experience has taught me how much local context matters. Argentina has its own commercial rhythm: who influences a purchase, how decisions are made and what earns a buyer’s trust. Understanding those dynamics early helps companies build relationships and focus their efforts on opportunities with real potential.",
+          "Alongside this work, I’ve trained sales teams through commercial development programmes and HubSpot training for directors and salespeople. Generating meetings is one part of the work; teams also need the processes and follow-through to turn those conversations into revenue.",
+          "My work with ALVA brings these experiences together for founders considering Argentina: identifying who would buy, understanding why they would choose the offer, and building a practical route to those buyers. When we decide to develop the opportunity together, I stay involved in the pipeline, helping advance relationships, follow up on opportunities and turn initial interest into business."
+        ]
+      },
+      "role": {
+        "es": "Partner",
+        "en": "Partner"
+      },
+      "location": {
+        "es": "Buenos Aires, Argentina",
+        "en": "Buenos Aires, Argentina"
+      },
+      "email": "emiliano@alvaexpansion.com",
+      "phone": "+54 9 11 7364-6362"
     }
   ],
   "contact": {
